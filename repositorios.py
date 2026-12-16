@@ -17,6 +17,9 @@ class AccesoSQL:
 
 
 class UsuarioRepositorio(AccesoSQL):
+    def hay_usuarios(self):
+        return self.uno("SELECT 1 FROM usuario LIMIT 1") is not None
+
     def usuario(self, correo):
         return self.uno("SELECT * FROM usuario WHERE correo=?", correo)
 

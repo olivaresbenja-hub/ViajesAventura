@@ -2,12 +2,12 @@ from datetime import date,timedelta
 from pathlib import Path
 import argparse
 import secrets
-from contextlib import closing
-from db import conectar,inicializar
+from almacenamiento import ruta_base, preparar_archivo, importar_demo_anterior
+from db import inicializar
 from servicios import Servicios,derivar
 from repositorios import Repositorio
 
-RUTA=Path(__file__).with_name("demo.db")
+RUTA = ruta_base(True)
 
 def crear(db):
     inicializar(db)
@@ -33,13 +33,9 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--reiniciar",action="store_true")
     args=parser.parse_args()
+    importar_demo_anterior(Path(__file__).with_name("demo.db"))
     if RUTA.exists() and not args.reiniciar:
         parser.error("La demo ya existe. Cierra la aplicación y usa --reiniciar para regenerarla.")
-    tmp=RUTA.with_name(secrets.token_hex(8)+".db")
-    with closing(conectar(tmp)) as db:
-        cuentas=crear(db)
-    if RUTA.exists():
-        RUTA.rename(RUTA.with_name("respaldo-"+secrets.token_hex(5)+".db"))
-    tmp.rename(RUTA)
+    cuentas = preparar_archivo(RUTA, crear, reemplazar=args.reiniciar)
     for correo,clave in cuentas.items():
         print(correo,clave)

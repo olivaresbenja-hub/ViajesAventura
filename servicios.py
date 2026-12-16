@@ -15,6 +15,7 @@ class Servicios:
         paquetes = Paquetes(repo, sesion)
         reservas = Reservas(repo, sesion, lambda: date.today())
         self.registrar = sesion.registrar
+        self.crear_administrador = sesion.crear_administrador
         self.entrar = sesion.entrar
         self.salir = sesion.salir
         self.destinos = destinos.listar

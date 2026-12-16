@@ -5,8 +5,8 @@ from datetime import datetime
 
 SQL = Path(__file__).parent / "base_datos"
 
-def conectar(ruta):
-    db = sqlite3.connect(ruta, timeout=5)
+def conectar(ruta, *, uri=False):
+    db = sqlite3.connect(ruta, timeout=5, uri=uri)
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys=ON")
     return db

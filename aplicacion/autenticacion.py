@@ -17,15 +17,23 @@ class Autenticacion:
         self._reloj = reloj
 
     def registrar(self,nombre,correo,clave):
+        return self._crear(nombre, correo, clave, "cliente")
+
+    def crear_administrador(self, nombre, correo, clave):
+        return self._crear(nombre, correo, clave, "administrador")
+
+    def _crear(self, nombre, correo, clave, rol):
         nombre,correo = nombre.strip(),correo.strip().lower()
         if not 1 <= len(nombre) <= 80 or len(correo)>254 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+",correo):
             raise ValueError("Revisa el nombre y el correo")
         reglas.validar_contrasena(clave)
         sal = secrets.token_bytes(16)
         with self._escritura():
+            if rol == "administrador" and self._r.hay_usuarios():
+                raise PermissionError("La instalación ya tiene usuarios")
             if self._r.usuario(correo):
                 raise ValueError("Correo ya registrado")
-            return self._r.alta(nombre,correo,sal,derivar(clave,sal),"cliente")
+            return self._r.alta(nombre,correo,sal,derivar(clave,sal),rol)
 
     def salir(self):
         self._id = None
