@@ -1,6 +1,7 @@
 import sqlite3
 import tkinter as tk
 from tkinter import ttk, messagebox, simpledialog
+from tkinter.font import Font
 from datetime import datetime, date, timedelta
 from pathlib import Path
 from cuaderno import TEMAS, DIAS, tema_local, mes, fechas, rango, semana, ocupacion, plazas
@@ -57,6 +58,9 @@ class Aplicacion:
         pintar(self.base)
 
     def pintar(self, w):
+        if hasattr(w, "variante"):
+            self.pintar_boton(w)
+            return
         if hasattr(w, "colores"):
             w.configure(**{k:self.pal[v] for k,v in w.colores.items()})
         if hasattr(w, "arte"):
@@ -86,8 +90,50 @@ class Aplicacion:
         return self.color(w, bg=fondo or p.colores["bg"], fg=tono,
                           activebackground="elegido", activeforeground="tinta")
 
-    def boton(self, p, texto, fn, lado="left"):
-        w = self.accion(p, texto, fn, "boton", "sobre", padx=20, pady=7)
+    def pintar_boton(self, w):
+        exterior = self.pal[w.master.colores["bg"]]
+        fondo, tinta, linea = exterior, self.pal["tinta"], None
+        if w.variante == "principal":
+            fondo, tinta = self.pal["boton"], self.pal["sobre"]
+            if w.hover:
+                fondo = "#286859" if self.tema == "Dia" else "#def5cc"
+        elif w.variante == "retirar":
+            tinta, realce = (("#9d3b20","#f6e2d5") if self.tema=="Dia" else ("#ffb49a","#483436"))
+            if w.hover:
+                fondo = realce
+        else:
+            if w.variante == "editar":
+                linea = self.pal["linea"]
+            if w.hover:
+                fondo = self.pal["elegido"]
+        if w.focus_get() == w:
+            linea = self.pal["tinta"]
+        ancho, alto = w.fondo.width(), w.fondo.height()
+        def superficie(color, margen):
+            for i, recorte in enumerate((5,3,2,1,1,0)):
+                x = margen + recorte
+                y = margen + i
+                w.fondo.put(color, to=(x,y,ancho-x,alto-y))
+        if linea:
+            superficie(linea,0)
+        superficie(fondo,1 if linea else 0)
+        w.configure(bg=exterior,activebackground=exterior,fg=tinta,activeforeground=tinta)
+
+    def boton(self, p, texto, fn, lado="left", variante="principal"):
+        w = self.accion(p, texto, fn, compound="center", padx=0, pady=0, takefocus=True)
+        w.variante, w.hover = variante, False
+        principal = variante == "principal"
+        ancho = Font(root=self.root,font=w["font"]).measure(texto) + (40 if principal else 28)
+        w.fondo = tk.PhotoImage(master=w,width=ancho,height=42 if principal else 36)
+        w.configure(image=w.fondo)
+        def resaltar(event):
+            if event.type in (tk.EventType.Enter,tk.EventType.Leave):
+                w.hover = event.type == tk.EventType.Enter
+            self.pintar_boton(w)
+        for evento in ("<Enter>","<Leave>","<FocusIn>","<FocusOut>"):
+            w.bind(evento,resaltar)
+        w.bind("<Return>",lambda event:w.invoke())
+        self.pintar_boton(w)
         w.pack(side=lado, padx=5, pady=6)
         return w
 
@@ -122,7 +168,7 @@ class Aplicacion:
     def etiqueta_tema(self):
         return {"Auto":"◐  Auto","Dia":"☀  Día","Noche":"☾  Noche"}[self.modo]
 
-    def pagina(self, titulo="", activa=""):
+    def pagina(self, titulo="", activa="", alta=None):
         for w in self.base.winfo_children():
             w.destroy()
         self.color(self.base,bg="papel")
@@ -160,7 +206,11 @@ class Aplicacion:
         c.configure(yscrollcommand=scroll.set)
         self.root.bind("<MouseWheel>",lambda e:c.yview_scroll(-int(e.delta/120),"units"))
         if titulo:
-            self.texto(self.body,titulo,23,serif=True)
+            cabecera=self.fila(self.body)
+            self.texto(cabecera,titulo,23,serif=True,lado="left")
+            if alta:
+                self.boton(cabecera,"＋  "+alta[0],alta[1],"right")
+                self.marco(self.body,"linea",height=1).pack(fill="x",pady=(14,0))
 
     def tarjeta(self,titulo):
         p=self.marco(self.body,"barra",padx=18,pady=12)
@@ -380,7 +430,7 @@ class Aplicacion:
     def detalle(self,r):
         self.pagina("Detalle de reserva","Reservas")
         self.listado([r],True)
-        self.boton(self.fila(self.body),"Volver a reservas",self.resumen)
+        self.boton(self.fila(self.body),"←  Volver a reservas",self.resumen,variante="enlace")
 
     def ejecutar(self,fn):
         try:
@@ -414,7 +464,7 @@ class Aplicacion:
             if r["motivo"]:
                 self.texto(p,f"{r['motivo']} · {r['cancelada_utc']} UTC · A devolver {pesos(r['devolucion_clp'])}")
             if r["estado"]=="confirmada":
-                self.boton(self.fila(p),"Cancelar reserva",lambda rid=r["id"]:self.cancelar(rid,admin))
+                self.boton(self.fila(p),"Cancelar reserva",lambda rid=r["id"]:self.cancelar(rid,admin),variante="retirar")
 
     def cancelar(self,rid,admin):
         motivo=None
@@ -426,16 +476,28 @@ class Aplicacion:
             self.s.cancelar(rid,motivo)
             self.resumen() if admin else self.historial()
 
+    def registro(self, titulo, editar=None, retirar=None):
+        fila = self.marco(self.body,pady=17)
+        fila.pack(fill="x")
+        if editar:
+            acciones = self.marco(fila)
+            acciones.pack(side="right")
+            self.boton(acciones,"Editar",editar,variante="editar")
+            if retirar:
+                self.boton(acciones,"Retirar",retirar,variante="retirar")
+        datos = self.marco(fila)
+        datos.pack(side="left",fill="x",expand=True)
+        self.rotulo(datos,titulo,23,fuente="Georgia",wraplength=610,justify="left").pack(anchor="w",padx=6)
+        self.marco(self.body,"linea",height=1).pack(fill="x")
+        return datos
+
     def destinos(self):
-        self.pagina("Destinos de Chile","Destinos")
-        self.boton(self.fila(self.body),"Nuevo destino",self.editar_destino)
+        self.pagina("Destinos de Chile","Destinos",("Nuevo destino",self.editar_destino))
         for d in self.s.destinos():
-            p=self.tarjeta(d["nombre"]+(" · Inactivo" if not d["activo"] else ""))
-            self.texto(p,pesos(d["costo_clp"])+"   "+d["descripcion"])
-            f=self.fila(p)
-            self.boton(f,"Editar",lambda x=d:self.editar_destino(x))
-            if d["activo"]:
-                self.boton(f,"Retirar",lambda x=d:self.baja(x["id"],False))
+            retirar=(lambda x=d:self.baja(x["id"],False)) if d["activo"] else None
+            p=self.registro(d["nombre"]+(" · Inactivo" if not d["activo"] else ""),
+                            lambda x=d:self.editar_destino(x),retirar)
+            self.texto(p,pesos(d["costo_clp"])+"   "+d["descripcion"],color="suave")
 
     def editar_destino(self,d=None):
         self.pagina("Datos del destino","Destinos")
@@ -457,16 +519,13 @@ class Aplicacion:
             self.paquetes() if paquete else self.destinos()
 
     def paquetes(self):
-        self.pagina("Paquetes turísticos","Paquetes")
-        self.boton(self.fila(self.body),"Nuevo paquete",self.editar_paquete)
+        self.pagina("Paquetes turísticos","Paquetes",("Nuevo paquete",self.editar_paquete))
         for v in self.s.paquetes():
-            p=self.tarjeta(v["nombre"]+" · "+v["estado"])
+            acciones=() if v["estado"]!="publicado" else (
+                lambda x=v:self.editar_paquete(x), lambda x=v:self.baja(x["id"],True))
+            p=self.registro(v["nombre"]+" · "+v["estado"],*acciones)
             self.texto(p,f"{v['inicio']} al {v['fin']}    ·    {v['vendidas']} de {v['capacidad']} plazas vendidas")
             self.texto(p," / ".join(d["nombre"]+("" if d["activo"] else " (inactivo)") for d in v["tramos"])+"   ·   "+pesos(sum(d["costo_clp"] for d in v["tramos"])))
-            if v["estado"]=="publicado":
-                f=self.fila(p)
-                self.boton(f,"Editar",lambda x=v:self.editar_paquete(x))
-                self.boton(f,"Retirar",lambda x=v:self.baja(x["id"],True))
 
     def editar_paquete(self,v=None):
         self.pagina("Datos del viaje","Paquetes")
