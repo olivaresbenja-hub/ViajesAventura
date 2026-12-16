@@ -18,6 +18,10 @@ def validar_cupos(solicitadas: int, libres: int):
 
     # La solicitud se acepta completa o se rechaza completa (sin reservas parciales).
     if solicitadas > libres:
+        if libres == 0:
+            raise ValueError("No quedan plazas disponibles (0 cupos libres)")
+        if libres == 1:
+            raise ValueError("Solo queda 1 plaza disponible")
         raise ValueError(f"Solo quedan {libres} plazas disponibles")
 
     return True
