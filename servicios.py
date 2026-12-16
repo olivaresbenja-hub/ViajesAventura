@@ -106,11 +106,7 @@ class Servicios:
             p = self._r.disponible(uid)
             if not p or precio_visto!=p["precio_clp"]:
                 raise ValueError("La oferta cambió. Actualiza y confirma el nuevo precio.")
-            if type(plazas) is not int or plazas<1:
-                raise ValueError("Solicita al menos una plaza")
-            resultado = reglas.validar_cupos(plazas,p["libres"])
-            if resultado is NotImplemented and plazas>p["libres"]:
-                raise ValueError(f"Solo quedan {p['libres']} plazas disponibles")
+            reglas.validar_cupos(plazas,p["libres"])
             return self._r.confirmar(cliente,uid,plazas,p["precio_clp"])
 
     def historial(self):
@@ -135,9 +131,5 @@ class Servicios:
             if not r:
                 raise PermissionError("Reserva no disponible")
             hoy,salida = date.today(),date.fromisoformat(r["inicio"])
-            if reglas.validar_cancelacion(r["estado"],hoy,salida) is NotImplemented:
-                if r["estado"]!="confirmada":
-                    raise ValueError("Esta reserva ya estaba cancelada")
-                if hoy>=salida:
-                    raise ValueError("La salida ya comenzó")
+            reglas.validar_cancelacion(r["estado"],hoy,salida)
             self._r.cancelar(rid,"agencia" if motivo else "cancelada",motivo)
