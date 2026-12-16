@@ -20,7 +20,7 @@ Corrección sobre el documento inicial. Los requisitos de esta matriz reflejan l
 | RF13 | Eliminar sin ventas y archivar con historial | CU05 · Paquetes | test_rf13_borrar_paquete_sin_ventas, test_rf13_archivar_incluso_con_cancelaciones | Pasa |
 | RF14 | Consultar precio y plazas, filtrar por viaje o destino | CU06 · Paquetes | test_catalogo, test_01_elqui | Pasa |
 | RF15 | Confirmar la cantidad completa o rechazar | CU07 · Reservas | test_concurrencia, test_01_elqui, test_rf15_reversion | Pasa |
-| RF16 | Recuperar solo el historial del titular | CU08 · ReservaRepositorio | test_tarifa, test_permisos y prueba pendiente de segundo titular | Parcial |
+| RF16 | Recuperar solo el historial del titular | CU08 · ReservaRepositorio | test_tarifa y test_01_elqui, que confirma que Luis no ve la reserva de Ana | Pasa |
 | RF17 | Cancelar una sola vez antes de salir | CU09 · Cliente | test_doble, test_mismo_dia, test_rf17_autor_de_cancelacion | Pasa |
 | RF18 | Resumir plazas e importe confirmado | CU10 · Reservas | test_agencia, test_rf04_admin_no_reserva | Pasa en servicio. Falta revisión visual |
 | RF19 | Cancelar como agencia hasta el día de salida con motivo y responsable | CU11 · Administrador | test_cp34b_agencia_y_cliente_en_salida, test_cp35_agencia_fuera_de_plazo | Pasa |
