@@ -1,4 +1,4 @@
--- Versión 1. Ejecutar una vez sobre una base vacía, con SQLite >= 3.37.
+-- Esquema inicial v2. db.inicializar aplica después las migraciones.
 PRAGMA foreign_keys = ON;
 BEGIN IMMEDIATE;
 CREATE TABLE usuario (

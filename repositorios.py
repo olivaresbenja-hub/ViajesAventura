@@ -1,4 +1,6 @@
 from contextlib import contextmanager
+from datetime import date
+from modelos import Reserva
 
 class Repositorio:
     def __init__(self, db):
@@ -92,9 +94,14 @@ class Repositorio:
                 for r in filas]
 
     def buscar_reserva(self, rid, cliente):
-        return self.uno("""SELECT r.*,p.inicio FROM reserva r JOIN paquete p ON p.id=r.paquete_id
+        fila = self.uno("""SELECT r.*,p.inicio FROM reserva r JOIN paquete p ON p.id=r.paquete_id
                          WHERE r.id=? AND (? IS NULL OR cliente_id=?)""",rid,cliente,cliente)
+        if fila:
+            return Reserva(fila["id"], fila["cliente_id"], date.fromisoformat(fila["inicio"]), fila["estado"])
 
-    def cancelar(self,rid,estado,motivo):
-        self.ejecutar("""UPDATE reserva SET estado=?,motivo=?,cancelada_utc=CURRENT_TIMESTAMP
-                         WHERE id=? AND estado='confirmada'""",estado,motivo,rid)
+    def cancelar(self, rid, estado, motivo, autor):
+        cambio = self.db.execute("""UPDATE reserva SET estado=?, motivo=?, cancelada_por=?,
+            cancelada_utc=CURRENT_TIMESTAMP WHERE id=? AND estado='confirmada'""",
+            (estado, motivo, autor, rid))
+        if cambio.rowcount != 1:
+            raise ValueError("Reserva no disponible")

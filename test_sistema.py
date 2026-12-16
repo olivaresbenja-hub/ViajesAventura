@@ -5,8 +5,9 @@ from tempfile import TemporaryDirectory
 from pathlib import Path
 from threading import Barrier
 import unittest,sqlite3
+from unittest.mock import patch
 from demo import crear
-from db import conectar
+from db import conectar, migrar, SQL
 from repositorios import Repositorio
 from servicios import Servicios
 
@@ -47,6 +48,84 @@ class Sistema(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"ya estaba cancelada"):
             a.cancelar(rid)
         self.assertEqual(libres(),3)
+
+    def test_rf01_clave_comun_no_crea_cuenta(self):
+        correo = "sol@example.invalid"
+        with self.assertRaisesRegex(ValueError, "común"):
+            Servicios(self.r).registrar("Sol", correo, "PASSWORD1234")
+        self.assertIsNone(self.r.usuario(correo))
+
+    def test_cp34b_agencia_y_cliente_en_salida(self):
+        ana, admin = self.acceso("ana"), self.acceso("admin")
+        rid = ana.reservar(1, 2, 50000)
+        salida = date.fromisoformat(ana.historial()[0]["inicio"])
+        with patch("servicios.date", wraps=date) as fecha:
+            fecha.today.return_value = salida
+            with self.assertRaisesRegex(ValueError, "plazo"):
+                ana.cancelar(rid)
+            with self.assertRaisesRegex(ValueError, "motivo"):
+                admin.cancelar(rid, " ")
+            admin.cancelar(rid, " Cierre de ruta ")
+            with self.assertRaisesRegex(ValueError, "ya estaba"):
+                admin.cancelar(rid, "Otro motivo")
+        with closing(conectar(self.path)) as db:
+            fila = self.acceso("ana", db).historial()[0]
+            self.assertEqual(fila["estado"], "agencia")
+            self.assertEqual(fila["motivo"], "Cierre de ruta")
+            self.assertEqual(fila["cancelada_por"], self.r.usuario("admin@viajes.invalid")["id"])
+            self.assertIsNotNone(fila["cancelada_utc"])
+            self.assertEqual(fila["devolucion_clp"], 100000)
+
+    def test_cp35_agencia_fuera_de_plazo(self):
+        ana, admin = self.acceso("ana"), self.acceso("admin")
+        rid = ana.reservar(1, 1, 50000)
+        salida = date.fromisoformat(ana.historial()[0]["inicio"])
+        with patch("servicios.date", wraps=date) as fecha:
+            fecha.today.return_value = salida + timedelta(days=1)
+            with self.assertRaisesRegex(ValueError, "plazo"):
+                admin.cancelar(rid, "Cierre de ruta")
+        self.assertEqual(ana.historial()[0]["estado"], "confirmada")
+
+    def test_rf17_autor_de_cancelacion(self):
+        ana = self.acceso("ana")
+        rid = ana.reservar(1, 1, 50000)
+        ana.cancelar(rid)
+        fila = ana.historial()[0]
+        self.assertEqual(fila["cancelada_por"], fila["cliente_id"])
+
+    def test_migrar_v2_con_historial(self):
+        ruta = self.path.with_name("anterior.db")
+        with closing(conectar(ruta)) as db:
+            db.executescript((SQL / "esquema.sql").read_text(encoding="utf-8"))
+            db.executescript("""
+                INSERT INTO usuario(nombre,correo,sal,clave_hash) VALUES
+                    ('Ana','ana@example.invalid',randomblob(16),randomblob(32));
+                INSERT INTO destino(nombre,costo_clp) VALUES ('Vicuña',20000),('La Serena',30000);
+                INSERT INTO paquete(nombre,inicio,fin,capacidad)
+                    VALUES('Elqui','2099-01-10','2099-01-12',5);
+                INSERT INTO paquete_destino VALUES(1,1,1),(1,2,2);
+                UPDATE paquete SET estado='publicado';
+                INSERT INTO reserva(cliente_id,paquete_id,plazas,precio_unitario_clp)
+                    VALUES(1,1,2,50000),(1,1,1,50000);
+                UPDATE reserva SET estado='cancelada',cancelada_utc=CURRENT_TIMESTAMP WHERE id=1;
+            """)
+            antes = [tuple(r) for r in db.execute("SELECT * FROM detalle ORDER BY reserva_id,orden")]
+            migrar(db)
+        with closing(conectar(ruta)) as db:
+            migrar(db)
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 3)
+            self.assertFalse(db.execute("PRAGMA foreign_key_check").fetchall())
+            self.assertEqual(antes, [tuple(r) for r in db.execute("SELECT * FROM detalle ORDER BY reserva_id,orden")])
+            filas = db.execute("SELECT estado,total_clp,cancelada_por FROM reserva ORDER BY id")
+            self.assertEqual([tuple(r) for r in filas], [("cancelada",100000,None),("confirmada",50000,None)])
+            with self.assertRaises(sqlite3.IntegrityError):
+                db.execute("UPDATE reserva SET estado='cancelada',cancelada_utc=CURRENT_TIMESTAMP WHERE id=2")
+            self.assertNotIn("date('now'", db.execute("SELECT sql FROM sqlite_master WHERE name='solo_cancelar'").fetchone()[0])
+        copias = list(ruta.parent.glob("anterior.v2-*.db"))
+        self.assertEqual(len(copias),1)
+        with closing(conectar(copias[0])) as copia:
+            self.assertEqual(copia.execute("PRAGMA user_version").fetchone()[0],2)
+            self.assertEqual(copia.execute("SELECT count(*) FROM reserva").fetchone()[0],2)
 
     def test_tarifa(self):
         a,m=self.acceso("ana"),self.acceso("admin")

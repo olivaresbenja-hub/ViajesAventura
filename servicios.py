@@ -20,8 +20,7 @@ class Servicios:
         nombre,correo = nombre.strip(),correo.strip().lower()
         if not 1 <= len(nombre) <= 80 or len(correo)>254 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+",correo):
             raise ValueError("Revisa el nombre y el correo")
-        if not 12 <= len(clave) <= 128 or not clave.strip():
-            raise ValueError("Usa de 12 a 128 caracteres para la contraseña")
+        reglas.validar_contrasena(clave)
         sal = secrets.token_bytes(16)
         with self._r.escritura():
             if self._r.usuario(correo):
@@ -46,13 +45,17 @@ class Servicios:
                 self._r.intentos(u["id"],0 if n>=5 else n,ahora+300 if n>=5 else 0)
         raise PermissionError("Acceso rechazado. Tras 5 fallos espera 5 minutos.")
 
-    def _exigir(self,accion):
+    def _usuario(self):
         fila = self._r.rol(self._id)
         if fila:
-            usuario = {"administrador":Administrador,"cliente":Cliente}[fila["rol"]](self._id)
-            if usuario.permite(accion):
-                return usuario.id
+            return {"administrador":Administrador,"cliente":Cliente}[fila["rol"]](self._id)
         raise PermissionError("Sin permiso")
+
+    def _exigir(self,accion):
+        usuario = self._usuario()
+        if not usuario.permite(accion):
+            raise PermissionError("Sin permiso")
+        return usuario.id
 
     def destinos(self):
         self._exigir("gestionar_catalogo")
@@ -120,16 +123,10 @@ class Servicios:
 
     def cancelar(self,rid,motivo=None):
         with self._r.escritura():
-            if motivo is None:
-                cliente = self._exigir("cancelar_propia")
-            else:
-                self._exigir("supervisar_reservas")
-                cliente = None
-                if not motivo.strip():
-                    raise ValueError("Indica el motivo")
-            r = self._r.buscar_reserva(rid,cliente)
-            if not r:
+            usuario = self._usuario()
+            titular = None if usuario.permite("supervisar_reservas") else usuario.id
+            reserva = self._r.buscar_reserva(rid, titular)
+            if not reserva:
                 raise PermissionError("Reserva no disponible")
-            hoy,salida = date.today(),date.fromisoformat(r["inicio"])
-            reglas.validar_cancelacion(r["estado"],hoy,salida)
-            self._r.cancelar(rid,"agencia" if motivo else "cancelada",motivo)
+            estado, razon = reserva.cancelar(usuario, date.today(), motivo)
+            self._r.cancelar(rid, estado, razon, usuario.id)
