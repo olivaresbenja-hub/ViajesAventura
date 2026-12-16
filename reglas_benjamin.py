@@ -51,3 +51,61 @@ def validar_cancelacion(estado: str, hoy, salida):
         )
 
     return True
+
+
+def validar_cancelacion_agencia(estado: str, hoy: date, salida: date, motivo: str | None) -> bool:
+    """Igual que la del cliente, pero la agencia puede cancelar hasta el mismo día de salida
+    (por ejemplo, si se cierra la ruta) y siempre debe dejar un motivo."""
+    for nombre, valor in (("hoy", hoy), ("salida", salida)):
+        if not isinstance(valor, date) or isinstance(valor, datetime):
+            raise TypeError(f"'{nombre}' debe ser un datetime.date")
+
+    estado_normalizado = str(estado).strip().lower()
+    if estado_normalizado in ESTADOS_CANCELADOS:
+        raise ValueError("Esta reserva ya estaba cancelada")
+    if estado_normalizado != "confirmada":
+        raise ValueError("Solo se pueden cancelar reservas confirmadas")
+
+    # Lo único que cambia respecto del cliente: ">" en vez de ">=".
+    if hoy > salida:
+        raise ValueError(
+            "El plazo de cancelación de la agencia terminó el día de salida "
+            f"({salida.strftime('%d/%m/%Y')})"
+        )
+
+    if motivo is None or not str(motivo).strip():
+        raise ValueError("Indica el motivo de la cancelación")
+
+    return True
+
+
+# Se comparan en minúsculas. Incluye ejemplos de 12 o más caracteres,
+# porque las más cortas ya las rechaza el largo mínimo.
+CONTRASENAS_COMUNES = {
+    "123456789012",
+    "1234567890123",
+    "contrasena123",
+    "contraseña123",
+    "password1234",
+    "qwertyuiop12",
+    "abcdefghijkl",
+    "aaaaaaaaaaaa",
+    "viajesaventura",
+}
+
+
+def validar_contrasena(clave: str) -> bool:
+    """Devuelve True si la contraseña sirve. Nunca incluye la clave en el mensaje de error."""
+    if not isinstance(clave, str):
+        raise TypeError("La contraseña debe ser texto")
+
+    if not clave.strip():
+        raise ValueError("La contraseña no puede tener solo espacios")
+    if not 12 <= len(clave) <= 128:
+        raise ValueError("Usa de 12 a 128 caracteres para la contraseña")
+
+    # Solo se normaliza para comparar; el hash se calcula con el texto original.
+    if clave.lower() in CONTRASENAS_COMUNES:
+        raise ValueError("Esa contraseña es demasiado común; elige otra")
+
+    return True
