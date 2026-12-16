@@ -1,7 +1,5 @@
 import sqlite3
 import unittest
-from contextlib import closing
-from datetime import date, timedelta
 from unittest.mock import patch
 
 from db import conectar
@@ -52,14 +50,14 @@ class Integracion(unittest.TestCase):
 
     def test_rf15_reversion(self):
         self.entrar("ana")
-        confirmar = self.repo.confirmar
+        confirmar = self.repo.reservas.confirmar
 
         def fallo(*args):
             confirmar(*args)
             self.assertEqual(self.db.execute("SELECT count(*) FROM detalle").fetchone()[0], 2)
             raise RuntimeError("Interrupción simulada")
 
-        with patch.object(self.repo, "confirmar", side_effect=fallo):
+        with patch.object(self.repo.reservas, "confirmar", side_effect=fallo):
             with self.assertRaisesRegex(RuntimeError, "Interrupción simulada"):
                 self.s.reservar(1, 3, 50000)
         self.assertFalse(self.db.in_transaction)
@@ -74,3 +72,35 @@ class Integracion(unittest.TestCase):
         with self.assertRaises(sqlite3.IntegrityError), self.db:
             self.db.execute("UPDATE paquete SET capacidad=2 WHERE id=1")
         self.assertEqual(self.s.catalogo("Elqui")[0]["libres"], 2)
+
+    def test_rf07_retirar_destinos(self):
+        self.entrar("admin")
+        nuevo = self.s.guardar_destino("Ancud", 5000)
+        self.assertIn("eliminado", self.s.retirar(nuevo))
+        self.assertNotIn(nuevo, [d["id"] for d in self.s.destinos()])
+        self.assertIn("desactivado", self.s.retirar(1))
+        destino = next(d for d in self.s.destinos() if d["id"] == 1)
+        self.assertEqual(destino["activo"], 0)
+
+    def test_rf13_borrar_paquete_sin_ventas(self):
+        self.entrar("admin")
+        self.assertIn("eliminado", self.s.archivar(1))
+        self.assertNotIn(1, [p["id"] for p in self.s.paquetes()])
+        self.assertEqual(self.repo.paquetes.tramos(1), [])
+        self.assertEqual(len(self.s.destinos()), 4)
+
+    def test_rf13_archivar_incluso_con_cancelaciones(self):
+        self.entrar("ana")
+        rid = self.s.reservar(1, 1, 50000)
+        self.s.cancelar(rid)
+        self.entrar("admin")
+        self.assertIn("archivado", self.s.archivar(1))
+        self.entrar("ana")
+        self.assertFalse(self.s.catalogo("Elqui"))
+        self.assertEqual(self.s.historial()[0]["estado"], "cancelada")
+
+    def test_rf15_cambio_de_precio_informa_total(self):
+        self.entrar("ana")
+        with self.assertRaisesRegex(ValueError, "50000 CLP.*150000 CLP"):
+            self.s.reservar(1, 3, 40000)
+        self.assertFalse(self.s.historial())

@@ -157,7 +157,7 @@ class Sistema(unittest.TestCase):
         p=m.paquetes()[0]
         def fijar(n):
             m.guardar_paquete(p["nombre"],p["inicio"],p["fin"],n,[1,2],1)
-        with self.assertRaises(sqlite3.IntegrityError):
+        with self.assertRaisesRegex(ValueError, "3 plazas vendidas"):
             fijar(2)
         fijar(3)
         self.assertEqual(a.catalogo()[0]["libres"],0)

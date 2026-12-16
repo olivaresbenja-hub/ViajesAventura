@@ -1,16 +1,10 @@
 from contextlib import contextmanager
 from datetime import date
-from modelos import Reserva
+from modelos import Reserva, Paquete, Destino
 
-class Repositorio:
+class AccesoSQL:
     def __init__(self, db):
         self.db = db
-
-    @contextmanager
-    def escritura(self):
-        with self.db:
-            self.db.execute("BEGIN IMMEDIATE")
-            yield
 
     def uno(self, sql, *args):
         return self.db.execute(sql, args).fetchone()
@@ -21,6 +15,8 @@ class Repositorio:
     def ejecutar(self, sql, *args):
         return self.db.execute(sql, args).lastrowid
 
+
+class UsuarioRepositorio(AccesoSQL):
     def usuario(self, correo):
         return self.uno("SELECT * FROM usuario WHERE correo=?", correo)
 
@@ -34,6 +30,8 @@ class Repositorio:
     def rol(self, uid):
         return self.uno("SELECT rol FROM usuario WHERE id=? AND activo=1",uid)
 
+
+class DestinoRepositorio(AccesoSQL):
     def destinos(self):
         return self.todos("SELECT * FROM destino ORDER BY nombre")
 
@@ -45,9 +43,16 @@ class Repositorio:
                        nombre,costo,descripcion,activo,uid)
         return uid
 
-    def retirar(self, uid):
-        self.ejecutar("UPDATE destino SET activo=0 WHERE id=?",uid)
+    def usos(self, uid):
+        return self.uno("SELECT count(*) FROM paquete_destino WHERE destino_id=?", uid)[0]
 
+    def retirar(self, uid, conservar):
+        sql = "UPDATE destino SET activo=0 WHERE id=?" if conservar else "DELETE FROM destino WHERE id=?"
+        if not self.db.execute(sql, (uid,)).rowcount:
+            raise ValueError("El destino ya no existe")
+
+
+class PaqueteRepositorio(AccesoSQL):
     def tramos(self, uid):
         return self.todos("""SELECT d.* FROM paquete_destino pd JOIN destino d ON d.id=pd.destino_id
                              WHERE paquete_id=? ORDER BY orden""",uid)
@@ -73,15 +78,37 @@ class Repositorio:
         self.ejecutar("UPDATE paquete SET estado='publicado' WHERE id=?",uid)
         return uid
 
-    def archivar(self, uid):
-        self.ejecutar("UPDATE paquete SET estado='archivado' WHERE id=?",uid)
+    def contar_reservas(self, uid):
+        return self.uno("SELECT count(*) FROM reserva WHERE paquete_id=?", uid)[0]
+
+    def vendidas(self, uid):
+        return self.uno("""SELECT coalesce(sum(plazas),0) FROM reserva
+                         WHERE paquete_id=? AND estado='confirmada'""", uid)[0]
+
+    def retirar(self, uid, conservar):
+        if conservar:
+            self.ejecutar("UPDATE paquete SET estado='archivado' WHERE id=?", uid)
+        else:
+            if not self.db.execute("DELETE FROM paquete WHERE id=?", (uid,)).rowcount:
+                raise ValueError("El paquete ya no existe")
+
+    def ruta(self, ids):
+        return tuple(Destino.desde_fila(self.uno("SELECT * FROM destino WHERE id=?", i))
+                     for i in ids)
 
     def oferta(self):
         return self.todos("SELECT * FROM oferta ORDER BY inicio")
 
     def disponible(self, uid):
-        return self.uno("SELECT * FROM oferta WHERE id=?",uid)
+        fila = self.uno("SELECT * FROM oferta WHERE id=?", uid)
+        if fila:
+            ruta = tuple(Destino.desde_fila(d) for d in self.tramos(uid))
+            return Paquete(fila["nombre"], date.fromisoformat(fila["inicio"]),
+                           date.fromisoformat(fila["fin"]), fila["capacidad"], ruta,
+                           fila["capacidad"] - fila["libres"])
 
+
+class ReservaRepositorio(AccesoSQL):
     def confirmar(self, cliente, paquete, plazas, precio):
         return self.ejecutar("""INSERT INTO reserva(cliente_id,paquete_id,plazas,precio_unitario_clp)
                                VALUES(?,?,?,?)""",cliente,paquete,plazas,precio)
@@ -105,3 +132,25 @@ class Repositorio:
             (estado, motivo, autor, rid))
         if cambio.rowcount != 1:
             raise ValueError("Reserva no disponible")
+
+class Repositorio:
+    """Una sola conexión para toda la operación, incluso cuando intervienen varias tablas."""
+
+    def __init__(self, db):
+        self.db = db
+        self.usuarios = UsuarioRepositorio(db)
+        self.destinos = DestinoRepositorio(db)
+        self.paquetes = PaqueteRepositorio(db)
+        self.reservas = ReservaRepositorio(db)
+
+    def usuario(self, correo):
+        return self.usuarios.usuario(correo)
+
+    def alta(self, *datos):
+        return self.usuarios.alta(*datos)
+
+    @contextmanager
+    def escritura(self):
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            yield

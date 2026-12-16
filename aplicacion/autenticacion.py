@@ -1,0 +1,58 @@
+from hashlib import pbkdf2_hmac
+import hmac
+import re
+import secrets
+import time
+from modelos import Administrador,Cliente
+import reglas_benjamin as reglas
+
+def derivar(clave,sal):
+    return pbkdf2_hmac("sha256",clave.encode(),sal,600_000)
+
+class Autenticacion:
+    def __init__(self, repo, reloj=time.time):
+        self._r = repo.usuarios
+        self._escritura = repo.escritura
+        self._id = None
+        self._reloj = reloj
+
+    def registrar(self,nombre,correo,clave):
+        nombre,correo = nombre.strip(),correo.strip().lower()
+        if not 1 <= len(nombre) <= 80 or len(correo)>254 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+",correo):
+            raise ValueError("Revisa el nombre y el correo")
+        reglas.validar_contrasena(clave)
+        sal = secrets.token_bytes(16)
+        with self._escritura():
+            if self._r.usuario(correo):
+                raise ValueError("Correo ya registrado")
+            return self._r.alta(nombre,correo,sal,derivar(clave,sal),"cliente")
+
+    def salir(self):
+        self._id = None
+
+    def entrar(self,correo,clave):
+        self.salir()
+        with self._escritura():
+            u = self._r.usuario(correo.strip().lower())
+            ahora = int(self._reloj())
+            actual = derivar(clave[:129], u["sal"] if u else bytes(16))
+            if u and u["activo"] and ahora >= u["bloqueo"]:
+                if hmac.compare_digest(actual,u["clave_hash"]):
+                    self._r.intentos(u["id"],0,0)
+                    self._id = u["id"]
+                    return u["rol"]
+                n = u["fallos"] + 1
+                self._r.intentos(u["id"],0 if n>=5 else n,ahora+300 if n>=5 else 0)
+        raise PermissionError("Acceso rechazado. Tras 5 fallos espera 5 minutos.")
+
+    def usuario(self):
+        fila = self._r.rol(self._id)
+        if fila:
+            return {"administrador":Administrador,"cliente":Cliente}[fila["rol"]](self._id)
+        raise PermissionError("Sin permiso")
+
+    def exigir(self,accion):
+        usuario = self.usuario()
+        if not usuario.permite(accion):
+            raise PermissionError("Sin permiso")
+        return usuario.id

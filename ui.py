@@ -196,7 +196,7 @@ class Aplicacion:
             f=self.fila(p)
             self.boton(f,"Editar",lambda x=d:self.editar_destino(x))
             if d["activo"]:
-                self.boton(f,"Desactivar",lambda x=d:self.baja(x["id"],False))
+                self.boton(f,"Retirar",lambda x=d:self.baja(x["id"],False))
 
     def editar_destino(self,d=None):
         self.pagina("Datos del destino")
@@ -210,13 +210,12 @@ class Aplicacion:
         self.boton(self.fila(p),"Guardar y activar",guardar)
 
     def baja(self,uid,paquete):
-        if messagebox.askyesno("Retirar","¿Retirar de la oferta? Se conservarán las reservas."):
-            if paquete:
-                self.s.archivar(uid)
-                self.paquetes()
-            else:
-                self.s.retirar(uid)
-                self.destinos()
+        aviso = ("Sin reservas, el paquete se eliminará. Con historial se archivará." if paquete
+                 else "Sin itinerarios asociados, el destino se eliminará. Si está en uso se desactivará.")
+        if messagebox.askyesno("Retirar", aviso + "\n¿Continuar?"):
+            resultado = self.s.archivar(uid) if paquete else self.s.retirar(uid)
+            messagebox.showinfo("Catálogo", resultado)
+            self.paquetes() if paquete else self.destinos()
 
     def paquetes(self):
         self.pagina("Paquetes turísticos")
@@ -228,7 +227,7 @@ class Aplicacion:
             if v["estado"]=="publicado":
                 f=self.fila(p)
                 self.boton(f,"Editar",lambda x=v:self.editar_paquete(x))
-                self.boton(f,"Archivar",lambda x=v:self.baja(x["id"],True))
+                self.boton(f,"Retirar",lambda x=v:self.baja(x["id"],True))
 
     def editar_paquete(self,v=None):
         self.pagina("Datos del viaje")
