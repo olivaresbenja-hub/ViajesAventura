@@ -23,6 +23,18 @@ class UsuarioRepositorio(AccesoSQL):
     def usuario(self, correo):
         return self.uno("SELECT * FROM usuario WHERE correo=?", correo)
 
+    def ficha(self, correo):
+        return self.uno("""SELECT f.id,f.nombre,f.correo FROM ficha f
+                            LEFT JOIN usuario u ON u.id=f.usuario_id
+                            WHERE f.correo=? AND (f.usuario_id IS NULL OR u.activo=1)""", correo)
+
+    def nueva_ficha(self, nombre, correo):
+        return self.ejecutar("INSERT INTO ficha(nombre,correo) VALUES(?,?)", nombre, correo)
+
+    def correo_ocupado(self, correo):
+        return self.uno("SELECT 1 FROM ficha WHERE correo=? UNION SELECT 1 FROM usuario WHERE correo=?",
+                        correo, correo)
+
     def alta(self, nombre, correo, sal, clave, rol):
         return self.ejecutar("INSERT INTO usuario(nombre,correo,sal,clave_hash,rol) VALUES(?,?,?,?,?)",
                              nombre,correo,sal,clave,rol)
@@ -116,22 +128,27 @@ class PaqueteRepositorio(AccesoSQL):
 
 
 class ReservaRepositorio(AccesoSQL):
-    def confirmar(self, cliente, paquete, plazas, precio):
-        return self.ejecutar("""INSERT INTO reserva(cliente_id,paquete_id,plazas,precio_unitario_clp)
-                               VALUES(?,?,?,?)""",cliente,paquete,plazas,precio)
+    def titular(self, usuario):
+        return self.uno("SELECT id FROM ficha WHERE usuario_id=?", usuario)["id"]
 
-    def historial(self, cliente):
-        filas = self.todos("""SELECT r.*,p.nombre,p.inicio,p.fin,u.nombre AS titular FROM reserva r
-                            JOIN paquete p ON p.id=r.paquete_id JOIN usuario u ON r.cliente_id=u.id
-                            WHERE (? IS NULL OR cliente_id=?) ORDER BY r.id DESC""", cliente,cliente)
+    def confirmar(self, cliente, paquete, plazas, precio, autor):
+        return self.ejecutar("""INSERT INTO reserva(cliente_id,paquete_id,plazas,precio_unitario_clp,creada_por)
+                               VALUES(?,?,?,?,?)""",cliente,paquete,plazas,precio,autor)
+
+    def historial(self, cliente, *, agente=None):
+        filas = self.todos("""SELECT r.*,p.nombre,p.inicio,p.fin,u.nombre AS titular,a.nombre AS vendedor FROM reserva r
+                            JOIN paquete p ON p.id=r.paquete_id JOIN ficha u ON r.cliente_id=u.id JOIN usuario a ON a.id=r.creada_por
+                            WHERE (? IS NULL OR u.usuario_id=?) AND (? IS NULL OR r.creada_por=?)
+                            ORDER BY r.id DESC""", cliente,cliente,agente,agente)
         return [dict(r,detalle=self.todos("SELECT * FROM detalle WHERE reserva_id=? ORDER BY orden",r['id']))
                 for r in filas]
 
     def buscar_reserva(self, rid, cliente):
-        fila = self.uno("""SELECT r.*,p.inicio FROM reserva r JOIN paquete p ON p.id=r.paquete_id
-                         WHERE r.id=? AND (? IS NULL OR cliente_id=?)""",rid,cliente,cliente)
+        fila = self.uno("""SELECT r.*,p.inicio,f.usuario_id FROM reserva r JOIN paquete p ON p.id=r.paquete_id
+                         JOIN ficha f ON f.id=r.cliente_id
+                         WHERE r.id=? AND (? IS NULL OR f.usuario_id=?)""",rid,cliente,cliente)
         if fila:
-            return Reserva(fila["id"], fila["cliente_id"], date.fromisoformat(fila["inicio"]), fila["estado"])
+            return Reserva(fila["id"], fila["usuario_id"], date.fromisoformat(fila["inicio"]), fila["estado"])
 
     def cancelar(self, rid, estado, motivo, autor):
         cambio = self.db.execute("""UPDATE reserva SET estado=?, motivo=?, cancelada_por=?,
