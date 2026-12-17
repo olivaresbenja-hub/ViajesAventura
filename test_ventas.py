@@ -99,6 +99,19 @@ class Ventas(unittest.TestCase):
             segunda.vender(f, 1, self.v)
         self.assertEqual(segunda.mis_ventas(), [])
 
+    def test_agregar_agente_a_demo_anterior(self):
+        from demo import agregar_agente
+        ana = self.acceso("ana")
+        rid = ana.reservar(1, 1, 50000)
+        with self.db:
+            self.db.execute("DELETE FROM usuario WHERE rol='agente'")
+        credenciales = agregar_agente(self.db)
+        with self.assertRaises(ValueError):
+            agregar_agente(self.db)
+        correo, clave = next(iter(credenciales.items()))
+        self.assertEqual(Servicios(self.repo).entrar(correo, clave), "agente")
+        self.assertEqual(ana.historial()[0]["id"], rid)
+
     def test_migracion_v3(self):
         with TemporaryDirectory() as tmp, closing(conectar(Path(tmp)/"anterior.db")) as db:
             for archivo in ("esquema.sql", "v3.sql"):
