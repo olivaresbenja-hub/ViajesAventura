@@ -9,7 +9,7 @@
 <text x="52" y="104.0" text-anchor="start" font-family="Georgia, sans-serif" font-size="46" font-weight="400" fill="#103e3b">Clases del dominio</text>
 <text x="55" y="146.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="21" font-weight="400" fill="#40625b">UML   /   modelos.py    ·    Los perfiles implementan la autorización y los plazos. El paquete valida cupos y calcula el precio.</text>
 <polyline points="55,995 1545,995"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1"/>
-<text x="55" y="1031.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">CUADERNO DE VIAJE     /     Versión técnica a7eb5b7</text>
+<text x="55" y="1031.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">CUADERNO DE VIAJE     /     Versión técnica d7378a3</text>
 <text x="1545" y="1031.0" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">17 DIC 2026</text>
 <rect x="60" y="190" width="392" height="172" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="5"/>
 <rect x="60" y="190" width="392" height="52" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="4"/>
@@ -64,7 +64,7 @@
 <polyline points="248,468 248,362"  marker-end="url(#isa)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
 <polyline points="452,815 498,815 498,395 347,395 347,362"  marker-end="url(#isa)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
 <polyline points="452,534 609,534"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
-<text x="477" y="521.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">1</text>
+<text x="477" y="521.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">0..1</text>
 <text x="581" y="521.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">0..*</text>
 <text x="530" y="558.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#9a4028">titular</text>
 <polyline points="800,435 800,275 452,275" stroke-dasharray="7 6" marker-end="url(#dep)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
@@ -77,11 +77,13 @@
 <text x="1376" y="496.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">0..*</text>
 <text x="1391" y="667.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">2..100</text>
 <text x="1434" y="576.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#9a4028">ruta ordenada</text>
-<rect x="557" y="721" width="516" height="181" fill="#e1eee4" stroke="none" stroke-width="1.7" rx="8"/>
-<text x="577" y="756.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#103e3b">Lectura del modelo</text>
-<text x="577" y="790.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">Triángulo vacío   ·   herencia hacia Usuario</text>
-<text x="577" y="818.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">Flecha discontinua   ·   dependencia</text>
-<text x="577" y="846.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">Línea continua   ·   asociación y multiplicidad</text>
-<text x="577" y="874.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">Las instancias de dominio son inmutables.</text>
-<text x="800" y="965.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#40625b">El enlace de Reserva con Paquete se resuelve en el repositorio. El servicio registra el cambio de estado y el autor.</text>
+<rect x="609" y="751" width="390" height="172" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="5"/>
+<rect x="609" y="751" width="390" height="52" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="4"/>
+<text x="626" y="785.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#fffdf5">AgenteVentas</text>
+<text x="626" y="833.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">Ventas asistidas, sin cancelación</text>
+<polyline points="609,840 999,840"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
+<text x="626" y="874.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">+ permite(accion): bool</text>
+<text x="626" y="901.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">+ puede_cancelar(...) → denegado</text>
+<polyline points="609,820 552,820 552,383 411,383 411,362"  marker-end="url(#isa)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="800" y="976.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#40625b">El titular puede tener una ficha sin cuenta. El agente que vende no adquiere permisos de cancelación.</text>
 </svg>

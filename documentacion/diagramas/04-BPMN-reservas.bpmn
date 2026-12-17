@@ -6,7 +6,7 @@
   </bpmn:collaboration>
   <bpmn:process id="R1" name="Confirmar plazas" isExecutable="false">
     <bpmn:laneSet id="carriles_R1">
-      <bpmn:lane id="R1_rol0" name="Cliente">
+      <bpmn:lane id="R1_rol0" name="Cliente o agente">
         <bpmn:flowNodeRef>R1_inicio</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>R1_a</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>R1_b</bpmn:flowNodeRef>
@@ -23,7 +23,7 @@
     <bpmn:startEvent id="R1_inicio">
       <bpmn:outgoing>R1_f0</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:task id="R1_a" name="Elegir viaje y cantidad">
+    <bpmn:task id="R1_a" name="Elegir titular, viaje y plazas">
       <bpmn:incoming>R1_f0</bpmn:incoming>
       <bpmn:outgoing>R1_f1</bpmn:outgoing>
     </bpmn:task>
@@ -40,7 +40,7 @@
       <bpmn:outgoing>R1_f4</bpmn:outgoing>
       <bpmn:outgoing>R1_f6</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:task id="R1_e" name="Guardar reserva y detalle">
+    <bpmn:task id="R1_e" name="Guardar titular, autor y detalle">
       <bpmn:incoming>R1_f4</bpmn:incoming>
       <bpmn:outgoing>R1_f5</bpmn:outgoing>
     </bpmn:task>
@@ -65,7 +65,7 @@
   </bpmn:process>
   <bpmn:process id="R2" name="Cancelar reserva" isExecutable="false">
     <bpmn:laneSet id="carriles_R2">
-      <bpmn:lane id="R2_rol0" name="Cliente o agencia">
+      <bpmn:lane id="R2_rol0" name="Cliente o administrador">
         <bpmn:flowNodeRef>R2_inicio</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>R2_a</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>R2_b</bpmn:flowNodeRef>

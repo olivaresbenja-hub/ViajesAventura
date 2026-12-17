@@ -9,20 +9,21 @@
 <text x="52" y="104.0" text-anchor="start" font-family="Georgia, sans-serif" font-size="46" font-weight="400" fill="#103e3b">Reserva y cancelación</text>
 <text x="55" y="146.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="21" font-weight="400" fill="#40625b">BPMN   /   Dos procesos independientes. La cancelación se inicia desde una reserva existente.</text>
 <polyline points="55,995 1545,995"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1"/>
-<text x="55" y="1031.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">CUADERNO DE VIAJE     /     Versión técnica a7eb5b7</text>
+<text x="55" y="1031.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">CUADERNO DE VIAJE     /     Versión técnica d7378a3</text>
 <text x="1545" y="1031.0" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">17 DIC 2026</text>
 <rect x="50" y="180" width="1500" height="358" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="0"/>
 <rect x="50" y="180" width="1500" height="48" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="0"/>
-<text x="72" y="212.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="21" font-weight="600" fill="#fffdf5">R1     Confirmar plazas      ·      CU06–07     /     RF10, RF14 y RF15</text>
+<text x="72" y="212.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="21" font-weight="600" fill="#fffdf5">R1     Confirmar plazas      ·      CU06–07 y CU12–13     /     RF10, RF14, RF15 y RF20–21</text>
 <rect x="51" y="229" width="124" height="308" fill="#e1eee4" stroke="none" stroke-width="1.7" rx="0"/>
 <polyline points="50,381 1550,381"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
 <polyline points="175,228 175,538"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
-<text x="112" y="311.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Cliente</text>
+<text x="112" y="300.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Cliente o</text>
+<text x="112" y="322.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">agente</text>
 <text x="112" y="466.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Sistema</text>
 <ellipse cx="221" cy="305" rx="17" ry="17" fill="#fffdf5" stroke="#103e3b" stroke-width="2"/>
 <rect x="278.0" y="264" width="182" height="82" fill="#faf6ea" stroke="#103e3b" stroke-width="2" rx="13"/>
-<text x="369" y="300.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Elegir viaje</text>
-<text x="369" y="322.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">y cantidad</text>
+<text x="369" y="300.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Elegir titular,</text>
+<text x="369" y="322.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">viaje y plazas</text>
 <rect x="517.0" y="264" width="182" height="82" fill="#faf6ea" stroke="#103e3b" stroke-width="2" rx="13"/>
 <text x="608" y="300.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Revisar total</text>
 <text x="608" y="322.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">y confirmar</text>
@@ -37,8 +38,8 @@
 <polyline points="707,460 804,460"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
 <text x="838" y="410.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">¿Venta válida?</text>
 <rect x="992.0" y="419" width="196" height="82" fill="#e1eee4" stroke="#103e3b" stroke-width="2" rx="13"/>
-<text x="1090" y="455.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Guardar reserva</text>
-<text x="1090" y="477.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">y detalle</text>
+<text x="1090" y="455.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Guardar titular,</text>
+<text x="1090" y="477.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">autor y detalle</text>
 <polyline points="872,460 992,460"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
 <text x="927" y="448.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">Sí</text>
 <ellipse cx="1320" cy="460" rx="17" ry="17" fill="#fffdf5" stroke="#103e3b" stroke-width="5"/>
@@ -58,7 +59,7 @@
 <polyline points="50,765 1550,765"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
 <polyline points="175,612 175,922"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
 <text x="112" y="684.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Cliente o</text>
-<text x="112" y="706.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">agencia</text>
+<text x="112" y="706.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">admin.</text>
 <text x="112" y="850.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Sistema</text>
 <ellipse cx="222" cy="689" rx="17" ry="17" fill="#fffdf5" stroke="#103e3b" stroke-width="2"/>
 <rect x="291.0" y="648" width="200" height="82" fill="#faf6ea" stroke="#103e3b" stroke-width="2" rx="13"/>

@@ -15,7 +15,7 @@ Si la demostración ya existe, ejecuta solamente `python main.py`. El [manual de
 
 ## Documentación
 
-- [Necesidades, prioridades y 27 requisitos](documentacion/Requerimientos.md)
+- [Necesidades, prioridades y 30 requisitos](documentacion/Requerimientos.md)
 - [Matriz de trazabilidad y pruebas](documentacion/Matriz.md)
 - [Gestión ágil, Product Backlog y Sprint Backlog](documentacion/Gestion_agil.md)
 - [Diagramas de casos de uso, clases, datos y procesos](documentacion/Modelo.md)
@@ -24,8 +24,17 @@ Si la demostración ya existe, ejecuta solamente `python main.py`. El [manual de
 ## Comprobación
 
 ```powershell
-python -B -m unittest -v test_sistema practica test_benjamin test_integracion test_almacenamiento test_cuaderno prueba_interfaz
+python -B -m unittest -v test_ventas test_sistema practica test_benjamin test_integracion test_almacenamiento test_cuaderno prueba_interfaz
 python -B medir_catalogo.py
 ```
 
-Las pruebas generan datos temporales. La medición cubre la consulta del servicio y excluye el dibujo de la pantalla. El esquema inicial se actualiza a v3 desde db.py. No se necesita un servidor externo.
+Las pruebas generan datos temporales. La medición cubre la consulta del servicio y excluye el dibujo de la pantalla. El esquema inicial se actualiza a v4 desde db.py. No se necesita un servidor externo.
+
+## Venta asistida
+
+En una demo nueva tengo cuatro cuentas con contraseñas aleatorias. Para una demo anterior sin agente cierro la aplicación y ejecuto una sola vez `python demo.py --agregar-agente`. Conservo las reservas y las cuentas existentes. La migración de SQLite a v4 guarda una copia de la base anterior si hay usuarios. No uso el programa v3 para abrir la base actualizada.
+
+1. Entro con agente@viajes.invalid y la clave que imprimió la terminal.
+2. Busco ana@viajes.invalid, elijo «Usar esta ficha» y confirmo tres plazas de Valle del Elqui. En una demo limpia obtengo $150.000.
+3. En Mis ventas veo la operación. Al entrar como Ana veo la misma reserva en Mis reservas. En el detalle administrativo compruebo quién la registró.
+4. Para un cliente sin cuenta uso Clientes y Nueva ficha. Registro un nombre y un correo ficticios. La ficha no crea acceso ni permite registrarse después con ese mismo correo sin un proceso de verificación, que queda fuera de esta versión.

@@ -1,6 +1,6 @@
 # Matriz de trazabilidad · Viajes Aventura
 
-**17 de diciembre de 2026 · Código 2b545c5 · Windows y Python 3.11**
+**17 de diciembre de 2026 · Código d7378a3 · Windows y Python 3.11**
 
 El [catálogo de requisitos](Requerimientos.md) desarrolla la prioridad, el actor y la aceptación. CU remite a la lámina 01. Las clases y tablas se identifican en 02 y 03. R1 y R2 son los procesos de la lámina 04. A1 y A2 son los de la 05. Acceso y autorización son condiciones comunes de los procesos privados. [Abrir los modelos](Modelo.md).
 
@@ -27,18 +27,21 @@ La evidencia indica qué prueba se ejecutó. Un resultado favorable se limita a 
 | RF17 | Cancelar una sola vez antes de salir | CU09 · R2 | Cliente · Reserva.cancelar | test_doble, test_mismo_dia, test_rf17_autor_de_cancelacion | Pasa en los casos ensayados. |
 | RF18 | Resumir confirmadas y buscar por viaje o destino | CU10 · consulta independiente | Reservas.resumen · ui.py | test_agencia, test_rf04_admin_no_reserva, test_filtro_global | Filtré por Vicuña sin cambiar el total global. Verifiqué el filtro con Tk oculto con ayuda de Codex. |
 | RF19 | Cancelar como agencia hasta el día de salida con motivo y responsable | CU11 · R2 | Administrador · Reserva.cancelar | test_cp34b_agencia_y_cliente_en_salida, test_cp35_agencia_fuera_de_plazo, test_cp36_sin_motivo, test_agencia | Pasa en los casos ensayados. |
+| RF20 | Buscar o registrar ficha | CU12 | UsuarioRepositorio · ficha | test_venta_sin_cuenta, test_agente_ficha_y_venta, test_ficha_inactiva_y_precio | Ficha sin contraseña y búsqueda exacta. |
+| RF21 | Venta asistida | CU13 · R1 | Reservas.vender · reserva | test_titular_y_autor, test_agente_cuenta_existente, test_dos_agentes | Cupos compartidos y titular conservado. |
+| RF22 | Ventas propias y permisos | CU14 | AgenteVentas · mis_ventas | test_dos_agentes, test_permisos, test_agregar_agente_a_demo_anterior | Acceso limitado al agente activo. |
 | RNF01 | PBKDF2 con sal individual | CU01–02 | Autenticacion · usuario | test_registro, test_limites_longitud, test_contrasena_comun | Pasa en los casos ensayados. |
 | RNF02 | Verificar la sesión y el rol en el servicio | CU02–11 | Usuario · Autenticacion | test_rnf02_cuenta_desactivada | Pasa en los casos ensayados. |
 | RNF03 | Mantener atomicidad e integridad referencial | A1/A2 y R1/R2 | Repositorio.escritura · db.py | test_rf15_reversion, test_concurrencia | Pasa en los casos ensayados. |
-| RNF04 | Conservar datos al reabrir y migrar | A1/A2 y R1/R2 | db.py · almacenamiento.py | test_migrar_v2_con_historial, test_demo_separada_y_respaldo | Pasa en los casos ensayados. |
-| RNF05 | Al menos 19 de 20 consultas bajo 2 s con 1.000 paquetes | CU06 | Paquetes.catalogo | medir_catalogo.py | 20/20 bajo 2 s. De 241,45 a 312,66 ms. |
+| RNF04 | Conservar datos al reabrir y migrar | A1/A2 y R1/R2 | db.py · almacenamiento.py | test_migrar_v2_con_historial, test_migracion_v3, test_demo_separada_y_respaldo | Pasa en los casos ensayados. |
+| RNF05 | Al menos 19 de 20 consultas bajo 2 s con 1.000 paquetes | CU06 | Paquetes.catalogo | medir_catalogo.py | 20/20 bajo 2 s. De 181,57 a 205,55 ms. |
 | RNF06 | Mensajes en español y formularios utilizables | CU01–11 | Aplicacion · ui.py | test_total_y_cupos, test_proxima_y_desglose, test_itinerario_editable_y_bloqueado | Recorridos de widgets aprobados. Falta comprobar escala y legibilidad en destino. |
 | RNF07 | Probar sin interfaz y alinear UML y código | Todos | modelos.py · servicios.py | 65 pruebas fuera de la interfaz y cotejo con 02 y 03 | Se cotejaron los seis tipos del dominio y las tablas. |
 | RNF08 | Separar y proteger datos personales | CU01–11 | permisos.py · almacenamiento.py | test_respaldo_con_lector_adicional, test_permisos_antes_de_escribir_o_abrir, test_archivo_exclusivo | ACL temporal verificada en Windows. Pendiente otra cuenta real y otro equipo. |
 
 ## Resultados reproducibles
 
-Ejecutar los comandos del [README](../README.md) desde la raíz del proyecto. En el ensayo de Windows con Tkinter se completaron 74 pruebas, incluidas seis de widgets con ventanas ocultas. Se corrigió el cierre de Tk cancelando las tareas pendientes de cada raíz de prueba. La verificación del permiso de un lector adicional se limita a Windows.
+Ejecutar los comandos del [README](../README.md) desde la raíz del proyecto. En el ensayo de Windows con Tkinter se completaron 83 pruebas, incluidas ocho de widgets con ventanas ocultas. Se corrigió el cierre de Tk cancelando las tareas pendientes de cada raíz de prueba. La verificación del permiso de un lector adicional se limita a Windows.
 
 - [Registro de unittest](evidencias/pruebas.txt)
 - [Veinte mediciones del servicio de catálogo](evidencias/rendimiento.txt)

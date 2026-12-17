@@ -1,3 +1,10 @@
+test_agregar_agente_a_demo_anterior (test_ventas.Ventas.test_agregar_agente_a_demo_anterior) ... ok
+test_dos_agentes (test_ventas.Ventas.test_dos_agentes) ... ok
+test_ficha_inactiva_y_precio (test_ventas.Ventas.test_ficha_inactiva_y_precio) ... ok
+test_migracion_v3 (test_ventas.Ventas.test_migracion_v3) ... ok
+test_permisos (test_ventas.Ventas.test_permisos) ... ok
+test_titular_y_autor (test_ventas.Ventas.test_titular_y_autor) ... ok
+test_venta_sin_cuenta (test_ventas.Ventas.test_venta_sin_cuenta) ... ok
 test_01_elqui (test_sistema.Sistema.test_01_elqui) ... ok
 test_agencia (test_sistema.Sistema.test_agencia) ... ok
 test_bloqueo (test_sistema.Sistema.test_bloqueo) ... ok
@@ -66,26 +73,16 @@ test_hora_local (test_cuaderno.Calendario.test_hora_local) ... ok
 test_largo (test_cuaderno.Calendario.test_largo) ... ok
 test_posicion_por_fecha (test_cuaderno.Calendario.test_posicion_por_fecha) ... ok
 test_recorte (test_cuaderno.Calendario.test_recorte) ... ok
+test_agente_cuenta_existente (prueba_interfaz.ReservaVisual.test_agente_cuenta_existente) ... ok
+test_agente_ficha_y_venta (prueba_interfaz.ReservaVisual.test_agente_ficha_y_venta) ... ok
 test_confirmacion_desactualizada (prueba_interfaz.ReservaVisual.test_confirmacion_desactualizada) ... ok
 test_filtro_global (prueba_interfaz.ReservaVisual.test_filtro_global) ... ok
 test_historial_y_plazo (prueba_interfaz.ReservaVisual.test_historial_y_plazo) ... ok
-test_itinerario_editable_y_bloqueado (prueba_interfaz.ReservaVisual.test_itinerario_editable_y_bloqueado) ... can't invoke "event" command: application has been destroyed
-    while executing
-"event generate $w <<ThemeChanged>>"
-    (procedure "ttk::ThemeChanged" line 6)
-    invoked from within
-"ttk::ThemeChanged"
-can't invoke "event" command: application has been destroyed
-    while executing
-"event generate $w <<ThemeChanged>>"
-    (procedure "ttk::ThemeChanged" line 6)
-    invoked from within
-"ttk::ThemeChanged"
-ok
+test_itinerario_editable_y_bloqueado (prueba_interfaz.ReservaVisual.test_itinerario_editable_y_bloqueado) ... ok
 test_proxima_y_desglose (prueba_interfaz.ReservaVisual.test_proxima_y_desglose) ... ok
 test_total_y_cupos (prueba_interfaz.ReservaVisual.test_total_y_cupos) ... ok
 
 ----------------------------------------------------------------------
-Ran 74 tests in 68.287s
+Ran 83 tests in 72.209s
 
 OK

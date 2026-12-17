@@ -1,4 +1,4 @@
-# Viajes Aventura · Modelos de la versión 2b545c5
+# Viajes Aventura · Modelos de la versión d7378a3
 
 ## Índice de modelos
 
@@ -6,9 +6,9 @@
 
 | Lámina vectorial | Lectura | Referencia técnica |
 |---|---|---|
-| [01 · Casos de uso](diagramas/01-Casos-de-uso.svg) | Visitante, cliente y administrador. CU01 a CU11. | ui.py y servicios.py |
-| [02 · Clases](diagramas/02-Clases.svg) | Las seis clases del dominio y sus operaciones. | modelos.py y reglas_benjamin.py |
-| [03 · Entidad y relación](diagramas/03-Entidad-relacion.svg) | Datos, autoría y conservación de precios. | esquema.sql y v3.sql |
+| [01 · Casos de uso](diagramas/01-Casos-de-uso.svg) | Visitante, cliente, agente y administrador. CU01 a CU14. | ui.py y servicios.py |
+| [02 · Clases](diagramas/02-Clases.svg) | Las siete clases del dominio y sus operaciones. | modelos.py y reglas_benjamin.py |
+| [03 · Entidad y relación](diagramas/03-Entidad-relacion.svg) | Datos, autoría y conservación de precios. | esquema.sql, v3.sql y v4.sql |
 | [04 · Reserva y cancelación](diagramas/04-BPMN-reservas.svg) | R1 confirma una venta. R2 evalúa una cancelación posterior. | aplicacion/reservas.py |
 | [05 · Administración del catálogo](diagramas/05-BPMN-catalogo.svg) | A1 crea o edita. A2 resuelve las bajas según referencias. | aplicacion/destinos.py y aplicacion/paquetes.py |
 
@@ -67,8 +67,13 @@ classDiagram
         +desde_fila(fila) Destino
     }
     Usuario <|-- Administrador
+    class AgenteVentas {
+        +permite(accion) bool
+        +puede_cancelar(reserva, hoy, motivo)
+    }
+    Usuario <|-- AgenteVentas
     Usuario <|-- Cliente
-    Cliente "1" -- "0..*" Reserva : titular
+    Cliente "0..1" -- "0..*" Reserva : titular
     Reserva ..> Usuario : consulta permiso
     Paquete "1" -- "0..*" Reserva : salida contratada
     Paquete "0..*" o-- "2..100" Destino : ruta ordenada
@@ -76,11 +81,19 @@ classDiagram
 
 La multiplicidad de destinos corresponde a un paquete listo para vender. El borrador SQL puede estar vacío durante una transacción. El enlace entre Reserva y Paquete se resuelve mediante el repositorio. Los objetos son inmutables. Reserva.cancelar devuelve el estado y el motivo que el servicio guarda con la identidad de la sesión. El cambio se confirma en SQLite al terminar la transacción.
 
-## Entidad y relación · SQLite v3
+## Entidad y relación · SQLite v4
 
 ```mermaid
 erDiagram
-    usuario ||--o{ reserva : contrata
+    usuario ||--o{ reserva : registra
+    usuario o|--o| ficha : acceso
+    ficha ||--o{ reserva : titular
+    ficha {
+        INTEGER id PK
+        INTEGER usuario_id FK,UK
+        TEXT nombre
+        TEXT correo UK
+    }
     usuario o|--o{ reserva : cancela
     paquete ||--o{ reserva : recibe
     paquete ||--o{ paquete_destino : ordena
@@ -121,6 +134,7 @@ erDiagram
     reserva {
         INTEGER id PK
         INTEGER cliente_id FK
+        INTEGER creada_por FK
         INTEGER paquete_id FK
         INTEGER plazas
         INTEGER precio_unitario_clp
@@ -149,3 +163,5 @@ El titular siempre existe. El autor de la cancelación queda vacío en las reser
 - CU05. Si existen reservas incluso canceladas, mantengo nombre, fechas y recorrido. Solo ajusto la capacidad respetando las plazas vendidas. Para otra ruta creo otro paquete.
 - CU07 y R1. Si al confirmar cambian la fecha, el nombre, el recorrido o una tarifa, vuelvo al catálogo sin registrar la venta. Para reservar necesito confirmar la nueva oferta.
 - CU08 y CU10. Consulto historial y resumen sin iniciar R2. Este proceso empieza solo si solicito una cancelación.
+
+En CU12 busco al titular por correo exacto. En CU13 comparo los datos y la oferta dentro de la transacción. CU14 consulta por creada_por. La columna reserva.cliente_id apunta a ficha.id. Para cancelar como cliente, el repositorio resuelve el usuario vinculado a esa ficha.

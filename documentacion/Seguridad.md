@@ -1,6 +1,6 @@
 # Verificación de seguridad y límites de uso
 
-**17 de diciembre de 2026 · Código 2b545c5 · I.16, I.19 e I.20**
+**17 de diciembre de 2026 · Código d7378a3 · I.16, I.19 e I.20**
 
 La aplicación está pensada para demostraciones con datos ficticios. El rol de administrador de la agencia es una propiedad de la cuenta interna. Los permisos sobre archivos corresponden a la cuenta del sistema operativo. Una persona que controle esa cuenta de Windows puede abrir el archivo SQLite fuera del programa.
 
@@ -31,3 +31,7 @@ El comportamiento de creación de carpetas con permisos explícitos se contrast�
 En el formulario de destinos comparo los campos que cargué con la fila actual antes de guardar o retirar. Si el identificador se reutilizó y los datos cambiaron, rechazo la operación. La comparación de contenido no distingue dos filas idénticas. En el catálogo comparo la oferta dentro de la transacción y valido de nuevo la disponibilidad. El cambio de plazas libres por otra compra no invalida la oferta si todavía hay suficientes.
 
 Los métodos internos conservan la llamada directa para pruebas y operaciones sin pantalla. En una nueva interfaz tendría que pasar también la oferta y la ficha originales para proteger la confirmación. Comprobé los escenarios con ayuda de Codex en test_destino_reemplazado, test_confirmacion_desactualizada y test_oferta_modificada. Para las cuentas limité el registro a un formato ASCII habitual. La prueba test_correo_dominio comprueba estructura, sin confirmar que el buzón exista.
+
+## Ventas asistidas
+
+Limité al agente a buscar por correo exacto y consultar sus ventas. La respuesta incluye nombre, identificador de ficha y correo. Un agente autorizado podría averiguar si un correo existe. No incorporé búsquedas masivas ni acceso al historial completo. La ficha sin cuenta no permite iniciar sesión ni vincularse por coincidencia de correo. Para activarla más adelante habría que verificar la identidad. En la versión de demostración no ofrezco esa vinculación.

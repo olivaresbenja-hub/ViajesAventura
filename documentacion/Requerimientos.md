@@ -1,6 +1,6 @@
 # Viajes Aventura · Requerimientos y criterios de aceptación
 
-**TI3021 · ES4 · 17 de diciembre de 2026 · Código de referencia 2b545c5**
+**TI3021 · ES4 · 17 de diciembre de 2026 · Código de referencia d7378a3**
 
 La agencia necesita saber qué puede vender, a qué precio y quién tiene una reserva. El administrador opera el catálogo. El cliente se registra, elige un viaje y reserva plazas. El sistema de escritorio utiliza Python y una base SQLite local. La demostración incluye dos viajes de Chile y cuentas ficticias.
 
@@ -10,7 +10,7 @@ La agencia necesita saber qué puede vender, a qué precio y quién tiene una re
 |---|---|---|---|
 | P1 | Falta de control sobre los destinos | Una baja deja de ofrecer las salidas afectadas y conserva el historial. | RF05–08, RF11 |
 | P2 | Dificultad para armar y cotizar paquetes | El orden se conserva y la suma de tramos determina la tarifa. | RF09–14, RNF03 |
-| P3 | Registro y seguimiento manual de reservas | Una operación confirmada conserva precio, detalle y titular al reabrir. | RF15–19, RNF03–04 |
+| P3 | Registro y seguimiento manual de reservas | Una operación confirmada conserva precio, detalle y titular al reabrir. | RF15–22, RNF03–04 |
 | P4 | Exposición de datos de clientes | Se autentica y autoriza cada operación sensible. Los archivos se verifican antes de usarlos. | RF01–04, RF16, RNF01–02 y RNF08 |
 | P5 | Tiempo dedicado a tareas manuales | El cliente filtra viajes y la agencia consulta plazas e importes. | RF10, RF14, RF18, RNF05–07 |
 
@@ -18,7 +18,7 @@ La agencia necesita saber qué puede vender, a qué precio y quién tiene una re
 
 **M · Imprescindible.** La guía lo pide directamente o su ausencia permite perder información, vender plazas inexistentes o acceder a datos ajenos. **A · Alta.** Mejora la operación y completa el alcance acordado. Depende de una función imprescindible. Ambas categorías están incluidas en el proyecto.
 
-El equipo adoptó como reglas del proyecto los viajes nacionales, CLP enteros, plazos por perfil, bajas según dependencias, cupo sin reservas parciales y conservación de precios. El requisito de la guía de gestionar reservas se resuelve con confirmación, consulta y cancelación trazable. La eliminación física de reservas queda excluida. El importe a devolver es un cálculo informativo. La aplicación no procesa pagos.
+Adopté como reglas del proyecto los viajes nacionales, CLP enteros, plazos por perfil, bajas según dependencias, cupo sin reservas parciales y conservación de precios. El requisito de la guía de gestionar reservas se resuelve con confirmación, consulta y cancelación trazable. La eliminación física de reservas queda excluida. El importe a devolver es un cálculo informativo. La aplicación no procesa pagos.
 
 ## Requisitos funcionales
 
@@ -45,6 +45,9 @@ Cada fila expresa la acción del sistema y una comprobación concreta. CU identi
 | RF17 | A · P3 | Cliente · CU09 | Cancelar una reserva propia confirmada antes del día de salida. | Liberar las plazas una vez y conservar el registro. Rechazar otro titular, cancelación doble y fecha igual o posterior a la salida. |
 | RF18 | A · P3 y P5 | Administrador · CU10 | Consultar reservas, ocupación de 14 días y totales confirmados. | El filtro por viaje o destino modifica la tabla. El resumen conserva el total global y excluye canceladas. El importe corresponde a reservas, no a pagos. |
 | RF19 | A · P3 | Administrador · CU11 | Cancelar como agencia hasta el día de salida inclusive. | Exigir motivo, conservar autor y hora UTC, liberar cupos una vez y mostrar el total a devolver. Rechazar después de la salida. |
+| RF20 | M · P3 | Agente · CU12 | Buscar por correo completo o guardar nombre y correo sin cuenta. | Si la ficha existe, reutilizarla. Rechazar duplicados y no crear credenciales ni permitir la apropiación por registro público. |
+| RF21 | M · P3 | Agente · CU13 | Confirmar para una ficha activa o sin cuenta usando el catálogo. | Guardar titular y autor. Aplicar los mismos cupos y tarifas que en autoservicio. El titular con cuenta puede consultar la reserva. |
+| RF22 | M · P4 | Agente · CU14 | Consultar solo las ventas de la sesión del agente. | Otro agente no ve la venta. Ningún agente puede cancelar ni administrar el catálogo. El administrador puede consultar el autor. |
 
 ## Requisitos no funcionales
 
@@ -53,7 +56,7 @@ Cada fila expresa la acción del sistema y una comprobación concreta. CU identi
 | RNF01 | M · P4 | Credenciales | Derivar con PBKDF2-HMAC-SHA256, 600.000 iteraciones y sal individual aleatoria de 16 bytes. Claves iguales producen resultados distintos. Admitir 12–128 caracteres, excluir solo espacios y las nueve claves comunes definidas. |
 | RNF02 | M · P4 | Autorización | Obtener la identidad de la sesión. Verificar permisos y titularidad en la operación del servicio, aunque se invoque sin interfaz. |
 | RNF03 | M · P2 y P3 | Integridad | Parametrizar valores SQL y activar claves foráneas por conexión. Dos solicitudes por la última plaza producen una sola confirmación. Un error revierte reserva y detalle. |
-| RNF04 | M · P3 | Persistencia | Reabrir la base sin perder registros. Migrar v2 a v3 con copia previa si hay usuarios. Mantener separadas la demostración y la instalación. |
+| RNF04 | M · P3 | Persistencia | Reabrir la base sin perder registros. Migrar v2 o v3 a v4 con copia previa si hay usuarios. Mantener separadas la demostración y la instalación. |
 | RNF05 | A · P5 | Rendimiento | En el equipo de prueba, al menos 19 de 20 consultas del servicio deben tardar menos de 2 s con 1.000 paquetes de dos tramos. El dibujo de la ventana se mide aparte. |
 | RNF06 | M · P5 | Usabilidad | Presentar validaciones en español y permitir corregir antes de confirmar. Mostrar total actualizado y deshabilitar cantidades fuera del cupo. Confirmar bajas y cancelaciones. |
 | RNF07 | M · P5 | Mantenibilidad | Ejecutar pruebas de dominio, servicios y persistencia sin Tk. Mantener correspondencia entre el UML y las clases implementadas. |
