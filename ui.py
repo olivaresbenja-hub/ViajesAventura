@@ -837,7 +837,11 @@ class Aplicacion:
         bloqueado=v and v["con_historial"]
         self.rotulo(ruta,"Orden de visita",24,fuente="Georgia").pack(anchor="w",pady=(0,14))
         if bloqueado:
-            self.rotulo(ruta,"El itinerario se conserva porque el viaje ya tiene historial.",
+            for campo in (nombre,inicio,fin):
+                campo.configure(state="readonly",takefocus=False)
+                self.color(campo,**campo.colores,readonlybackground="lado")
+            self.rotulo(ruta,"Este viaje tiene historial. Solo puedes ajustar las plazas. "
+                        "Para cambiar el nombre, las fechas o el recorrido, crea otro paquete.",
                         15,"suave",wraplength=330,justify="left").pack(anchor="w",pady=5)
         else:
             disponibles=[]
@@ -888,7 +892,7 @@ class Aplicacion:
             self.s.guardar_paquete(nombre.get(),inicio.get(),fin.get(),numero(cap),ids,v["id"] if v else None)
             self.paquetes()
         self.pie_ficha("Guardar cambios" if v else "Guardar",guardar,self.paquetes)
-        nombre.focus_set()
+        (cap if bloqueado else nombre).focus_set()
 
 def numero(e):
     if not e.get().strip().isdecimal():

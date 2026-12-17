@@ -69,12 +69,15 @@ class PaqueteRepositorio(AccesoSQL):
         args = nombre,inicio,fin,capacidad
         if uid is None:
             uid = self.ejecutar("INSERT INTO paquete(nombre,inicio,fin,capacidad) VALUES(?,?,?,?)",*args)
-        elif self.uno("SELECT 1 FROM reserva WHERE paquete_id=?",uid):
-            if destinos != [x['id'] for x in self.tramos(uid)]:
-                raise ValueError("El viaje ya tiene historial")
-            self.ejecutar("UPDATE paquete SET nombre=?,inicio=?,fin=?,capacidad=? WHERE id=?",*args,uid)
-            return uid
         else:
+            actual = self.uno("SELECT nombre,inicio,fin FROM paquete WHERE id=? AND estado='publicado'",uid)
+            if actual is None:
+                raise ValueError("El paquete ya no está disponible. Vuelve al listado.")
+            if self.contar_reservas(uid):
+                if tuple(actual) != (nombre,inicio,fin) or destinos != [x["id"] for x in self.tramos(uid)]:
+                    raise ValueError("El viaje ya tiene historial. Solo puedes cambiar las plazas.")
+                self.ejecutar("UPDATE paquete SET capacidad=? WHERE id=?",capacidad,uid)
+                return uid
             self.ejecutar("UPDATE paquete SET estado='borrador',nombre=?,inicio=?,fin=?,capacidad=? WHERE id=?",*args,uid)
             self.ejecutar("DELETE FROM paquete_destino WHERE paquete_id=?",uid)
         for orden,d in enumerate(destinos,1):

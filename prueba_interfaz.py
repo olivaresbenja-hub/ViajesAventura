@@ -1,5 +1,6 @@
 """Ejecutar con python -B -m unittest prueba_interfaz en un escritorio con Tk."""
 import unittest
+from unittest.mock import patch
 import tkinter as tk
 from tkinter import ttk
 
@@ -17,13 +18,19 @@ def controles(padre):
 
 
 class ReservaVisual(unittest.TestCase):
+    def cerrar_ventana(self):
+        for tarea in self.raiz.tk.call("after","info"):
+            self.raiz.after_cancel(tarea)
+        self.raiz.destroy()
+
     def setUp(self):
         db = conectar(":memory:")
         self.addCleanup(db.close)
         self.cuentas = crear(db)
         self.s = Servicios(Repositorio(db))
         self.raiz = ventana()
-        self.addCleanup(self.raiz.destroy)
+        self.raiz.withdraw()
+        self.addCleanup(self.cerrar_ventana)
         self.app = Aplicacion(self.raiz, self.s)
         self.entrar("ana")
 
@@ -43,6 +50,12 @@ class ReservaVisual(unittest.TestCase):
         bloqueado, editable = self.s.paquetes()
         self.app.editar_paquete(bloqueado)
         self.assertFalse(any(isinstance(w, ttk.Combobox) for w in controles(self.raiz)))
+        campos=[w for w in controles(self.raiz) if isinstance(w,tk.Entry)]
+        self.assertEqual([w["state"] for w in campos],["readonly"]*3+["normal"])
+        campos[-1].delete(0,tk.END)
+        campos[-1].insert(0,"6")
+        self.pulsar("Guardar cambios")
+        self.assertEqual(self.s.paquetes()[0]["capacidad"],6)
         self.app.editar_paquete(editable)
         self.pulsar("Quitar")
         combo = next(w for w in controles(self.raiz) if isinstance(w, ttk.Combobox))
@@ -70,7 +83,7 @@ class ReservaVisual(unittest.TestCase):
         observados = []
 
         def comprobar():
-            modal = raiz.grab_current()
+            modal = next(w for w in controles(raiz) if isinstance(w,tk.Toplevel))
             try:
                 botones = {w["text"]: w for w in controles(modal) if isinstance(w, tk.Button)}
                 campo = next(w for w in controles(modal) if isinstance(w, tk.Entry))
@@ -89,7 +102,9 @@ class ReservaVisual(unittest.TestCase):
                     modal.destroy()
 
         raiz.after(150, comprobar)
-        app.reservar(viaje)
+        # El diálogo se construye sin capturar foco, teclado ni ratón del escritorio.
+        with patch.object(tk.Toplevel,"deiconify"), patch.object(tk.Toplevel,"grab_set"):
+            app.reservar(viaje)
         self.assertEqual(observados, ["disabled", "Total   $100.000", "Total   $150.000"])
         self.assertEqual(servicio.catalogo()[0]["libres"], 2)
         self.assertEqual(servicio.historial()[0]["total_clp"], 150000)

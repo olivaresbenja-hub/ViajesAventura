@@ -73,6 +73,30 @@ class Integracion(unittest.TestCase):
             self.db.execute("UPDATE paquete SET capacidad=2 WHERE id=1")
         self.assertEqual(self.s.catalogo("Elqui")[0]["libres"], 2)
 
+    def test_rf12_historial_y_edicion_concurrente(self):
+        self.entrar("admin")
+        p = self.s.paquetes()[0]
+        self.entrar("ana")
+        rid = self.s.reservar(1, 3, 50000)
+        self.s.cancelar(rid)
+        self.entrar("admin")
+        for cambio in ({"nombre":"Otro"}, {"fin":"2099-12-31"},
+                       {"inicio":p["fin"]}, {"ruta":[2,1]}):
+            datos = dict(p, ruta=[1,2])
+            datos.update(cambio)
+            with self.subTest(cambio=cambio), self.assertRaisesRegex(ValueError,"historial"):
+                self.s.guardar_paquete(datos["nombre"],datos["inicio"],datos["fin"],6,datos["ruta"],1)
+        self.assertEqual(self.s.paquetes()[0]["capacidad"], 5)
+        self.s.guardar_paquete(p["nombre"],p["inicio"],p["fin"],6,[1,2],1)
+        self.assertEqual(self.s.paquetes()[0]["capacidad"],6)
+
+    def test_rf12_edicion_obsoleta(self):
+        self.entrar("admin")
+        p = self.s.paquetes()[0]
+        self.s.archivar(1)
+        with self.assertRaisesRegex(ValueError,"disponible"):
+            self.s.guardar_paquete(p["nombre"],p["inicio"],p["fin"],6,[1,2],1)
+
     def test_rf07_retirar_destinos(self):
         self.entrar("admin")
         nuevo = self.s.guardar_destino("Ancud", 5000)
