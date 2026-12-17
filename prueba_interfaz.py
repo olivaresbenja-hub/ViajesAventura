@@ -138,7 +138,7 @@ class ReservaVisual(unittest.TestCase):
     def test_confirmacion_desactualizada(self):
         v = self.s.catalogo()[0]
         self.entrar("admin")
-        self.s.guardar_paquete(v["nombre"], v["inicio"], v["fin"], 5, [2, 1], 1)
+        self.s.guardar_paquete(v["nombre"], v["inicio"], v["fin"], 5, [2, 1], 1, revision=self.s.paquetes()[0]["revision"])
         self.entrar("ana")
         with patch.object(self.app, "dialogo", return_value=1), self.assertRaisesRegex(ValueError, "cambió"):
             self.app.reservar(v)

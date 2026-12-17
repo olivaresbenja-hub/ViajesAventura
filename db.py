@@ -24,10 +24,10 @@ def inicializar(db):
 
 def migrar(db):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    if version == 4:
+    if version == 5:
         return
-    if version not in (2, 3) or db.in_transaction:
-        raise ValueError("Se necesita una base v2 o v3 sin operaciones pendientes")
+    if version not in (2, 3, 4) or db.in_transaction:
+        raise ValueError("Se necesita una base v2, v3 o v4 sin operaciones pendientes")
     ruta = db.execute("PRAGMA database_list").fetchone()[2]
     if ruta and db.execute("SELECT 1 FROM usuario LIMIT 1").fetchone():
         respaldo = Path(ruta).with_suffix(f".v{version}-{datetime.now():%Y%m%d-%H%M%S-%f}.db")
@@ -35,7 +35,7 @@ def migrar(db):
         with closing(sqlite3.connect(respaldo)) as copia:
             db.backup(copia)
     sql = "\n".join((SQL / f"v{n}.sql").read_text(encoding="utf-8")
-                    for n in range(version + 1, 5))
+                    for n in range(version + 1, 6))
     # Mantener las referencias de detalle y de las vistas al reemplazar las tablas.
     db.execute("PRAGMA foreign_keys=OFF")
     db.execute("PRAGMA legacy_alter_table=ON")

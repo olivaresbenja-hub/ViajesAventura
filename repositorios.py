@@ -77,6 +77,13 @@ class PaqueteRepositorio(AccesoSQL):
                           coalesce((SELECT sum(plazas) FROM reserva WHERE paquete_id=p.id
                           AND estado='confirmada'),0) AS vendidas FROM paquete p ORDER BY inicio""")
 
+    def comprobar_revision(self, uid, revision):
+        actual = self.uno("SELECT revision FROM paquete WHERE id=? AND estado='publicado'", uid)
+        if actual is None:
+            raise ValueError("El paquete ya no está disponible. Vuelve al listado.")
+        if actual["revision"] != revision:
+            raise ValueError("El paquete cambió. Vuelve al listado antes de continuar.")
+
     def paquete(self, uid, nombre, inicio, fin, capacidad, destinos):
         args = nombre,inicio,fin,capacidad
         if uid is None:

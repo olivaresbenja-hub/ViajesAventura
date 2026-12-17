@@ -809,7 +809,7 @@ class Aplicacion(VistaAgente):
         aviso = ("Sin reservas, el paquete se eliminará. Con historial se archivará." if paquete
                  else "Sin itinerarios asociados, el destino se eliminará. Si está en uso se desactivará.")
         if self.dialogo("¿Retirar del catálogo?",aviso,"Retirar","Volver"):
-            resultado = self.s.archivar(uid) if paquete else self.s.retirar(uid,anterior=anterior)
+            resultado = self.s.archivar(uid,revision=anterior["revision"]) if paquete else self.s.retirar(uid,anterior=anterior)
             self.dialogo("Catálogo", resultado)
             self.paquetes() if paquete else self.destinos()
 
@@ -817,7 +817,7 @@ class Aplicacion(VistaAgente):
         self.pagina("Paquetes turísticos","Paquetes",("Nuevo paquete",self.editar_paquete))
         for v in self.s.paquetes():
             acciones=() if v["estado"]!="publicado" else (
-                lambda x=v:self.editar_paquete(x), lambda x=v:self.baja(x["id"],True))
+                lambda x=v:self.editar_paquete(x), lambda x=v:self.baja(x["id"],True,x))
             p=self.registro(v["nombre"]+" · "+v["estado"],*acciones)
             self.texto(p,f"{v['inicio']} al {v['fin']}    ·    {v['vendidas']} de {v['capacidad']} plazas vendidas")
             self.texto(p," / ".join(d["nombre"]+("" if d["activo"] else " (inactivo)") for d in v["tramos"])+"   ·   "+pesos(sum(d["costo_clp"] for d in v["tramos"])))
@@ -903,7 +903,8 @@ class Aplicacion(VistaAgente):
             self.refrescar_area()
         actualizar()
         def guardar():
-            self.s.guardar_paquete(nombre.get(),inicio.get(),fin.get(),numero(cap),ids,v["id"] if v else None)
+            self.s.guardar_paquete(nombre.get(),inicio.get(),fin.get(),numero(cap),ids,v["id"] if v else None,
+                                    revision=v["revision"] if v else None)
             self.paquetes()
         self.pie_ficha("Guardar cambios" if v else "Guardar",guardar,self.paquetes)
         (cap if bloqueado else nombre).focus_set()

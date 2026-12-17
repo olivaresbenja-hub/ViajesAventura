@@ -85,17 +85,17 @@ class Integracion(unittest.TestCase):
             datos = dict(p, ruta=[1,2])
             datos.update(cambio)
             with self.subTest(cambio=cambio), self.assertRaisesRegex(ValueError,"historial"):
-                self.s.guardar_paquete(datos["nombre"],datos["inicio"],datos["fin"],6,datos["ruta"],1)
+                self.s.guardar_paquete(datos["nombre"],datos["inicio"],datos["fin"],6,datos["ruta"],1,revision=p["revision"])
         self.assertEqual(self.s.paquetes()[0]["capacidad"], 5)
-        self.s.guardar_paquete(p["nombre"],p["inicio"],p["fin"],6,[1,2],1)
+        self.s.guardar_paquete(p["nombre"],p["inicio"],p["fin"],6,[1,2],1,revision=p["revision"])
         self.assertEqual(self.s.paquetes()[0]["capacidad"],6)
 
     def test_rf12_edicion_obsoleta(self):
         self.entrar("admin")
         p = self.s.paquetes()[0]
-        self.s.archivar(1)
+        self.s.archivar(1,revision=self.s.paquetes()[0]["revision"])
         with self.assertRaisesRegex(ValueError,"disponible"):
-            self.s.guardar_paquete(p["nombre"],p["inicio"],p["fin"],6,[1,2],1)
+            self.s.guardar_paquete(p["nombre"],p["inicio"],p["fin"],6,[1,2],1,revision=p["revision"])
 
     def test_rf07_retirar_destinos(self):
         self.entrar("admin")
@@ -108,7 +108,7 @@ class Integracion(unittest.TestCase):
 
     def test_rf13_borrar_paquete_sin_ventas(self):
         self.entrar("admin")
-        self.assertIn("eliminado", self.s.archivar(1))
+        self.assertIn("eliminado", self.s.archivar(1,revision=self.s.paquetes()[0]["revision"]))
         self.assertNotIn(1, [p["id"] for p in self.s.paquetes()])
         self.assertEqual(self.repo.paquetes.tramos(1), [])
         self.assertEqual(len(self.s.destinos()), 4)
@@ -118,7 +118,7 @@ class Integracion(unittest.TestCase):
         rid = self.s.reservar(1, 1, 50000)
         self.s.cancelar(rid)
         self.entrar("admin")
-        self.assertIn("archivado", self.s.archivar(1))
+        self.assertIn("archivado", self.s.archivar(1,revision=self.s.paquetes()[0]["revision"]))
         self.entrar("ana")
         self.assertFalse(self.s.catalogo("Elqui"))
         self.assertEqual(self.s.historial()[0]["estado"], "cancelada")

@@ -53,7 +53,7 @@ class Sistema(unittest.TestCase):
                     else:
                         admin.guardar_destino("La Serena", 31000, uid=1)
                         admin.guardar_destino("Vicuña", 19000, uid=2)
-                    admin.guardar_paquete(nombre, inicio, fin, 5, ruta, 1)
+                    admin.guardar_paquete(nombre, inicio, fin, 5, ruta, 1, revision=admin.paquetes()[0]["revision"])
                     with self.assertRaisesRegex(ValueError, "cambió"):
                         ana.reservar(1, 1, 50000, oferta=v)
                     self.assertEqual(ana.historial(), [])
@@ -170,7 +170,7 @@ class Sistema(unittest.TestCase):
             migrar(db)
         with closing(conectar(ruta)) as db:
             migrar(db)
-            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 4)
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 5)
             self.assertFalse(db.execute("PRAGMA foreign_key_check").fetchall())
             self.assertEqual(antes, [tuple(r) for r in db.execute("SELECT * FROM detalle ORDER BY reserva_id,orden")])
             filas = db.execute("SELECT estado,total_clp,cancelada_por FROM reserva ORDER BY id")
@@ -213,7 +213,7 @@ class Sistema(unittest.TestCase):
         a.reservar(1,3,50000)
         p=m.paquetes()[0]
         def fijar(n):
-            m.guardar_paquete(p["nombre"],p["inicio"],p["fin"],n,[1,2],1)
+            m.guardar_paquete(p["nombre"],p["inicio"],p["fin"],n,[1,2],1,revision=p["revision"])
         with self.assertRaisesRegex(ValueError, "3 plazas vendidas"):
             fijar(2)
         fijar(3)
@@ -283,8 +283,8 @@ class Sistema(unittest.TestCase):
         i=m.guardar_destino("Ancud",3000)
         dia=str(date.today()+timedelta(days=4))
         j=m.guardar_paquete("Sur",dia,dia,2,[i,3])
-        m.guardar_paquete("Chiloé",dia,dia,4,[i,4],j)
+        m.guardar_paquete("Chiloé",dia,dia,4,[i,4],j,revision=next(x["revision"] for x in m.paquetes() if x["id"]==j))
         a=self.acceso("ana")
         self.assertEqual(a.catalogo("Ancud")[0]["nombre"],"Chiloé")
-        m.archivar(j)
+        m.archivar(j,revision=next(x["revision"] for x in m.paquetes() if x["id"]==j))
         self.assertFalse(a.catalogo("Ancud"))

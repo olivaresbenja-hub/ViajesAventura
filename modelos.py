@@ -7,7 +7,7 @@ import reglas_benjamin as reglas
 @dataclass(frozen=True)
 class Reserva:
     id: int
-    cliente_id: int
+    cliente_id: int | None
     inicio: date
     estado: str
 
