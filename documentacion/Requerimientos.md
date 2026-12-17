@@ -1,6 +1,6 @@
 # Viajes Aventura · Requerimientos y criterios de aceptación
 
-**TI3021 · ES4 · 17 de diciembre de 2026 · Código de referencia a7eb5b7**
+**TI3021 · ES4 · 17 de diciembre de 2026 · Código de referencia 2b545c5**
 
 La agencia necesita saber qué puede vender, a qué precio y quién tiene una reserva. El administrador opera el catálogo. El cliente se registra, elige un viaje y reserva plazas. El sistema de escritorio utiliza Python y una base SQLite local. La demostración incluye dos viajes de Chile y cuentas ficticias.
 
@@ -26,12 +26,12 @@ Cada fila expresa la acción del sistema y una comprobación concreta. CU identi
 
 | ID | Prioridad y origen | Actor · caso | Acción requerida | Criterio de aceptación |
 |---|---|---|---|---|
-| RF01 | M · P4 | Visitante · CU01 | Registrar un cliente con nombre, correo y contraseña. | Rechazar nombre vacío, correo inválido, duplicado normalizado o clave inadmisible. El alta pública asigna cliente. |
+| RF01 | M · P4 | Visitante · CU01 | Registrar un cliente con nombre, correo y contraseña. | Rechazar nombre vacío, correo inválido, duplicado normalizado o clave inadmisible. El alta pública asigna cliente. Valido hasta 254 caracteres, parte local de hasta 64 sin segmentos vacíos, dominio con etiquetas de 1 a 63 sin guiones en los extremos y terminación alfabética de 2 a 63. Uso un subconjunto ASCII sin comprobar la existencia del buzón. |
 | RF02 | M · P4 | Usuario · CU02 | Abrir sesión con credenciales de una cuenta activa. | Al quinto fallo bloquear 300 s. La clave correcta no abre antes del vencimiento. El acceso correcto reinicia los fallos. |
 | RF03 | M · P4 | Usuario · CU02 | Cerrar la sesión y volver al acceso. | Retirar las vistas privadas y rechazar la siguiente consulta privada sin autenticar. |
 | RF04 | M · P4 | Sistema · CU02 | Verificar rol y actividad en los servicios. | Un cliente no administra y un administrador no reserva. Una cuenta desactivada pierde el permiso aunque estuviera conectada. |
 | RF05 | M · P1 | Administrador · CU03 | Crear destinos de Chile con nombre, descripción opcional y costo unitario. | El costo es entero entre 1 y 1.000.000.000 CLP. Rechazar nombre vacío o repetido sin distinguir mayúsculas. |
-| RF06 | M · P1 | Administrador · CU03 | Editar el destino, su tarifa y reactivarlo al guardar. | La oferta cambia. Una reserva previa conserva el nombre y la tarifa contratados por tramo. |
+| RF06 | M · P1 | Administrador · CU03 | Editar el destino, su tarifa y reactivarlo al guardar. | Si la ficha abierta difiere del registro actual, rechazo la edición o baja y pido volver al listado. Una reserva previa conserva el nombre y la tarifa contratados por tramo. |
 | RF07 | M · P1 | Administrador · CU03 | Retirar un destino según su uso. | Sin itinerario se elimina. Con referencias queda inactivo y se informa el resultado. |
 | RF08 | M · P1 | Administrador · CU04 | Listar destinos con precio y estado. | El administrador distingue inactivos. El cliente consulta destinos a través de paquetes disponibles en CU06. |
 | RF09 | M · P2 | Administrador · CU05 | Crear un viaje con nombre, fechas, cupo y ruta ordenada. | Exigir de 2 a 100 destinos distintos y activos, cupo entero de 1 a 10.000 y regreso igual o posterior a la salida. |
@@ -40,8 +40,8 @@ Cada fila expresa la acción del sistema y una comprobación concreta. CU identi
 | RF12 | M · P2 | Administrador · CU05 | Editar condiciones según el historial. | Sin historial se puede cambiar la ruta. Con cualquier reserva, incluso cancelada, se conservan nombre, fechas y recorrido. Solo se ajusta el cupo de una salida válida sin bajar de lo vendido. |
 | RF13 | A · P2 | Administrador · CU05 | Retirar un paquete según sus reservas. | Sin historial se eliminan paquete y tramos. Con historial se archiva y se preservan las reservas. |
 | RF14 | M · P2 y P5 | Cliente · CU06 | Consultar y filtrar por nombre del viaje o destino. | Mostrar recorrido, fechas, precio y plazas. Una salida agotada indica su estado y no ofrece reservar. |
-| RF15 | M · P3 | Cliente · CU07 | Confirmar una cantidad entera positiva para el titular autenticado. | Tres plazas a $50.000 generan $150.000 y un desglose. Si quedan dos, pedir tres no crea registros ni consume cupos. |
-| RF16 | M · P3 y P4 | Cliente · CU08 | Mostrar solo el historial propio, la próxima salida y el detalle. | Tras reabrir se conservan plazas, tarifas, total y estado. Luis no ve la reserva de Ana. Una cancelación no se destaca como próxima salida. |
+| RF15 | M · P3 | Cliente · CU07 | Confirmar una cantidad entera positiva para el titular autenticado. | Tres plazas a $50.000 generan $150.000 y un desglose. Si quedan dos, pedir tres no crea registros ni consume cupos. Desde el catálogo exijo revisar de nuevo el viaje si cambia el nombre, una fecha, la ruta ordenada o una tarifa, aunque el precio total siga igual. |
+| RF16 | M · P3 y P4 | Cliente · CU08 | Mostrar solo el historial propio, la próxima salida y el detalle. | Tras reabrir se conservan plazas, tarifas, total y estado. Luis no ve la reserva de Ana. Identifico cada reserva por número y estado. Muestro el valor por persona, subtotales y plazo de cancelación cuando corresponde. Una cancelación no se destaca como próxima salida. |
 | RF17 | A · P3 | Cliente · CU09 | Cancelar una reserva propia confirmada antes del día de salida. | Liberar las plazas una vez y conservar el registro. Rechazar otro titular, cancelación doble y fecha igual o posterior a la salida. |
 | RF18 | A · P3 y P5 | Administrador · CU10 | Consultar reservas, ocupación de 14 días y totales confirmados. | El filtro por viaje o destino modifica la tabla. El resumen conserva el total global y excluye canceladas. El importe corresponde a reservas, no a pagos. |
 | RF19 | A · P3 | Administrador · CU11 | Cancelar como agencia hasta el día de salida inclusive. | Exigir motivo, conservar autor y hora UTC, liberar cupos una vez y mostrar el total a devolver. Rechazar después de la salida. |

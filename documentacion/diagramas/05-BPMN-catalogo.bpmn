@@ -31,11 +31,11 @@
       <bpmn:incoming>A1_f1</bpmn:incoming>
       <bpmn:outgoing>A1_f2</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="A1_c" name="Validar rol, datos y restricciones">
+    <bpmn:task id="A1_c" name="Revisar rol, datos, vigencia de la ficha y restricciones por historial">
       <bpmn:incoming>A1_f2</bpmn:incoming>
       <bpmn:outgoing>A1_f3</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:exclusiveGateway id="A1_d" name="¿Es válido?">
+    <bpmn:exclusiveGateway id="A1_d" name="¿Puede guardar?">
       <bpmn:incoming>A1_f3</bpmn:incoming>
       <bpmn:outgoing>A1_f4</bpmn:outgoing>
       <bpmn:outgoing>A1_f6</bpmn:outgoing>

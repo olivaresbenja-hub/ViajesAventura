@@ -4,10 +4,13 @@ test_bloqueo (test_sistema.Sistema.test_bloqueo) ... ok
 test_capacidad (test_sistema.Sistema.test_capacidad) ... ok
 test_catalogo (test_sistema.Sistema.test_catalogo) ... ok
 test_concurrencia (test_sistema.Sistema.test_concurrencia) ... ok
+test_correo_dominio (test_sistema.Sistema.test_correo_dominio) ... ok
 test_cp34b_agencia_y_cliente_en_salida (test_sistema.Sistema.test_cp34b_agencia_y_cliente_en_salida) ... ok
 test_cp35_agencia_fuera_de_plazo (test_sistema.Sistema.test_cp35_agencia_fuera_de_plazo) ... ok
+test_destino_reemplazado (test_sistema.Sistema.test_destino_reemplazado) ... ok
 test_fecha (test_sistema.Sistema.test_fecha) ... ok
 test_migrar_v2_con_historial (test_sistema.Sistema.test_migrar_v2_con_historial) ... ok
+test_oferta_modificada (test_sistema.Sistema.test_oferta_modificada) ... ok
 test_permisos (test_sistema.Sistema.test_permisos) ... ok
 test_registro (test_sistema.Sistema.test_registro) ... ok
 test_rf01_clave_comun_no_crea_cuenta (test_sistema.Sistema.test_rf01_clave_comun_no_crea_cuenta) ... ok
@@ -63,11 +66,26 @@ test_hora_local (test_cuaderno.Calendario.test_hora_local) ... ok
 test_largo (test_cuaderno.Calendario.test_largo) ... ok
 test_posicion_por_fecha (test_cuaderno.Calendario.test_posicion_por_fecha) ... ok
 test_recorte (test_cuaderno.Calendario.test_recorte) ... ok
-test_itinerario_editable_y_bloqueado (prueba_interfaz.ReservaVisual.test_itinerario_editable_y_bloqueado) ... ok
+test_confirmacion_desactualizada (prueba_interfaz.ReservaVisual.test_confirmacion_desactualizada) ... ok
+test_filtro_global (prueba_interfaz.ReservaVisual.test_filtro_global) ... ok
+test_historial_y_plazo (prueba_interfaz.ReservaVisual.test_historial_y_plazo) ... ok
+test_itinerario_editable_y_bloqueado (prueba_interfaz.ReservaVisual.test_itinerario_editable_y_bloqueado) ... can't invoke "event" command: application has been destroyed
+    while executing
+"event generate $w <<ThemeChanged>>"
+    (procedure "ttk::ThemeChanged" line 6)
+    invoked from within
+"ttk::ThemeChanged"
+can't invoke "event" command: application has been destroyed
+    while executing
+"event generate $w <<ThemeChanged>>"
+    (procedure "ttk::ThemeChanged" line 6)
+    invoked from within
+"ttk::ThemeChanged"
+ok
 test_proxima_y_desglose (prueba_interfaz.ReservaVisual.test_proxima_y_desglose) ... ok
 test_total_y_cupos (prueba_interfaz.ReservaVisual.test_total_y_cupos) ... ok
 
 ----------------------------------------------------------------------
-Ran 68 tests in 42.780s
+Ran 74 tests in 68.287s
 
 OK

@@ -1,4 +1,4 @@
-# Viajes Aventura · Modelos de la versión a7eb5b7
+# Viajes Aventura · Modelos de la versión 2b545c5
 
 ## Índice de modelos
 
@@ -141,3 +141,11 @@ erDiagram
 ```
 
 El titular siempre existe. El autor de la cancelación queda vacío en las reservas confirmadas y en cancelaciones anteriores cuyo responsable se desconoce. La pareja nombre y país es única en destino. Dentro de cada paquete la posición de un tramo es única. La vista oferta suma las tarifas vigentes de los tramos y descuenta únicamente plazas confirmadas. El detalle preserva el nombre y el valor de cada tramo al contratar.
+
+## Flujos alternativos que tuve en cuenta
+
+- CU02. Para entrar valido las credenciales y el bloqueo. Para salir necesito una sesión activa y retiro las vistas privadas.
+- CU03 y A1. Puedo crear un destino o abrir uno para editarlo. Si otra sesión cambió sus datos, debo volver al listado. En A2 lo desactivo si está en uso y lo elimino si no tiene referencias.
+- CU05. Si existen reservas incluso canceladas, mantengo nombre, fechas y recorrido. Solo ajusto la capacidad respetando las plazas vendidas. Para otra ruta creo otro paquete.
+- CU07 y R1. Si al confirmar cambian la fecha, el nombre, el recorrido o una tarifa, vuelvo al catálogo sin registrar la venta. Para reservar necesito confirmar la nueva oferta.
+- CU08 y CU10. Consulto historial y resumen sin iniciar R2. Este proceso empieza solo si solicito una cancelación.

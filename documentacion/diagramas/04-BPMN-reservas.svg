@@ -27,8 +27,8 @@
 <text x="608" y="300.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Revisar total</text>
 <text x="608" y="322.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">y confirmar</text>
 <rect x="509.0" y="419" width="198" height="82" fill="#faf6ea" stroke="#103e3b" stroke-width="2" rx="13"/>
-<text x="608" y="455.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Verificar sesión,</text>
-<text x="608" y="477.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">precio y cupo</text>
+<text x="608" y="455.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Validar sesión,</text>
+<text x="608" y="477.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">oferta y cupos</text>
 <polyline points="238,305 278,305"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
 <polyline points="460,305 517,305"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
 <polyline points="608,346 608,419"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
@@ -92,6 +92,6 @@
 <text x="787" y="897.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">No</text>
 <ellipse cx="214" cy="844" rx="17" ry="17" fill="#fffdf5" stroke="#103e3b" stroke-width="5"/>
 <polyline points="264,844 231,844"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
-<text x="800" y="945.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#40625b">El cliente cancela hasta el día anterior. La agencia puede hacerlo el día de salida con motivo. La disponibilidad descuenta solo confirmadas.</text>
+<text x="800" y="945.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#40625b">Si cambian el nombre, las fechas, el recorrido o una tarifa, pido revisar la oferta. El cliente cancela hasta el día anterior y la agencia hasta la salida con motivo.</text>
 <text x="800" y="977.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Círculo fino  ·  inicio      /      Borde grueso  ·  fin      /      Rombo con ×  ·  decisión exclusiva      /      Flecha  ·  secuencia</text>
 </svg>

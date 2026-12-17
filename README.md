@@ -1,6 +1,6 @@
 # Viajes Aventura
 
-Aplicación de escritorio de Benjamín Olivares para TI3021 · ES4. Permite mantener destinos y paquetes, reservar plazas y consultar el historial. Usa Python 3.11 y SQLite. Se puede ejecutar con Tkinter y ttk o con CustomTkinter. La versión académica se inicia con datos ficticios.
+Desarrollé esta aplicación de escritorio para TI3021 con apoyo de Codex y Claude. Permite mantener destinos y paquetes, reservar plazas y consultar el historial. Usa Python 3.11 y SQLite. Se puede ejecutar con Tkinter y ttk o con CustomTkinter. La versión académica se inicia con datos ficticios.
 
 ## Arranque en un equipo sin demo
 
