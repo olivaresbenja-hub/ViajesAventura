@@ -33,6 +33,63 @@ class Sistema(unittest.TestCase):
         s.entrar(correo,self.cuentas[correo])
         return s
 
+    def test_oferta_modificada(self):
+        ana = self.acceso("ana")
+        with closing(conectar(self.path)) as db:
+            admin = self.acceso("admin", db)
+            for cambio in ("fecha", "ruta", "nombre", "tarifas"):
+                with self.subTest(cambio=cambio):
+                    v = ana.catalogo()[0]
+                    inicio, fin = v["inicio"], v["fin"]
+                    ruta = [d["id"] for d in v["tramos"]]
+                    nombre = v["nombre"]
+                    if cambio == "fecha":
+                        inicio = (date.fromisoformat(inicio) + timedelta(days=1)).isoformat()
+                        fin = (date.fromisoformat(fin) + timedelta(days=1)).isoformat()
+                    elif cambio == "ruta":
+                        ruta.reverse()
+                    elif cambio == "nombre":
+                        nombre = "Salida alternativa"
+                    else:
+                        admin.guardar_destino("La Serena", 31000, uid=1)
+                        admin.guardar_destino("Vicuña", 19000, uid=2)
+                    admin.guardar_paquete(nombre, inicio, fin, 5, ruta, 1)
+                    with self.assertRaisesRegex(ValueError, "cambió"):
+                        ana.reservar(1, 1, 50000, oferta=v)
+                    self.assertEqual(ana.historial(), [])
+                    self.assertEqual(ana.catalogo()[0]["libres"], 5)
+        ana.reservar(1, 1, 50000, oferta=ana.catalogo()[0])
+        self.assertEqual(len(ana.historial()), 1)
+
+    def test_destino_reemplazado(self):
+        a = self.acceso("admin")
+        uid = a.guardar_destino("Atacama", 10000)
+        ficha = next(d for d in a.destinos() if d["id"] == uid)
+        with closing(conectar(self.path)) as db:
+            b = self.acceso("admin", db)
+            b.retirar(uid)
+            nuevo = b.guardar_destino("Chiloé", 15000)
+            self.assertEqual(uid, nuevo)
+            with self.assertRaisesRegex(ValueError, "cambió"):
+                a.guardar_destino("Atacama", 20000, uid=uid, anterior=ficha)
+            with self.assertRaisesRegex(ValueError, "cambió"):
+                a.retirar(uid, anterior=ficha)
+            actual = next(d for d in a.destinos() if d["id"] == uid)
+            self.assertEqual(actual["nombre"], "Chiloé")
+            a.guardar_destino("Chiloé", 17000, uid=uid, anterior=actual)
+            with self.assertRaisesRegex(ValueError, "cambió"):
+                b.guardar_destino("Chiloé", 15000, uid=uid, anterior=actual)
+
+    def test_correo_dominio(self):
+        s = Servicios(self.r)
+        for correo in ("ana@dominio..cl", "ana@-dominio.cl", "ana@dominio-.cl",
+                       "ana@.cl", "ana@dominio.c1", "a..b@dominio.cl", "ana@a_b.cl"):
+            with self.subTest(correo=correo), self.assertRaises(ValueError):
+                s.registrar("Sol", correo, "Una frase de prueba 42")
+            self.assertIsNone(self.r.usuario(correo))
+        s.registrar("Sol", "Sol+1@sub.mi-agencia.cl", "Una frase de prueba 42")
+        self.assertIsNotNone(self.r.usuario("sol+1@sub.mi-agencia.cl"))
+
     def test_01_elqui(self):
         a,b=self.acceso("ana"),self.acceso("luis")
         libres=lambda:a.catalogo("elqui")[0]["libres"]

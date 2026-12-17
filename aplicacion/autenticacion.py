@@ -6,6 +6,19 @@ import time
 from modelos import Administrador,Cliente
 import reglas_benjamin as reglas
 
+def correo_valido(correo):
+    local, _, dominio = correo.partition("@")
+    if len(correo) > 254 or not 1 <= len(local) <= 64:
+        return False
+    if not all(re.fullmatch(r"[a-z0-9!#$%&'*+/=?^_{}|~\x60-]+", parte)
+               for parte in local.split(".")):
+        return False
+    etiquetas = dominio.split(".")
+    return (len(etiquetas) >= 2 and bool(re.fullmatch("[a-z]{2,63}", etiquetas[-1]))
+            and all(re.fullmatch("[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", parte)
+                    for parte in etiquetas[:-1]))
+
+
 def derivar(clave,sal):
     return pbkdf2_hmac("sha256",clave.encode(),sal,600_000)
 
@@ -24,7 +37,7 @@ class Autenticacion:
 
     def _crear(self, nombre, correo, clave, rol):
         nombre,correo = nombre.strip(),correo.strip().lower()
-        if not 1 <= len(nombre) <= 80 or len(correo)>254 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+",correo):
+        if not 1 <= len(nombre) <= 80 or not correo_valido(correo):
             raise ValueError("Revisa el nombre y el correo")
         reglas.validar_contrasena(clave)
         sal = secrets.token_bytes(16)

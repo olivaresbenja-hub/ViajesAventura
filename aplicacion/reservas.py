@@ -6,13 +6,21 @@ class Reservas:
         self.sesion = sesion
         self.hoy = hoy
 
-    def reservar(self, uid, plazas, precio_visto):
+    def reservar(self, uid, plazas, precio_visto, *, oferta=None):
         with self.escritura():
             cliente = self.sesion.exigir("reservar")
             paquete = self.paquetes.disponible(uid)
             if paquete is None:
                 raise ValueError("La salida ya no está disponible")
             precio = paquete.reservar(plazas, precio_visto, self.hoy())
+            if oferta is not None:
+                ruta = tuple((d["id"], d["nombre"], d["costo_clp"]) for d in oferta["tramos"])
+                actual = tuple((d["id"], d["nombre"], d["costo_clp"]) for d in self.paquetes.tramos(uid))
+                if (oferta["id"] != uid or oferta["nombre"] != paquete.nombre
+                        or oferta["inicio"] != paquete.inicio.isoformat()
+                        or oferta["fin"] != paquete.fin.isoformat()
+                        or oferta["precio_clp"] != precio or ruta != actual):
+                    raise ValueError("El viaje cambió. Revisa las fechas, la ruta y el precio antes de confirmar.")
             return self.repo.confirmar(cliente, uid, plazas, precio)
 
     def historial(self):
