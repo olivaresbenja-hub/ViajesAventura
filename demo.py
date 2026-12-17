@@ -13,7 +13,7 @@ def crear(db):
     inicializar(db)
     repo=Repositorio(db)
     cuentas={}
-    for alias,rol in (("admin","administrador"),("ana","cliente"),("luis","cliente")):
+    for alias,rol in (("admin","administrador"),("ana","cliente"),("luis","cliente"),("agente","agente")):
         clave=secrets.token_urlsafe(12)
         correo=alias+"@viajes.invalid"
         sal=secrets.token_bytes(16)

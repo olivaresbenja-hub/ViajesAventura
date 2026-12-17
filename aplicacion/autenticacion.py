@@ -3,7 +3,7 @@ import hmac
 import re
 import secrets
 import time
-from modelos import Administrador,Cliente
+from modelos import Administrador,Cliente,AgenteVentas
 import reglas_benjamin as reglas
 
 def correo_valido(correo):
@@ -44,7 +44,7 @@ class Autenticacion:
         with self._escritura():
             if rol == "administrador" and self._r.hay_usuarios():
                 raise PermissionError("La instalación ya tiene usuarios")
-            if self._r.usuario(correo):
+            if self._r.correo_ocupado(correo):
                 raise ValueError("Correo ya registrado")
             return self._r.alta(nombre,correo,sal,derivar(clave,sal),rol)
 
@@ -69,7 +69,7 @@ class Autenticacion:
     def usuario(self):
         fila = self._r.rol(self._id)
         if fila:
-            return {"administrador":Administrador,"cliente":Cliente}[fila["rol"]](self._id)
+            return {"administrador":Administrador,"cliente":Cliente,"agente":AgenteVentas}[fila["rol"]](self._id)
         raise PermissionError("Sin permiso")
 
     def exigir(self,accion):

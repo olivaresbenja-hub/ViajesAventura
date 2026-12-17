@@ -36,7 +36,15 @@ class Cliente(Usuario):
         return reglas.validar_cancelacion(reserva.estado, hoy, reserva.inicio)
 
     def permite(self, accion):
-        return accion in {"reservar", "historial_propio", "cancelar_propia"}
+        return accion in {"consultar_oferta", "reservar", "historial_propio", "cancelar_propia"}
+
+class AgenteVentas(Usuario):
+    def permite(self, accion):
+        return accion in {"consultar_oferta", "venta_asistida", "mis_ventas", "atender_cliente"}
+
+    def puede_cancelar(self, reserva, hoy, motivo=None):
+        raise PermissionError("El agente no puede cancelar reservas")
+
 
 class Administrador(Usuario):
     estado_cancelacion = "agencia"

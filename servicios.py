@@ -26,6 +26,10 @@ class Servicios:
         self.archivar = paquetes.retirar
         self.catalogo = paquetes.catalogo
         self.reservar = reservas.reservar
+        self.buscar_cliente = reservas.buscar_cliente
+        self.crear_ficha = reservas.crear_ficha
+        self.vender = reservas.vender
+        self.mis_ventas = reservas.mis_ventas
         self.historial = reservas.historial
         self.resumen = reservas.resumen
         self.cancelar = reservas.cancelar

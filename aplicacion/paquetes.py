@@ -37,7 +37,7 @@ class Paquetes:
             return "Paquete eliminado."
 
     def catalogo(self, filtro=""):
-        self.sesion.exigir("reservar")
+        self.sesion.exigir("consultar_oferta")
         filas = []
         for p in self.repo.oferta():
             ruta = self.repo.tramos(p["id"])
