@@ -1,6 +1,6 @@
 import sqlite3
 import tkinter as tk
-from tkinter import ttk, messagebox, simpledialog
+from tkinter import ttk
 from tkinter.font import Font
 from datetime import datetime, date, timedelta
 from pathlib import Path
@@ -84,12 +84,6 @@ class Aplicacion:
         self.pintar(w)
         return w
 
-    def accion(self, p, t, fn, fondo=None, tono="tinta", tam=15, **kw):
-        w = tk.Button(p, text=t, font=("Segoe UI Semibold",-tam), bd=0, relief="flat",
-                      cursor="hand2", command=lambda:self.ejecutar(fn), **kw)
-        return self.color(w, bg=fondo or p.colores["bg"], fg=tono,
-                          activebackground="elegido", activeforeground="tinta")
-
     def pintar_boton(self, w):
         exterior = self.pal[w.master.colores["bg"]]
         fondo, tinta, linea = exterior, self.pal["tinta"], None
@@ -102,8 +96,10 @@ class Aplicacion:
             if w.hover:
                 fondo = realce
         else:
-            if w.variante == "editar":
+            if w.variante in ("editar","flecha","tema"):
                 linea = self.pal["linea"]
+            if w.variante == "enlace":
+                tinta = self.pal["acento"]
             if w.hover:
                 fondo = self.pal["elegido"]
         if w.focus_get() == w:
@@ -119,11 +115,15 @@ class Aplicacion:
         superficie(fondo,1 if linea else 0)
         w.configure(bg=exterior,activebackground=exterior,fg=tinta,activeforeground=tinta)
 
-    def boton(self, p, texto, fn, lado="left", variante="principal"):
-        w = self.accion(p, texto, fn, compound="center", padx=0, pady=0, takefocus=True)
+    def accion(self, p, t, fn, variante="nav"):
+        tam = 21 if variante=="flecha" else 15
+        w = tk.Button(p,text=t,font=("Segoe UI Semibold",-tam),bd=0,relief="flat",
+                      cursor="hand2",command=lambda:self.ejecutar(fn),
+                      compound="center",padx=0,pady=0,takefocus=True)
         w.variante, w.hover = variante, False
         principal = variante == "principal"
-        ancho = Font(root=self.root,font=w["font"]).measure(texto) + (40 if principal else 28)
+        ancho = Font(root=self.root,font=w["font"]).measure(t) + (40 if principal else 24)
+        ancho = {"tema":100,"flecha":36}.get(variante,ancho)
         w.fondo = tk.PhotoImage(master=w,width=ancho,height=42 if principal else 36)
         w.configure(image=w.fondo)
         def resaltar(event):
@@ -134,6 +134,10 @@ class Aplicacion:
             w.bind(evento,resaltar)
         w.bind("<Return>",lambda event:w.invoke())
         self.pintar_boton(w)
+        return w
+
+    def boton(self, p, texto, fn, lado="left", variante="principal"):
+        w = self.accion(p,texto,fn,variante)
         w.pack(side=lado, padx=5, pady=6)
         return w
 
@@ -177,16 +181,16 @@ class Aplicacion:
         barra.pack_propagate(False)
         self.arte(barra,"Horizontal").pack(side="left")
         if self.rol:
-            self.accion(barra,"Salir",self.login,tono="suave").pack(side="right")
-            self.rotulo(barra,"Admin" if self.rol=="administrador" else "Cliente",14,"suave").pack(side="right",padx=14)
-        self.selector = self.accion(barra,self.etiqueta_tema(),self.cambiar)
-        self.selector.pack(side="right",padx=20)
+            self.accion(barra,"Salir",self.login,"enlace").pack(side="right")
+            self.rotulo(barra,"Admin" if self.rol=="administrador" else "Cliente",14,"suave").pack(side="right",padx=6)
+        self.selector = self.accion(barra,self.etiqueta_tema(),self.cambiar,"tema")
+        self.selector.pack(side="right",padx=12)
         if self.rol:
             menu = ([("Reservas",self.resumen),("Paquetes",self.paquetes),("Destinos",self.destinos)]
                     if self.rol=="administrador" else [("Explorar",self.catalogo),("Mis reservas",self.historial)])
             for t,fn in reversed(menu):
                 caja = self.marco(barra)
-                caja.pack(side="right",padx=10)
+                caja.pack(side="right",padx=2)
                 self.accion(caja,t,fn).pack()
                 self.marco(caja,"acento" if activa==t else "barra",height=3).pack(fill="x")
         c = self.color(tk.Canvas(self.base,highlightthickness=0),bg="papel")
@@ -248,7 +252,7 @@ class Aplicacion:
             self.resumen() if self.rol=="administrador" else self.catalogo()
         f=self.fila(p)
         self.boton(f,"Registrarme" if registro else "Entrar",aceptar)
-        self.accion(f,"Volver" if registro else "Crear cuenta",lambda:self.login(not registro),tono="acento",padx=24).pack(side="left")
+        self.boton(f,"Volver" if registro else "Crear cuenta",lambda:self.login(not registro),variante="editar")
         campos[-1].bind("<Return>",lambda e:self.ejecutar(aceptar))
 
     def catalogo(self):
@@ -273,7 +277,7 @@ class Aplicacion:
             self.filtro=e.get()
             self.catalogo()
         e.bind("<Return>",lambda ev:self.ejecutar(buscar))
-        self.accion(f,"Buscar",buscar).pack(side="right")
+        self.accion(f,"Buscar",buscar,"editar").pack(side="right")
         self.rotulo(lado,"Por viaje o destino",13,"suave").pack(anchor="w",padx=6,pady=(2,12))
         if not viajes:
             self.texto(lado,"Sin resultados.")
@@ -373,9 +377,9 @@ class Aplicacion:
         control.grid(row=0,column=0,sticky="w")
         def mover(delta):
             self.resumen(date.fromordinal(max(1,min(date.max.toordinal()-13,base.toordinal()+delta))))
-        self.accion(control,"‹",lambda:mover(-14),tam=20).pack(side="left")
+        self.accion(control,"‹",lambda:mover(-14),"flecha").pack(side="left")
         self.rotulo(control,"Ocupación",15,fuente="Segoe UI Semibold").pack(side="left",padx=10)
-        self.accion(control,"›",lambda:mover(14),tam=20).pack(side="left")
+        self.accion(control,"›",lambda:mover(14),"flecha").pack(side="left")
         agenda.columnconfigure(0,minsize=220)
         for i in range(14):
             d=base+timedelta(i)
@@ -421,7 +425,7 @@ class Aplicacion:
                          "Cancelada por agencia" if r["estado"]=="agencia" else r["estado"].capitalize()]
                 for i,t in enumerate(valores):
                     self.rotulo(tabla,t,15,wraplength=148,justify="left").grid(row=j*2,column=i,sticky="w",pady=14)
-                self.accion(tabla,"Ver detalle",lambda x=r:self.detalle(x),tono="acento").grid(row=j*2,column=7,sticky="e")
+                self.accion(tabla,"Ver detalle",lambda x=r:self.detalle(x),"editar").grid(row=j*2,column=7,sticky="e")
             if not j:
                 self.rotulo(tabla,"Sin reservas para mostrar.").grid(row=1,column=0,columnspan=8,sticky="w",pady=15)
         e.bind("<KeyRelease>",mostrar)
@@ -432,19 +436,83 @@ class Aplicacion:
         self.listado([r],True)
         self.boton(self.fila(self.body),"←  Volver a reservas",self.resumen,variante="enlace")
 
+    def dialogo(self,titulo,mensaje,aceptar="Entendido",volver=None,*,viaje=None,motivo=False):
+        ventana=tk.Toplevel(self.base)
+        ventana.withdraw()
+        ventana.title("Viajes Aventura")
+        ventana.transient(self.root)
+        ventana.resizable(False,False)
+        panel=self.marco(ventana,"barra",padx=28,pady=24)
+        panel.pack(fill="both",expand=True)
+        self.rotulo(panel,titulo,26,fuente="Georgia",wraplength=430,justify="left").pack(anchor="w")
+        self.rotulo(panel,mensaje,16,"suave",wraplength=430,justify="left").pack(anchor="w",pady=(8,14))
+        campo=None
+        resultado=None
+        if viaje:
+            fila=self.fila(panel)
+            self.rotulo(fila,"Plazas",16).pack(side="left")
+            cantidad=tk.StringVar(master=ventana,value="1")
+            campo=self.campo(fila)
+            campo.configure(textvariable=cantidad,width=6,justify="center")
+            def ajustar(delta):
+                try:
+                    valor=numero(cantidad)+delta
+                except ValueError:
+                    valor=1
+                cantidad.set(str(max(1,min(viaje["libres"],valor))))
+            self.accion(fila,"+",lambda:ajustar(1),"flecha").pack(side="right")
+            campo.pack(side="right",ipady=6,padx=6)
+            self.accion(fila,"−",lambda:ajustar(-1),"flecha").pack(side="right")
+            total=self.rotulo(panel,tam=20,tono="acento",fuente="Segoe UI Semibold")
+            total.pack(anchor="e",pady=(12,0))
+            def actualizar(*args):
+                try:
+                    n=numero(cantidad)
+                except ValueError:
+                    n=0
+                valido=1<=n<=viaje["libres"]
+                total.configure(text="Total   "+pesos(n*viaje["precio_clp"]) if valido else "Revisa las plazas")
+                confirmar.configure(state="normal" if valido else "disabled")
+            cantidad.trace_add("write",actualizar)
+        elif motivo:
+            campo=self.entrada(panel,"Motivo de la agencia")
+        self.marco(panel,"linea",height=1).pack(fill="x",pady=(18,10))
+        acciones=self.fila(panel)
+        def aceptar_datos():
+            nonlocal resultado
+            resultado=numero(cantidad) if viaje else campo.get() if motivo else True
+            ventana.destroy()
+        confirmar=self.boton(acciones,aceptar,aceptar_datos,"right","retirar" if volver and not viaje else "principal")
+        inicial=confirmar
+        if volver:
+            inicial=self.boton(acciones,volver,ventana.destroy,variante="editar")
+        if viaje:
+            actualizar()
+        ventana.bind("<Escape>",lambda e:ventana.destroy())
+        ventana.update_idletasks()
+        x=self.root.winfo_rootx()+(self.root.winfo_width()-ventana.winfo_reqwidth())//2
+        y=self.root.winfo_rooty()+(self.root.winfo_height()-ventana.winfo_reqheight())//2
+        ventana.geometry(f"+{x}+{y}")
+        ventana.deiconify()
+        ventana.grab_set()
+        (campo or inicial).focus_set()
+        ventana.wait_window()
+        return resultado
+
     def ejecutar(self,fn):
         try:
             fn()
         except sqlite3.IntegrityError:
-            messagebox.showwarning("Revisa los datos","Comprueba los destinos, las fechas y las plazas ya vendidas.")
+            self.dialogo("Revisa los datos","Comprueba los destinos, las fechas y las plazas ya vendidas.")
         except (ValueError,PermissionError) as e:
-            messagebox.showwarning("Viajes Aventura",str(e))
+            self.dialogo("Revisa los datos",str(e))
         except sqlite3.Error:
-            messagebox.showwarning("Base de datos","No se pudo guardar. Revisa el archivo y vuelve a intentarlo.")
+            self.dialogo("Base de datos","No se pudo guardar. Revisa el archivo y vuelve a intentarlo.")
 
     def reservar(self,v):
-        n=simpledialog.askinteger(v["nombre"],"Cantidad de plazas",minvalue=1,parent=self.root)
-        if n and messagebox.askyesno("Confirmar reserva",f"{v['nombre']} · {v['inicio']}\n{n} plazas por {pesos(n*v['precio_clp'])} en total. ¿Confirmar?"):
+        mensaje=f"{rango(*fechas(v))}  ·  {plazas(v['libres'])}\n{pesos(v['precio_clp'])} por persona"
+        n=self.dialogo(v["nombre"],mensaje,"Confirmar reserva","Volver",viaje=v)
+        if n:
             try:
                 self.s.reservar(v["id"],n,v["precio_clp"])
             except ValueError:
@@ -467,13 +535,10 @@ class Aplicacion:
                 self.boton(self.fila(p),"Cancelar reserva",lambda rid=r["id"]:self.cancelar(rid,admin),variante="retirar")
 
     def cancelar(self,rid,admin):
-        motivo=None
-        if admin:
-            motivo=simpledialog.askstring("Cancelar","Motivo de la agencia")
-            if motivo is None:
-                return
-        if messagebox.askyesno("Cancelar",f"¿Cancelar la reserva {rid}?"):
-            self.s.cancelar(rid,motivo)
+        respuesta=self.dialogo(f"¿Cancelar la reserva {rid}?","Las plazas volverán a estar disponibles.",
+                               "Cancelar reserva","Conservar reserva",motivo=admin)
+        if respuesta is not None:
+            self.s.cancelar(rid,respuesta if admin else None)
             self.resumen() if admin else self.historial()
 
     def registro(self, titulo, editar=None, retirar=None):
@@ -508,14 +573,16 @@ class Aplicacion:
         def guardar():
             self.s.guardar_destino(nombre.get(),numero(costo),desc.get(),d["id"] if d else None)
             self.destinos()
-        self.boton(self.fila(p),"Guardar y activar",guardar)
+        f=self.fila(p)
+        self.boton(f,"Guardar y activar",guardar)
+        self.boton(f,"Volver",self.destinos,variante="editar")
 
     def baja(self,uid,paquete):
         aviso = ("Sin reservas, el paquete se eliminará. Con historial se archivará." if paquete
                  else "Sin itinerarios asociados, el destino se eliminará. Si está en uso se desactivará.")
-        if messagebox.askyesno("Retirar", aviso + "\n¿Continuar?"):
+        if self.dialogo("¿Retirar del catálogo?",aviso,"Retirar","Volver"):
             resultado = self.s.archivar(uid) if paquete else self.s.retirar(uid)
-            messagebox.showinfo("Catálogo", resultado)
+            self.dialogo("Catálogo", resultado)
             self.paquetes() if paquete else self.destinos()
 
     def paquetes(self):
@@ -551,7 +618,9 @@ class Aplicacion:
         def guardar():
             self.s.guardar_paquete(nombre.get(),inicio.get(),fin.get(),numero(cap),ids,v["id"] if v else None)
             self.paquetes()
-        self.boton(self.fila(p),"Guardar",guardar)
+        f=self.fila(p)
+        self.boton(f,"Guardar",guardar)
+        self.boton(f,"Volver",self.paquetes,variante="editar")
 
 def numero(e):
     if not e.get().strip().isdecimal():
