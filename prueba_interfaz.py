@@ -66,6 +66,35 @@ class ReservaVisual(unittest.TestCase):
         self.assertEqual([d["nombre"] for d in self.s.paquetes()[1]["tramos"]],
                          ["Frutillar", "Puerto Varas"])
 
+    def test_agente_ficha_y_venta(self):
+        self.entrar("agente")
+        self.app.clientes()
+        def campos():
+            return [w for w in controles(self.raiz) if isinstance(w, tk.Entry)]
+        campos()[0].insert(0, "sol@viajes.invalid")
+        self.pulsar("Buscar")
+        campos()[1].insert(0, "Sol")
+        self.pulsar("Guardar y continuar")
+        self.pulsar("+")
+        self.pulsar("+")
+        self.pulsar("Confirmar reserva")
+        self.assertEqual(self.s.mis_ventas()[0]["total_clp"], 150000)
+        self.assertIsNone(self.app.titular)
+        self.assertFalse(any(w["text"]=="Cancelar reserva" for w in controles(self.raiz) if isinstance(w,tk.Button)))
+        self.pulsar("Salir")
+        self.assertIsNone(self.app.titular)
+
+    def test_agente_cuenta_existente(self):
+        self.entrar("agente")
+        self.app.clientes()
+        next(w for w in controles(self.raiz) if isinstance(w,tk.Entry)).insert(0, "ana@viajes.invalid")
+        self.pulsar("Buscar")
+        self.pulsar("Usar esta ficha")
+        self.pulsar("Elegir →")
+        self.pulsar("Confirmar reserva")
+        self.entrar("ana")
+        self.assertEqual(self.s.historial()[0]["nombre"], "Lago Llanquihue")
+
     def test_proxima_y_desglose(self):
         self.s.reservar(1, 3, 50000)
         self.s.reservar(2, 1, 70000)

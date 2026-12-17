@@ -20,7 +20,9 @@ def ventana():
     return ctk.CTk() if ctk else tk.Tk()
 
 
-class Aplicacion:
+from vista_agente import VistaAgente
+
+class Aplicacion(VistaAgente):
     def __init__(self, root, s):
         self.root, self.s = root, s
         root.title("Viajes Aventura")
@@ -188,12 +190,14 @@ class Aplicacion:
             barra.pack(fill="x")
             self.arte(barra,"Horizontal").pack(side="left")
             self.accion(barra,"Salir",self.login,"enlace").pack(side="right")
-            self.rotulo(barra,"Admin" if self.rol=="administrador" else "Cliente",14,"suave").pack(side="right",padx=6)
+            self.rotulo(barra,"Admin" if self.rol=="administrador" else "Agente" if self.rol=="agente" else "Cliente",14,"suave").pack(side="right",padx=6)
         if self.rol:
             self.selector = self.accion(barra,self.etiqueta_tema(),self.cambiar,"tema")
             self.selector.pack(side="right",padx=12)
             menu = ([("Reservas",self.resumen),("Paquetes",self.paquetes),("Destinos",self.destinos)]
                     if self.rol=="administrador" else [("Explorar",self.catalogo),("Mis reservas",self.historial)])
+            if self.rol=="agente":
+                menu=[("Nueva reserva",self.venta),("Mis ventas",self.ventas),("Clientes",self.clientes)]
             for t,fn in reversed(menu):
                 caja = self.marco(barra)
                 caja.pack(side="right",padx=2)
@@ -232,6 +236,7 @@ class Aplicacion:
 
     def login(self,registro=False):
         self.s.salir()
+        self.titular=None
         self.rol=None
         self.filtro=""
         self.seleccion=None
@@ -273,7 +278,7 @@ class Aplicacion:
                     raise ValueError("Las contraseñas no coinciden.")
                 self.s.registrar(nombre.get(),correo.get(),clave.get())
             self.rol=self.s.entrar(correo.get(),clave.get())
-            self.resumen() if self.rol=="administrador" else self.catalogo()
+            {"administrador":self.resumen, "agente":self.clientes, "cliente":self.catalogo}[self.rol]()
         f=self.fila(p)
         self.boton(f,"Registrarme" if registro else "Entrar",aceptar)
         self.boton(f,"Volver" if registro else "Crear cuenta",lambda:self.login(not registro),variante="editar")
@@ -687,6 +692,8 @@ class Aplicacion:
             self.texto(p,f"{r['titular']}    ·    {r['inicio']} al {r['fin']}    ·    {estado}")
             self.texto(p,"   /   ".join(d["destino"]+" "+pesos(d["tarifa"]) for d in r["detalle"]),10,"suave")
             self.texto(p,f"{r['plazas']} plazas    ·    {pesos(r['total_clp'])}",13,"acento")
+            if admin:
+                self.texto(p, "Registrada por " + r["vendedor"], 11, "suave")
             if r["motivo"]:
                 self.texto(p,f"{r['motivo']} · {r['cancelada_utc']} UTC · A devolver {pesos(r['devolucion_clp'])}")
             if r["estado"]=="confirmada":
