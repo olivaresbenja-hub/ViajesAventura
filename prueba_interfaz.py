@@ -19,6 +19,7 @@ def controles(padre):
 
 class ReservaVisual(unittest.TestCase):
     def cerrar_ventana(self):
+        self.raiz.update_idletasks()
         for tarea in self.raiz.tk.call("after","info"):
             self.raiz.after_cancel(tarea)
         self.raiz.destroy()

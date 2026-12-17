@@ -148,7 +148,7 @@ class Sistema(unittest.TestCase):
         rid = ana.reservar(1, 1, 50000)
         ana.cancelar(rid)
         fila = ana.historial()[0]
-        self.assertEqual(fila["cancelada_por"], fila["cliente_id"])
+        self.assertEqual(fila["cancelada_por"], fila["creada_por"])
 
     def test_migrar_v2_con_historial(self):
         ruta = self.path.with_name("anterior.db")
@@ -170,7 +170,7 @@ class Sistema(unittest.TestCase):
             migrar(db)
         with closing(conectar(ruta)) as db:
             migrar(db)
-            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 3)
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 4)
             self.assertFalse(db.execute("PRAGMA foreign_key_check").fetchall())
             self.assertEqual(antes, [tuple(r) for r in db.execute("SELECT * FROM detalle ORDER BY reserva_id,orden")])
             filas = db.execute("SELECT estado,total_clp,cancelada_por FROM reserva ORDER BY id")
