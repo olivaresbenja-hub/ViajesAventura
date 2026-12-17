@@ -75,6 +75,45 @@ class ReservaVisual(unittest.TestCase):
             self.assertIn(valor, textos)
         self.pulsar("←  Mis reservas")
 
+    def test_historial_y_plazo(self):
+        rid = self.s.reservar(1, 1, 50000)
+        self.s.cancelar(rid)
+        vigente = self.s.reservar(1, 3, 50000)
+        self.app.historial()
+        def textos():
+            return [w["text"] for w in controles(self.raiz) if isinstance(w, tk.Label)]
+        self.assertTrue(any(f"Nº {rid:03}" in t for t in textos()))
+        self.app.detalle_cliente(vigente)
+        for valor in ("$90.000", "$60.000", "$50.000 por persona"):
+            self.assertIn(valor, textos())
+        self.assertTrue(any("Puedes cancelar hasta" in t for t in textos()))
+
+    def test_filtro_global(self):
+        self.s.reservar(1, 3, 50000)
+        self.s.reservar(2, 1, 70000)
+        self.entrar("admin")
+        self.app.resumen()
+        entrada = next(w for w in controles(self.raiz) if hasattr(w, "busqueda"))
+        def etiquetas():
+            return [w["text"] for w in controles(self.raiz) if isinstance(w, tk.Label)]
+        anteriores = etiquetas().count("Lago Llanquihue")
+        self.assertGreaterEqual(anteriores, 1)
+        entrada.insert(0, "VICUÑA")
+        self.assertEqual(etiquetas().count("Lago Llanquihue"), anteriores - 1)
+        self.assertIn("$220.000", etiquetas())
+        self.assertIn("$150.000", etiquetas())
+        entrada.delete(0, tk.END)
+        self.assertEqual(etiquetas().count("Lago Llanquihue"), anteriores)
+
+    def test_confirmacion_desactualizada(self):
+        v = self.s.catalogo()[0]
+        self.entrar("admin")
+        self.s.guardar_paquete(v["nombre"], v["inicio"], v["fin"], 5, [2, 1], 1)
+        self.entrar("ana")
+        with patch.object(self.app, "dialogo", return_value=1), self.assertRaisesRegex(ValueError, "cambió"):
+            self.app.reservar(v)
+        self.assertEqual(self.s.historial(), [])
+
     def test_total_y_cupos(self):
         app, servicio, raiz = self.app, self.s, self.raiz
         app.catalogo()

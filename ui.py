@@ -422,7 +422,7 @@ class Aplicacion:
             estado,cantidad=self.informacion_reserva(r)
             self.boton(fila,"Ver detalle",lambda x=r:self.detalle_cliente(x["id"]),"right","editar")
             self.rotulo(fila,pesos(r["total_clp"]),16).pack(side="right",padx=18)
-            self.rotulo(fila,rango(*fechas(r)),15,wraplength=166).pack(side="left",padx=(6,24))
+            self.rotulo(fila,f"Nº {r['id']:03}\n{rango(*fechas(r))}",15,wraplength=166).pack(side="left",padx=(6,24))
             self.rotulo(fila,r["nombre"],17,fuente="Segoe UI Semibold",wraplength=230,
                         justify="left").pack(side="left")
             info=cantidad if r["estado"]=="confirmada" else estado
@@ -440,6 +440,7 @@ class Aplicacion:
         self.accion(derecha,"Ver detalle",lambda:self.detalle_cliente(r["id"]),"editar").pack(anchor="e",padx=6)
         a,b=fechas(r)
         if a>date.today():
+            self.rotulo(derecha,f"Hasta el {a-timedelta(days=1):%d/%m/%Y}",13,"suave").pack(anchor="e")
             self.accion(derecha,"Cancelar reserva",lambda:self.cancelar(r["id"],False),"retirar").pack(anchor="e",pady=5)
         centro=self.marco(p,padx=23,pady=26)
         centro.pack(fill="both",expand=True)
@@ -486,8 +487,10 @@ class Aplicacion:
         self.rotulo(p,r["nombre"],35,fuente="Georgia",wraplength=540,justify="left").pack(anchor="w",pady=10)
         self.rotulo(p,rango(*fechas(r))+"    ·    "+cantidad,17).pack(anchor="w")
         self.linea(p,18)
+        self.rotulo(p,f"{pesos(r['precio_unitario_clp'])} por persona",15,"suave").pack(anchor="w")
         for d in r["detalle"]:
             f=self.fila(p)
+            self.rotulo(f,pesos(r["plazas"]*d["tarifa"]),16,fuente="Segoe UI Semibold").pack(side="right",padx=(18,0))
             self.rotulo(f,d["destino"],16,wraplength=330,justify="left").pack(side="left",pady=6)
             self.rotulo(f,f"{r['plazas']} × {pesos(d['tarifa'])}",16).pack(side="right")
         self.linea(p,18)
@@ -499,6 +502,8 @@ class Aplicacion:
             self.rotulo(p,f"{motivo} · {r['cancelada_utc']} UTC\nA devolver {pesos(r['devolucion_clp'])}",
                         15,"suave",wraplength=490,justify="left").pack(anchor="w",pady=14)
         elif fechas(r)[0]>date.today():
+            limite=fechas(r)[0]-timedelta(days=1)
+            self.rotulo(p,f"Puedes cancelar hasta el {limite:%d/%m/%Y} inclusive.",15,"suave").pack(anchor="w",pady=6)
             self.boton(self.fila(p),"Cancelar reserva",lambda:self.cancelar(uid,False),"right","retirar")
         else:
             self.texto(p,"El plazo para cancelar ya terminó.",11,"suave")
@@ -579,7 +584,9 @@ class Aplicacion:
                 self.accion(tabla,"Ver detalle",lambda x=r:self.detalle(x),"editar").grid(row=j*2,column=7,sticky="e")
             if not j:
                 self.rotulo(tabla,"Sin reservas para mostrar.").grid(row=1,column=0,columnspan=8,sticky="w",pady=15)
-        e.bind("<KeyRelease>",mostrar)
+        e.busqueda=tk.StringVar()
+        e.configure(textvariable=e.busqueda)
+        e.busqueda.trace_add("write",lambda *_: mostrar())
         mostrar()
 
     def detalle(self,r):
@@ -665,7 +672,7 @@ class Aplicacion:
         n=self.dialogo(v["nombre"],mensaje,"Confirmar reserva","Volver",viaje=v)
         if n:
             try:
-                self.s.reservar(v["id"],n,v["precio_clp"])
+                self.s.reservar(v["id"],n,v["precio_clp"],oferta=v)
             except ValueError:
                 self.catalogo()
                 raise
@@ -710,7 +717,7 @@ class Aplicacion:
     def destinos(self):
         self.pagina("Destinos de Chile","Destinos",("Nuevo destino",self.editar_destino))
         for d in self.s.destinos():
-            retirar=(lambda x=d:self.baja(x["id"],False)) if d["activo"] else None
+            retirar=(lambda x=d:self.baja(x["id"],False,x)) if d["activo"] else None
             p=self.registro(d["nombre"]+(" · Inactivo" if not d["activo"] else ""),
                             lambda x=d:self.editar_destino(x),retirar)
             self.texto(p,pesos(d["costo_clp"])+"   "+d["descripcion"],color="suave")
@@ -786,16 +793,16 @@ class Aplicacion:
             campo.valor.trace_add("write",lambda *args:p.after_idle(actualizar))
         actualizar()
         def guardar():
-            self.s.guardar_destino(nombre.get(),numero(costo),desc.get("1.0","end-1c"),d["id"] if d else None)
+            self.s.guardar_destino(nombre.get(),numero(costo),desc.get("1.0","end-1c"),d["id"] if d else None,anterior=d)
             self.destinos()
         self.pie_ficha("Guardar y activar",guardar,self.destinos)
         nombre.focus_set()
 
-    def baja(self,uid,paquete):
+    def baja(self,uid,paquete,anterior=None):
         aviso = ("Sin reservas, el paquete se eliminará. Con historial se archivará." if paquete
                  else "Sin itinerarios asociados, el destino se eliminará. Si está en uso se desactivará.")
         if self.dialogo("¿Retirar del catálogo?",aviso,"Retirar","Volver"):
-            resultado = self.s.archivar(uid) if paquete else self.s.retirar(uid)
+            resultado = self.s.archivar(uid) if paquete else self.s.retirar(uid,anterior=anterior)
             self.dialogo("Catálogo", resultado)
             self.paquetes() if paquete else self.destinos()
 
@@ -840,7 +847,7 @@ class Aplicacion:
             for campo in (nombre,inicio,fin):
                 campo.configure(state="readonly",takefocus=False)
                 self.color(campo,**campo.colores,readonlybackground="lado")
-            self.rotulo(ruta,"Este viaje tiene historial. Solo puedes ajustar las plazas. "
+            self.rotulo(ruta,"El historial mantiene el viaje original, incluso si todas las reservas se cancelaron. Solo puedes ajustar las plazas. "
                         "Para cambiar el nombre, las fechas o el recorrido, crea otro paquete.",
                         15,"suave",wraplength=330,justify="left").pack(anchor="w",pady=5)
         else:
