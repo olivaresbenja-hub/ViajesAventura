@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060"><title>Administración del catálogo</title><defs>
+<marker id="arrow" viewBox="-1 -1 12 12" markerWidth="7" markerHeight="7" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" stroke="#103e3b" fill="#103e3b" /></marker>
+<marker id="isa" viewBox="-1 -1 12 12" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" stroke="#103e3b" fill="#fffdf5" /></marker>
+<marker id="dep" viewBox="-1 -1 12 12" markerWidth="7" markerHeight="7" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10" stroke="#103e3b" fill="none" /></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1060" fill="#faf6ea" stroke="none" stroke-width="1.7" rx="0"/>
+<text x="54" y="45.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#9a4028">VIAJES AVENTURA     /     TI3021     ·     ES4</text>
+<text x="1544" y="46.0" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#40625b">MODELO    05   /   05</text>
+<text x="52" y="104.0" text-anchor="start" font-family="Georgia, sans-serif" font-size="46" font-weight="400" fill="#103e3b">Administración del catálogo</text>
+<text x="55" y="146.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="21" font-weight="400" fill="#40625b">BPMN   /   El administrador mantiene destinos y paquetes. Las referencias guardadas determinan qué se puede retirar.</text>
+<polyline points="55,995 1545,995"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1"/>
+<text x="55" y="1031.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">CUADERNO DE VIAJE     /     Versión técnica a7eb5b7</text>
+<text x="1545" y="1031.0" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">17 DIC 2026</text>
+<rect x="50" y="180" width="1500" height="358" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="0"/>
+<rect x="50" y="180" width="1500" height="48" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="0"/>
+<text x="72" y="212.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="21" font-weight="600" fill="#fffdf5">A1     Crear o modificar      ·      CU03–05     /     RF05, RF06, RF08 y RF09–12</text>
+<rect x="51" y="229" width="124" height="308" fill="#e1eee4" stroke="none" stroke-width="1.7" rx="0"/>
+<polyline points="50,381 1550,381"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
+<polyline points="175,228 175,538"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
+<text x="112" y="311.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Administrador</text>
+<text x="112" y="466.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Sistema</text>
+<ellipse cx="217" cy="305" rx="17" ry="17" fill="#fffdf5" stroke="#103e3b" stroke-width="2"/>
+<rect x="278.0" y="264" width="176" height="82" fill="#faf6ea" stroke="#103e3b" stroke-width="2" rx="13"/>
+<text x="366" y="300.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Elegir destino</text>
+<text x="366" y="322.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">o paquete</text>
+<rect x="513.0" y="264" width="188" height="82" fill="#faf6ea" stroke="#103e3b" stroke-width="2" rx="13"/>
+<text x="607" y="300.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Ingresar datos</text>
+<text x="607" y="322.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">y guardar</text>
+<polyline points="234,305 278,305"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<polyline points="454,305 513,305"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<rect x="512.0" y="419" width="190" height="82" fill="#faf6ea" stroke="#103e3b" stroke-width="2" rx="13"/>
+<text x="607" y="455.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Validar rol, datos</text>
+<text x="607" y="477.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">y restricciones</text>
+<polyline points="607,346 607,419"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<path d="M823 426 l34 34 -34 34 -34 -34Z" fill="#f5e0c7" stroke="#103e3b" stroke-width="2"/>
+<text x="823" y="468.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="28" font-weight="600" fill="#9a4028">×</text>
+<polyline points="702,460 789,460"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="823" y="410.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">¿Es válido?</text>
+<rect x="979.0" y="419" width="206" height="82" fill="#e1eee4" stroke="#103e3b" stroke-width="2" rx="13"/>
+<text x="1082" y="455.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Guardar destino o</text>
+<text x="1082" y="477.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">publicar paquete</text>
+<polyline points="857,460 979,460"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="917" y="448.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">Sí</text>
+<ellipse cx="1353" cy="460" rx="17" ry="17" fill="#fffdf5" stroke="#103e3b" stroke-width="5"/>
+<polyline points="1185,460 1336,460"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="1449" y="466.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Guardado</text>
+<rect x="252.0" y="419" width="188" height="82" fill="#faf6ea" stroke="#103e3b" stroke-width="2" rx="13"/>
+<text x="346" y="455.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Indicar error y</text>
+<text x="346" y="477.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">conservar datos</text>
+<polyline points="823,494 823,519 346,519 346,501"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="747" y="512.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">No</text>
+<ellipse cx="209" cy="460" rx="17" ry="17" fill="#fffdf5" stroke="#103e3b" stroke-width="5"/>
+<polyline points="252,460 226,460"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<rect x="50" y="564" width="1500" height="358" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="0"/>
+<rect x="50" y="564" width="1500" height="48" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="0"/>
+<text x="72" y="596.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="21" font-weight="600" fill="#fffdf5">A2     Retirar del catálogo      ·      CU03 y CU05     /     RF07 y RF13</text>
+<rect x="51" y="613" width="124" height="308" fill="#e1eee4" stroke="none" stroke-width="1.7" rx="0"/>
+<polyline points="50,765 1550,765"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
+<polyline points="175,612 175,922"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
+<text x="112" y="695.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Administrador</text>
+<text x="112" y="850.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Sistema</text>
+<ellipse cx="219" cy="689" rx="17" ry="17" fill="#fffdf5" stroke="#103e3b" stroke-width="2"/>
+<rect x="294.0" y="648" width="198" height="82" fill="#faf6ea" stroke="#103e3b" stroke-width="2" rx="13"/>
+<text x="393" y="684.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Elegir registro</text>
+<text x="393" y="706.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">y solicitar retiro</text>
+<polyline points="236,689 294,689"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<path d="M623 655 l34 34 -34 34 -34 -34Z" fill="#f5e0c7" stroke="#103e3b" stroke-width="2"/>
+<text x="623" y="697.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="28" font-weight="600" fill="#9a4028">×</text>
+<polyline points="492,689 589,689"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="623" y="641.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">¿Confirma?</text>
+<ellipse cx="863" cy="689" rx="17" ry="17" fill="#fffdf5" stroke="#103e3b" stroke-width="5"/>
+<polyline points="657,689 846,689"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="752" y="675.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">No</text>
+<text x="982" y="695.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Sin cambios</text>
+<rect x="527.0" y="803" width="192" height="82" fill="#faf6ea" stroke="#103e3b" stroke-width="2" rx="13"/>
+<text x="623" y="839.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Comprobar rol</text>
+<text x="623" y="861.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">y dependencias</text>
+<polyline points="623,723 623,803"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="646" y="751.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">Sí</text>
+<path d="M895 810 l34 34 -34 34 -34 -34Z" fill="#f5e0c7" stroke="#103e3b" stroke-width="2"/>
+<text x="895" y="852.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="28" font-weight="600" fill="#9a4028">×</text>
+<polyline points="719,844 861,844"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="895" y="795.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">¿Hay referencias?</text>
+<rect x="1073.0" y="803" width="208" height="82" fill="#e1eee4" stroke="#103e3b" stroke-width="2" rx="13"/>
+<text x="1177" y="839.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Desactivar destino</text>
+<text x="1177" y="861.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">o archivar paquete</text>
+<polyline points="929,844 1073,844"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="994" y="831.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">Sí</text>
+<ellipse cx="1354" cy="844" rx="17" ry="17" fill="#fffdf5" stroke="#103e3b" stroke-width="5"/>
+<polyline points="1281,844 1337,844"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="1447" y="850.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Retirado</text>
+<rect x="250.0" y="803" width="200" height="82" fill="#faf6ea" stroke="#103e3b" stroke-width="2" rx="13"/>
+<text x="350" y="839.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Eliminar registro</text>
+<text x="350" y="861.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">sin referencias</text>
+<polyline points="895,878 895,904 350,904 350,885"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="809" y="897.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">No</text>
+<ellipse cx="207" cy="844" rx="17" ry="17" fill="#fffdf5" stroke="#103e3b" stroke-width="5"/>
+<polyline points="250,844 224,844"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="800" y="945.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#40625b">En destinos se comprueban itinerarios. En paquetes se cuentan incluso las reservas canceladas. Un viaje con historial conserva nombre, fechas y ruta.</text>
+<text x="800" y="977.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Círculo fino  ·  inicio      /      Borde grueso  ·  fin      /      Rombo con ×  ·  decisión exclusiva      /      Flecha  ·  secuencia</text>
+</svg>

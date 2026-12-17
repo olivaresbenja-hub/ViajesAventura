@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060"><title>Casos de uso</title><defs>
+<marker id="arrow" viewBox="-1 -1 12 12" markerWidth="7" markerHeight="7" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" stroke="#103e3b" fill="#103e3b" /></marker>
+<marker id="isa" viewBox="-1 -1 12 12" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" stroke="#103e3b" fill="#fffdf5" /></marker>
+<marker id="dep" viewBox="-1 -1 12 12" markerWidth="7" markerHeight="7" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10" stroke="#103e3b" fill="none" /></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1060" fill="#faf6ea" stroke="none" stroke-width="1.7" rx="0"/>
+<text x="54" y="45.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#9a4028">VIAJES AVENTURA     /     TI3021     ·     ES4</text>
+<text x="1544" y="46.0" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#40625b">MODELO    01   /   05</text>
+<text x="52" y="104.0" text-anchor="start" font-family="Georgia, sans-serif" font-size="46" font-weight="400" fill="#103e3b">Casos de uso</text>
+<text x="55" y="146.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="21" font-weight="400" fill="#40625b">UML   /   Una sesión habilita las operaciones de un solo perfil. El registro público crea cuentas de cliente.</text>
+<polyline points="55,995 1545,995"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1"/>
+<text x="55" y="1031.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">CUADERNO DE VIAJE     /     Versión técnica a7eb5b7</text>
+<text x="1545" y="1031.0" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">17 DIC 2026</text>
+<rect x="278" y="183" width="1044" height="762" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="10"/>
+<text x="800" y="222.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="24" font-weight="600" fill="#103e3b">Sistema de reservas de escritorio</text>
+<ellipse cx="145" cy="265" rx="13" ry="13" fill="#fffdf5" stroke="#103e3b" stroke-width="2"/>
+<polyline points="145,278 145,314 126,341"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<polyline points="145,314 164,341"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<polyline points="119,292 171,292"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="145" y="373.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#103e3b">Visitante</text>
+<ellipse cx="145" cy="624" rx="13" ry="13" fill="#fffdf5" stroke="#103e3b" stroke-width="2"/>
+<polyline points="145,637 145,673 126,700"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<polyline points="145,673 164,700"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<polyline points="119,651 171,651"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="145" y="732.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#103e3b">Cliente</text>
+<ellipse cx="1450" cy="624" rx="13" ry="13" fill="#fffdf5" stroke="#103e3b" stroke-width="2"/>
+<polyline points="1450,637 1450,673 1431,700"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<polyline points="1450,673 1469,700"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<polyline points="1424,651 1476,651"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="1450" y="732.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#103e3b">Administrador</text>
+<polyline points="171,292 333,294"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<polyline points="1450,611 1450,294 1265,294"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<polyline points="145,611 145,396 800,396 800,294 849,294"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<ellipse cx="541" cy="294" rx="208" ry="48" fill="#e1eee4" stroke="#103e3b" stroke-width="2"/>
+<text x="541" y="286.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">CU01</text>
+<text x="541" y="315.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#103e3b">Registrar cuenta</text>
+<ellipse cx="1057" cy="294" rx="208" ry="48" fill="#e1eee4" stroke="#103e3b" stroke-width="2"/>
+<text x="1057" y="286.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">CU02</text>
+<text x="1057" y="315.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#103e3b">Iniciar y cerrar sesión</text>
+<polyline points="171,651 333,469"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<ellipse cx="541" cy="469" rx="208" ry="48" fill="#faf6ea" stroke="#103e3b" stroke-width="2"/>
+<text x="541" y="461.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">CU06</text>
+<text x="541" y="490.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#103e3b">Explorar y filtrar viajes</text>
+<polyline points="171,651 333,597"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<ellipse cx="541" cy="597" rx="208" ry="48" fill="#faf6ea" stroke="#103e3b" stroke-width="2"/>
+<text x="541" y="589.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">CU07</text>
+<text x="541" y="618.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#103e3b">Confirmar reserva</text>
+<polyline points="171,651 333,725"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<ellipse cx="541" cy="725" rx="208" ry="48" fill="#faf6ea" stroke="#103e3b" stroke-width="2"/>
+<text x="541" y="717.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">CU08</text>
+<text x="541" y="746.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#103e3b">Consultar historial y detalle</text>
+<polyline points="171,651 333,853"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<ellipse cx="541" cy="853" rx="208" ry="48" fill="#faf6ea" stroke="#103e3b" stroke-width="2"/>
+<text x="541" y="845.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">CU09</text>
+<text x="541" y="874.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#103e3b">Cancelar reserva propia</text>
+<polyline points="1424,651 1265,421"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<ellipse cx="1057" cy="421" rx="208" ry="48" fill="#faf6ea" stroke="#103e3b" stroke-width="2"/>
+<text x="1057" y="413.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">CU03</text>
+<text x="1057" y="442.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#103e3b">Gestionar destinos</text>
+<polyline points="1424,651 1265,537"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<ellipse cx="1057" cy="537" rx="208" ry="48" fill="#faf6ea" stroke="#103e3b" stroke-width="2"/>
+<text x="1057" y="529.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">CU04</text>
+<text x="1057" y="558.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#103e3b">Consultar destinos</text>
+<polyline points="1424,651 1265,653"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<ellipse cx="1057" cy="653" rx="208" ry="48" fill="#faf6ea" stroke="#103e3b" stroke-width="2"/>
+<text x="1057" y="645.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">CU05</text>
+<text x="1057" y="674.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#103e3b">Gestionar paquetes</text>
+<polyline points="1424,651 1265,769"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<ellipse cx="1057" cy="769" rx="208" ry="48" fill="#faf6ea" stroke="#103e3b" stroke-width="2"/>
+<text x="1057" y="761.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">CU10</text>
+<text x="1057" y="790.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#103e3b">Supervisar reservas</text>
+<polyline points="1424,651 1265,885"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<ellipse cx="1057" cy="885" rx="208" ry="48" fill="#faf6ea" stroke="#103e3b" stroke-width="2"/>
+<text x="1057" y="877.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">CU11</text>
+<text x="1057" y="906.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#103e3b">Cancelar como agencia</text>
+<text x="800" y="978.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#40625b">CU02 comprende el acceso de los dos perfiles. CU03 y CU05 agrupan alta, edición y retiro según dependencias.</text>
+</svg>

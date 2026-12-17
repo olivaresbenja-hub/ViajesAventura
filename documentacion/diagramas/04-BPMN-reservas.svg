@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060"><title>Reserva y cancelación</title><defs>
+<marker id="arrow" viewBox="-1 -1 12 12" markerWidth="7" markerHeight="7" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" stroke="#103e3b" fill="#103e3b" /></marker>
+<marker id="isa" viewBox="-1 -1 12 12" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" stroke="#103e3b" fill="#fffdf5" /></marker>
+<marker id="dep" viewBox="-1 -1 12 12" markerWidth="7" markerHeight="7" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10" stroke="#103e3b" fill="none" /></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1060" fill="#faf6ea" stroke="none" stroke-width="1.7" rx="0"/>
+<text x="54" y="45.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#9a4028">VIAJES AVENTURA     /     TI3021     ·     ES4</text>
+<text x="1544" y="46.0" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#40625b">MODELO    04   /   05</text>
+<text x="52" y="104.0" text-anchor="start" font-family="Georgia, sans-serif" font-size="46" font-weight="400" fill="#103e3b">Reserva y cancelación</text>
+<text x="55" y="146.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="21" font-weight="400" fill="#40625b">BPMN   /   Dos procesos independientes. La cancelación se inicia desde una reserva existente.</text>
+<polyline points="55,995 1545,995"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1"/>
+<text x="55" y="1031.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">CUADERNO DE VIAJE     /     Versión técnica a7eb5b7</text>
+<text x="1545" y="1031.0" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">17 DIC 2026</text>
+<rect x="50" y="180" width="1500" height="358" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="0"/>
+<rect x="50" y="180" width="1500" height="48" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="0"/>
+<text x="72" y="212.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="21" font-weight="600" fill="#fffdf5">R1     Confirmar plazas      ·      CU06–07     /     RF10, RF14 y RF15</text>
+<rect x="51" y="229" width="124" height="308" fill="#e1eee4" stroke="none" stroke-width="1.7" rx="0"/>
+<polyline points="50,381 1550,381"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
+<polyline points="175,228 175,538"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
+<text x="112" y="311.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Cliente</text>
+<text x="112" y="466.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Sistema</text>
+<ellipse cx="221" cy="305" rx="17" ry="17" fill="#fffdf5" stroke="#103e3b" stroke-width="2"/>
+<rect x="278.0" y="264" width="182" height="82" fill="#faf6ea" stroke="#103e3b" stroke-width="2" rx="13"/>
+<text x="369" y="300.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Elegir viaje</text>
+<text x="369" y="322.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">y cantidad</text>
+<rect x="517.0" y="264" width="182" height="82" fill="#faf6ea" stroke="#103e3b" stroke-width="2" rx="13"/>
+<text x="608" y="300.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Revisar total</text>
+<text x="608" y="322.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">y confirmar</text>
+<rect x="509.0" y="419" width="198" height="82" fill="#faf6ea" stroke="#103e3b" stroke-width="2" rx="13"/>
+<text x="608" y="455.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Verificar sesión,</text>
+<text x="608" y="477.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">precio y cupo</text>
+<polyline points="238,305 278,305"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<polyline points="460,305 517,305"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<polyline points="608,346 608,419"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<path d="M838 426 l34 34 -34 34 -34 -34Z" fill="#f5e0c7" stroke="#103e3b" stroke-width="2"/>
+<text x="838" y="468.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="28" font-weight="600" fill="#9a4028">×</text>
+<polyline points="707,460 804,460"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="838" y="410.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">¿Venta válida?</text>
+<rect x="992.0" y="419" width="196" height="82" fill="#e1eee4" stroke="#103e3b" stroke-width="2" rx="13"/>
+<text x="1090" y="455.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Guardar reserva</text>
+<text x="1090" y="477.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">y detalle</text>
+<polyline points="872,460 992,460"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="927" y="448.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">Sí</text>
+<ellipse cx="1320" cy="460" rx="17" ry="17" fill="#fffdf5" stroke="#103e3b" stroke-width="5"/>
+<polyline points="1188,460 1303,460"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="1422" y="466.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Confirmada</text>
+<rect x="260.0" y="419" width="192" height="82" fill="#faf6ea" stroke="#103e3b" stroke-width="2" rx="13"/>
+<text x="356" y="455.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Rechazar sin</text>
+<text x="356" y="477.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">consumir cupos</text>
+<polyline points="838,494 838,519 356,519 356,501"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="746" y="512.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">No</text>
+<ellipse cx="211" cy="460" rx="17" ry="17" fill="#fffdf5" stroke="#103e3b" stroke-width="5"/>
+<polyline points="260,460 228,460"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<rect x="50" y="564" width="1500" height="358" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="0"/>
+<rect x="50" y="564" width="1500" height="48" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="0"/>
+<text x="72" y="596.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="21" font-weight="600" fill="#fffdf5">R2     Cancelar y liberar plazas      ·      CU08–11     /     RF16, RF17, RF18 y RF19</text>
+<rect x="51" y="613" width="124" height="308" fill="#e1eee4" stroke="none" stroke-width="1.7" rx="0"/>
+<polyline points="50,765 1550,765"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
+<polyline points="175,612 175,922"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
+<text x="112" y="684.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Cliente o</text>
+<text x="112" y="706.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">agencia</text>
+<text x="112" y="850.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Sistema</text>
+<ellipse cx="222" cy="689" rx="17" ry="17" fill="#fffdf5" stroke="#103e3b" stroke-width="2"/>
+<rect x="291.0" y="648" width="200" height="82" fill="#faf6ea" stroke="#103e3b" stroke-width="2" rx="13"/>
+<text x="391" y="684.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Elegir reserva</text>
+<text x="391" y="706.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">y pedir la baja</text>
+<rect x="549.0" y="648" width="220" height="82" fill="#faf6ea" stroke="#103e3b" stroke-width="2" rx="13"/>
+<text x="659" y="684.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Confirmar e indicar</text>
+<text x="659" y="706.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">motivo si es agencia</text>
+<polyline points="239,689 291,689"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<polyline points="491,689 549,689"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<rect x="550.0" y="803" width="218" height="82" fill="#faf6ea" stroke="#103e3b" stroke-width="2" rx="13"/>
+<text x="659" y="839.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Validar titular o rol,</text>
+<text x="659" y="861.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">estado y plazo</text>
+<polyline points="659,730 659,803"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<path d="M902 810 l34 34 -34 34 -34 -34Z" fill="#f5e0c7" stroke="#103e3b" stroke-width="2"/>
+<text x="902" y="852.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="28" font-weight="600" fill="#9a4028">×</text>
+<polyline points="768,844 868,844"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="902" y="795.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">¿Procede?</text>
+<rect x="1054.0" y="803" width="204" height="82" fill="#e1eee4" stroke="#103e3b" stroke-width="2" rx="13"/>
+<text x="1156" y="839.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Registrar baja,</text>
+<text x="1156" y="861.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">autor y hora UTC</text>
+<polyline points="936,844 1054,844"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="990" y="830.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">Sí</text>
+<ellipse cx="1340" cy="844" rx="17" ry="17" fill="#fffdf5" stroke="#103e3b" stroke-width="5"/>
+<polyline points="1258,844 1323,844"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="1440" y="850.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Cupo liberado</text>
+<rect x="264.0" y="803" width="196" height="82" fill="#faf6ea" stroke="#103e3b" stroke-width="2" rx="13"/>
+<text x="362" y="839.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Informar rechazo</text>
+<text x="362" y="861.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">sin cambios</text>
+<polyline points="902,878 902,904 362,904 362,885"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="787" y="897.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#9a4028">No</text>
+<ellipse cx="214" cy="844" rx="17" ry="17" fill="#fffdf5" stroke="#103e3b" stroke-width="5"/>
+<polyline points="264,844 231,844"  marker-end="url(#arrow)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="800" y="945.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#40625b">El cliente cancela hasta el día anterior. La agencia puede hacerlo el día de salida con motivo. La disponibilidad descuenta solo confirmadas.</text>
+<text x="800" y="977.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#103e3b">Círculo fino  ·  inicio      /      Borde grueso  ·  fin      /      Rombo con ×  ·  decisión exclusiva      /      Flecha  ·  secuencia</text>
+</svg>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060"><title>Datos y relaciones</title><defs>
+<marker id="arrow" viewBox="-1 -1 12 12" markerWidth="7" markerHeight="7" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" stroke="#103e3b" fill="#103e3b" /></marker>
+<marker id="isa" viewBox="-1 -1 12 12" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" stroke="#103e3b" fill="#fffdf5" /></marker>
+<marker id="dep" viewBox="-1 -1 12 12" markerWidth="7" markerHeight="7" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10" stroke="#103e3b" fill="none" /></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1060" fill="#faf6ea" stroke="none" stroke-width="1.7" rx="0"/>
+<text x="54" y="45.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#9a4028">VIAJES AVENTURA     /     TI3021     ·     ES4</text>
+<text x="1544" y="46.0" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#40625b">MODELO    03   /   05</text>
+<text x="52" y="104.0" text-anchor="start" font-family="Georgia, sans-serif" font-size="46" font-weight="400" fill="#103e3b">Datos y relaciones</text>
+<text x="55" y="146.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="21" font-weight="400" fill="#40625b">SQLite v3   /   Seis tablas. Las reservas preservan las tarifas contratadas aunque cambie el catálogo.</text>
+<polyline points="55,995 1545,995"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1"/>
+<text x="55" y="1031.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">CUADERNO DE VIAJE     /     Versión técnica a7eb5b7</text>
+<text x="1545" y="1031.0" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">17 DIC 2026</text>
+<rect x="54" y="188" width="370" height="262" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="5"/>
+<rect x="54" y="188" width="370" height="52" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="4"/>
+<text x="71" y="222.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#fffdf5">usuario</text>
+<text x="71" y="270.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">PK    id   ·   INTEGER</text>
+<text x="71" y="297.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">UQ   correo   ·   TEXT</text>
+<text x="71" y="324.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">nombre   ·   TEXT</text>
+<text x="71" y="351.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">sal, clave_hash   ·   BLOB</text>
+<text x="71" y="378.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">fallos, bloqueo   ·   INTEGER</text>
+<text x="71" y="405.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">rol   ·   TEXT</text>
+<text x="71" y="432.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">activo   ·   INTEGER</text>
+<rect x="54" y="629" width="370" height="208" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="5"/>
+<rect x="54" y="629" width="370" height="52" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="4"/>
+<text x="71" y="663.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#fffdf5">paquete</text>
+<text x="71" y="711.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">PK    id   ·   INTEGER</text>
+<text x="71" y="738.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">nombre   ·   TEXT</text>
+<text x="71" y="765.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">inicio, fin   ·   TEXT</text>
+<text x="71" y="792.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">capacidad   ·   INTEGER</text>
+<text x="71" y="819.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">estado   ·   TEXT</text>
+<rect x="593" y="188" width="410" height="343" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="5"/>
+<rect x="593" y="188" width="410" height="52" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="4"/>
+<text x="610" y="222.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#fffdf5">reserva</text>
+<text x="610" y="270.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">PK    id   ·   INTEGER</text>
+<text x="610" y="297.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">FK    cliente_id   ·   INTEGER</text>
+<text x="610" y="324.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">FK    paquete_id   ·   INTEGER</text>
+<text x="610" y="351.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">plazas   ·   INTEGER</text>
+<text x="610" y="378.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">precio_unitario_clp   ·   INTEGER</text>
+<text x="610" y="405.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">total_clp   ·   INTEGER   *</text>
+<text x="610" y="432.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">creada_utc, estado   ·   TEXT</text>
+<text x="610" y="459.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">motivo, cancelada_utc   ·   TEXT</text>
+<text x="610" y="486.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">devolucion_clp   ·   INTEGER   *</text>
+<text x="610" y="513.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">FK    cancelada_por   ·   INTEGER</text>
+<rect x="1172" y="188" width="374" height="181" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="5"/>
+<rect x="1172" y="188" width="374" height="52" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="4"/>
+<text x="1189" y="222.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#fffdf5">detalle</text>
+<text x="1189" y="270.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">PK FK   reserva_id   ·   INTEGER</text>
+<text x="1189" y="297.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">PK        orden   ·   INTEGER</text>
+<text x="1189" y="324.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">destino   ·   TEXT</text>
+<text x="1189" y="351.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">tarifa   ·   INTEGER</text>
+<rect x="593" y="650" width="410" height="181" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="5"/>
+<rect x="593" y="650" width="410" height="52" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="4"/>
+<text x="610" y="684.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#fffdf5">paquete_destino</text>
+<text x="610" y="732.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">PK FK   paquete_id   ·   INTEGER</text>
+<text x="610" y="759.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">PK FK   destino_id   ·   INTEGER</text>
+<text x="610" y="786.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">orden   ·   INTEGER</text>
+<text x="610" y="813.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">UQ   (paquete_id, orden)</text>
+<rect x="1172" y="590" width="374" height="235" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="5"/>
+<rect x="1172" y="590" width="374" height="52" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="4"/>
+<text x="1189" y="624.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#fffdf5">destino</text>
+<text x="1189" y="672.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">PK    id   ·   INTEGER</text>
+<text x="1189" y="699.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">nombre, pais   ·   TEXT</text>
+<text x="1189" y="726.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">descripcion   ·   TEXT</text>
+<text x="1189" y="753.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">costo_clp   ·   INTEGER</text>
+<text x="1189" y="780.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">activo   ·   INTEGER</text>
+<text x="1189" y="807.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">UQ   (nombre, pais)</text>
+<polyline points="424,295 593,295"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="453" y="285.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">1</text>
+<text x="564" y="285.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">0..*</text>
+<text x="508.5" y="320.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#9a4028">titular</text>
+<polyline points="424,412 593,412"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="453" y="402.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">0..1</text>
+<text x="564" y="402.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">0..*</text>
+<text x="508.5" y="437.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#9a4028">autor de baja</text>
+<polyline points="1003,308 1172,308"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="1032" y="298.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">1</text>
+<text x="1143" y="298.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">1..*</text>
+<text x="1087.5" y="333.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#9a4028">desglose</text>
+<polyline points="424,745 593,745"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="453" y="735.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">1</text>
+<text x="564" y="735.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">0..*</text>
+<text x="508.5" y="770.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#9a4028">ordena</text>
+<polyline points="1003,745 1172,745"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="1032" y="735.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">0..*</text>
+<text x="1143" y="735.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">1</text>
+<text x="1087.5" y="770.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#9a4028">destino</text>
+<polyline points="241,629 241,552 514,552 514,479 593,479"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="223" y="612.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">1</text>
+<text x="566" y="467.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">0..*</text>
+<text x="388" y="539.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#9a4028">salida contratada</text>
+<rect x="54" y="888" width="1490" height="82" fill="#e1eee4" stroke="none" stroke-width="1.7" rx="6"/>
+<text x="76" y="919.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#103e3b">PK   clave primaria      /      FK   clave externa      /      UQ   valor único      /      *   columna generada      /      0..*   cero o más</text>
+<text x="76" y="950.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">La publicación exige de 2 a 100 destinos. Cada reserva nueva guarda una fila de detalle por parada. El autor de cancelación puede faltar en registros antiguos.</text>
+</svg>

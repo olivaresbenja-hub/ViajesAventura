@@ -1,0 +1,269 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Viajes04-BPMN-reservas" targetNamespace="urn:viajes-aventura:es4">
+  <bpmn:collaboration id="Colaboracion">
+    <bpmn:participant id="pool_R1" name="Confirmar plazas" processRef="R1" />
+    <bpmn:participant id="pool_R2" name="Cancelar reserva" processRef="R2" />
+  </bpmn:collaboration>
+  <bpmn:process id="R1" name="Confirmar plazas" isExecutable="false">
+    <bpmn:laneSet id="carriles_R1">
+      <bpmn:lane id="R1_rol0" name="Cliente">
+        <bpmn:flowNodeRef>R1_inicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R1_a</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R1_b</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="R1_rol1" name="Sistema">
+        <bpmn:flowNodeRef>R1_c</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R1_d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R1_e</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R1_fin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R1_f</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R1_otro</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="R1_inicio">
+      <bpmn:outgoing>R1_f0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="R1_a" name="Elegir viaje y cantidad">
+      <bpmn:incoming>R1_f0</bpmn:incoming>
+      <bpmn:outgoing>R1_f1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="R1_b" name="Revisar total y confirmar">
+      <bpmn:incoming>R1_f1</bpmn:incoming>
+      <bpmn:outgoing>R1_f2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="R1_c" name="Verificar sesión, precio y cupo">
+      <bpmn:incoming>R1_f2</bpmn:incoming>
+      <bpmn:outgoing>R1_f3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="R1_d" name="¿Venta válida?">
+      <bpmn:incoming>R1_f3</bpmn:incoming>
+      <bpmn:outgoing>R1_f4</bpmn:outgoing>
+      <bpmn:outgoing>R1_f6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="R1_e" name="Guardar reserva y detalle">
+      <bpmn:incoming>R1_f4</bpmn:incoming>
+      <bpmn:outgoing>R1_f5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="R1_fin">
+      <bpmn:incoming>R1_f5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="R1_f" name="Rechazar sin consumir cupos">
+      <bpmn:incoming>R1_f6</bpmn:incoming>
+      <bpmn:outgoing>R1_f7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="R1_otro">
+      <bpmn:incoming>R1_f7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="R1_f0" sourceRef="R1_inicio" targetRef="R1_a" />
+    <bpmn:sequenceFlow id="R1_f1" sourceRef="R1_a" targetRef="R1_b" />
+    <bpmn:sequenceFlow id="R1_f2" sourceRef="R1_b" targetRef="R1_c" />
+    <bpmn:sequenceFlow id="R1_f3" sourceRef="R1_c" targetRef="R1_d" />
+    <bpmn:sequenceFlow id="R1_f4" sourceRef="R1_d" targetRef="R1_e" name="Sí" />
+    <bpmn:sequenceFlow id="R1_f5" sourceRef="R1_e" targetRef="R1_fin" />
+    <bpmn:sequenceFlow id="R1_f6" sourceRef="R1_d" targetRef="R1_f" name="No" />
+    <bpmn:sequenceFlow id="R1_f7" sourceRef="R1_f" targetRef="R1_otro" />
+  </bpmn:process>
+  <bpmn:process id="R2" name="Cancelar reserva" isExecutable="false">
+    <bpmn:laneSet id="carriles_R2">
+      <bpmn:lane id="R2_rol0" name="Cliente o agencia">
+        <bpmn:flowNodeRef>R2_inicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R2_a</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R2_b</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="R2_rol1" name="Sistema">
+        <bpmn:flowNodeRef>R2_c</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R2_d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R2_e</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R2_fin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R2_f</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R2_otro</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="R2_inicio">
+      <bpmn:outgoing>R2_f0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="R2_a" name="Elegir reserva y pedir la baja">
+      <bpmn:incoming>R2_f0</bpmn:incoming>
+      <bpmn:outgoing>R2_f1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="R2_b" name="Confirmar e indicar motivo si es agencia">
+      <bpmn:incoming>R2_f1</bpmn:incoming>
+      <bpmn:outgoing>R2_f2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="R2_c" name="Validar titular o rol, estado y plazo">
+      <bpmn:incoming>R2_f2</bpmn:incoming>
+      <bpmn:outgoing>R2_f3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="R2_d" name="¿Procede?">
+      <bpmn:incoming>R2_f3</bpmn:incoming>
+      <bpmn:outgoing>R2_f4</bpmn:outgoing>
+      <bpmn:outgoing>R2_f6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="R2_e" name="Registrar baja, autor y hora UTC">
+      <bpmn:incoming>R2_f4</bpmn:incoming>
+      <bpmn:outgoing>R2_f5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="R2_fin">
+      <bpmn:incoming>R2_f5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="R2_f" name="Informar rechazo sin cambios">
+      <bpmn:incoming>R2_f6</bpmn:incoming>
+      <bpmn:outgoing>R2_f7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="R2_otro">
+      <bpmn:incoming>R2_f7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="R2_f0" sourceRef="R2_inicio" targetRef="R2_a" />
+    <bpmn:sequenceFlow id="R2_f1" sourceRef="R2_a" targetRef="R2_b" />
+    <bpmn:sequenceFlow id="R2_f2" sourceRef="R2_b" targetRef="R2_c" />
+    <bpmn:sequenceFlow id="R2_f3" sourceRef="R2_c" targetRef="R2_d" />
+    <bpmn:sequenceFlow id="R2_f4" sourceRef="R2_d" targetRef="R2_e" name="Sí" />
+    <bpmn:sequenceFlow id="R2_f5" sourceRef="R2_e" targetRef="R2_fin" />
+    <bpmn:sequenceFlow id="R2_f6" sourceRef="R2_d" targetRef="R2_f" name="No" />
+    <bpmn:sequenceFlow id="R2_f7" sourceRef="R2_f" targetRef="R2_otro" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Plano">
+    <bpmndi:BPMNPlane id="Contenido" bpmnElement="Colaboracion">
+      <bpmndi:BPMNShape id="pool_R1_di" bpmnElement="pool_R1" isHorizontal="true">
+        <dc:Bounds x="40" y="40" width="1530" height="450" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R1_rol0_di" bpmnElement="R1_rol0" isHorizontal="true">
+        <dc:Bounds x="70" y="40" width="1500" height="225" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R1_rol1_di" bpmnElement="R1_rol1" isHorizontal="true">
+        <dc:Bounds x="70" y="265" width="1500" height="225" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R1_inicio_di" bpmnElement="R1_inicio">
+        <dc:Bounds x="162.0" y="130.0" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R1_a_di" bpmnElement="R1_a">
+        <dc:Bounds x="287.0" y="106.0" width="166" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R1_b_di" bpmnElement="R1_b">
+        <dc:Bounds x="577.0" y="106.0" width="166" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R1_c_di" bpmnElement="R1_c">
+        <dc:Bounds x="577.0" y="326.0" width="166" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R1_d_di" bpmnElement="R1_d" isMarkerVisible="true">
+        <dc:Bounds x="905.0" y="338.0" width="60" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R1_e_di" bpmnElement="R1_e">
+        <dc:Bounds x="1097.0" y="326.0" width="166" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R1_fin_di" bpmnElement="R1_fin">
+        <dc:Bounds x="1402.0" y="350.0" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R1_f_di" bpmnElement="R1_f">
+        <dc:Bounds x="287.0" y="326.0" width="166" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R1_otro_di" bpmnElement="R1_otro">
+        <dc:Bounds x="162.0" y="350.0" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="R1_f0_di" bpmnElement="R1_f0">
+        <di:waypoint x="198.0" y="148" />
+        <di:waypoint x="287.0" y="148" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R1_f1_di" bpmnElement="R1_f1">
+        <di:waypoint x="453.0" y="148" />
+        <di:waypoint x="577.0" y="148" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R1_f2_di" bpmnElement="R1_f2">
+        <di:waypoint x="660" y="190.0" />
+        <di:waypoint x="660" y="326.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R1_f3_di" bpmnElement="R1_f3">
+        <di:waypoint x="743.0" y="368" />
+        <di:waypoint x="905.0" y="368" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R1_f4_di" bpmnElement="R1_f4">
+        <di:waypoint x="965.0" y="368" />
+        <di:waypoint x="1097.0" y="368" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R1_f5_di" bpmnElement="R1_f5">
+        <di:waypoint x="1263.0" y="368" />
+        <di:waypoint x="1402.0" y="368" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R1_f6_di" bpmnElement="R1_f6">
+        <di:waypoint x="935" y="398.0" />
+        <di:waypoint x="935" y="463" />
+        <di:waypoint x="370" y="463" />
+        <di:waypoint x="370" y="410.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R1_f7_di" bpmnElement="R1_f7">
+        <di:waypoint x="287.0" y="368" />
+        <di:waypoint x="198.0" y="368" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="pool_R2_di" bpmnElement="pool_R2" isHorizontal="true">
+        <dc:Bounds x="40" y="535" width="1530" height="450" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R2_rol0_di" bpmnElement="R2_rol0" isHorizontal="true">
+        <dc:Bounds x="70" y="535" width="1500" height="225" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R2_rol1_di" bpmnElement="R2_rol1" isHorizontal="true">
+        <dc:Bounds x="70" y="760" width="1500" height="225" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R2_inicio_di" bpmnElement="R2_inicio">
+        <dc:Bounds x="162.0" y="625.0" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R2_a_di" bpmnElement="R2_a">
+        <dc:Bounds x="287.0" y="601.0" width="166" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R2_b_di" bpmnElement="R2_b">
+        <dc:Bounds x="577.0" y="601.0" width="166" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R2_c_di" bpmnElement="R2_c">
+        <dc:Bounds x="577.0" y="821.0" width="166" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R2_d_di" bpmnElement="R2_d" isMarkerVisible="true">
+        <dc:Bounds x="905.0" y="833.0" width="60" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R2_e_di" bpmnElement="R2_e">
+        <dc:Bounds x="1097.0" y="821.0" width="166" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R2_fin_di" bpmnElement="R2_fin">
+        <dc:Bounds x="1402.0" y="845.0" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R2_f_di" bpmnElement="R2_f">
+        <dc:Bounds x="287.0" y="821.0" width="166" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R2_otro_di" bpmnElement="R2_otro">
+        <dc:Bounds x="162.0" y="845.0" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="R2_f0_di" bpmnElement="R2_f0">
+        <di:waypoint x="198.0" y="643" />
+        <di:waypoint x="287.0" y="643" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R2_f1_di" bpmnElement="R2_f1">
+        <di:waypoint x="453.0" y="643" />
+        <di:waypoint x="577.0" y="643" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R2_f2_di" bpmnElement="R2_f2">
+        <di:waypoint x="660" y="685.0" />
+        <di:waypoint x="660" y="821.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R2_f3_di" bpmnElement="R2_f3">
+        <di:waypoint x="743.0" y="863" />
+        <di:waypoint x="905.0" y="863" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R2_f4_di" bpmnElement="R2_f4">
+        <di:waypoint x="965.0" y="863" />
+        <di:waypoint x="1097.0" y="863" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R2_f5_di" bpmnElement="R2_f5">
+        <di:waypoint x="1263.0" y="863" />
+        <di:waypoint x="1402.0" y="863" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R2_f6_di" bpmnElement="R2_f6">
+        <di:waypoint x="935" y="893.0" />
+        <di:waypoint x="935" y="958" />
+        <di:waypoint x="370" y="958" />
+        <di:waypoint x="370" y="905.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R2_f7_di" bpmnElement="R2_f7">
+        <di:waypoint x="287.0" y="863" />
+        <di:waypoint x="198.0" y="863" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

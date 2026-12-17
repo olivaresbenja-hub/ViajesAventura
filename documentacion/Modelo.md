@@ -1,6 +1,26 @@
-# Viajes Aventura · Modelo de la versión 86984c0
+# Viajes Aventura · Modelos de la versión a7eb5b7
 
-Los dos diagramas recogen el dominio y la persistencia antes de la revisión visual. Los campos de una clase representan la información que necesita para decidir, mientras que las tablas conservan también información histórica y técnica.
+## Índice de modelos
+
+[Leer las cinco láminas en PDF](Modelos.pdf) · Fuentes BPMN 2.0 para editar [reservas](diagramas/04-BPMN-reservas.bpmn) y [catálogo](diagramas/05-BPMN-catalogo.bpmn). Los diagramas de procesos son descriptivos y no se ejecutan como flujos automatizados.
+
+| Lámina vectorial | Lectura | Referencia técnica |
+|---|---|---|
+| [01 · Casos de uso](diagramas/01-Casos-de-uso.svg) | Visitante, cliente y administrador. CU01 a CU11. | ui.py y servicios.py |
+| [02 · Clases](diagramas/02-Clases.svg) | Las seis clases del dominio y sus operaciones. | modelos.py y reglas_benjamin.py |
+| [03 · Entidad y relación](diagramas/03-Entidad-relacion.svg) | Datos, autoría y conservación de precios. | esquema.sql y v3.sql |
+| [04 · Reserva y cancelación](diagramas/04-BPMN-reservas.svg) | R1 confirma una venta. R2 evalúa una cancelación posterior. | aplicacion/reservas.py |
+| [05 · Administración del catálogo](diagramas/05-BPMN-catalogo.svg) | A1 crea o edita. A2 resuelve las bajas según referencias. | aplicacion/destinos.py y aplicacion/paquetes.py |
+
+Las láminas SVG se pueden abrir en un navegador o editar como vectores. Los dos bloques Mermaid siguientes permiten modificar también el UML de dominio y el modelo de datos como texto. Los BPMN muestran procesos de negocio a nivel de decisión. El acceso válido es precondición de los procesos privados. Cada inicio y fin corresponde a su propio proceso. Las consultas de catálogo e historial también se realizan de forma independiente.
+
+### Responsabilidades en el código
+
+Aplicacion recoge la selección. Servicios expone las operaciones de Autenticacion, Destinos, Paquetes y Reservas. Las clases de dominio validan reglas sin tener que consultar SQLite. Repositorio agrupa UsuarioRepositorio, DestinoRepositorio, PaqueteRepositorio y ReservaRepositorio. escritura abre una transacción de escritura inmediata para volver a comprobar los datos antes de confirmar.
+
+Usuario define las operaciones abstractas permite y puede_cancelar. Cliente exige titularidad y una fecha anterior a la salida. Administrador exige motivo y admite el día de salida. Reserva.cancelar consulta el perfil mediante polimorfismo y devuelve los datos de la transición. La sesión mantiene el identificador interno y vuelve a consultar el rol activo. La propiedad precio se deriva de la ruta y la tarifa histórica queda en detalle.
+
+La clase Reserva toma solo la información necesaria para evaluar una cancelación. El historial completo se obtiene mediante una consulta del repositorio. Las asociaciones del diagrama no implican que todos los registros SQL se carguen como atributos de Python.
 
 ## Clases de dominio
 

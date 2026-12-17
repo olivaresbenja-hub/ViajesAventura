@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060"><title>Clases del dominio</title><defs>
+<marker id="arrow" viewBox="-1 -1 12 12" markerWidth="7" markerHeight="7" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" stroke="#103e3b" fill="#103e3b" /></marker>
+<marker id="isa" viewBox="-1 -1 12 12" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" stroke="#103e3b" fill="#fffdf5" /></marker>
+<marker id="dep" viewBox="-1 -1 12 12" markerWidth="7" markerHeight="7" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10" stroke="#103e3b" fill="none" /></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1060" fill="#faf6ea" stroke="none" stroke-width="1.7" rx="0"/>
+<text x="54" y="45.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#9a4028">VIAJES AVENTURA     /     TI3021     ·     ES4</text>
+<text x="1544" y="46.0" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#40625b">MODELO    02   /   05</text>
+<text x="52" y="104.0" text-anchor="start" font-family="Georgia, sans-serif" font-size="46" font-weight="400" fill="#103e3b">Clases del dominio</text>
+<text x="55" y="146.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="21" font-weight="400" fill="#40625b">UML   /   modelos.py    ·    Los perfiles implementan la autorización y los plazos. El paquete valida cupos y calcula el precio.</text>
+<polyline points="55,995 1545,995"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1"/>
+<text x="55" y="1031.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">CUADERNO DE VIAJE     /     Versión técnica a7eb5b7</text>
+<text x="1545" y="1031.0" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">17 DIC 2026</text>
+<rect x="60" y="190" width="392" height="172" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="5"/>
+<rect x="60" y="190" width="392" height="52" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="4"/>
+<text x="77" y="224.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#fffdf5">Usuario</text>
+<text x="439" y="223.0" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#c7e8b2">«abstracta»</text>
+<text x="77" y="272.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ id: int</text>
+<polyline points="60,279 452,279"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
+<text x="77" y="313.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">+ permite(accion): bool</text>
+<text x="77" y="340.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">+ puede_cancelar(reserva, hoy, motivo)</text>
+<rect x="60" y="468" width="392" height="172" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="5"/>
+<rect x="60" y="468" width="392" height="52" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="4"/>
+<text x="77" y="502.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#fffdf5">Cliente</text>
+<text x="77" y="550.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ estado_cancelacion = «cancelada»</text>
+<polyline points="60,557 452,557"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
+<text x="77" y="591.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">+ permite(accion): bool</text>
+<text x="77" y="618.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">+ puede_cancelar(reserva, hoy, motivo)</text>
+<rect x="60" y="733" width="392" height="172" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="5"/>
+<rect x="60" y="733" width="392" height="52" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="4"/>
+<text x="77" y="767.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#fffdf5">Administrador</text>
+<text x="77" y="815.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ estado_cancelacion = «agencia»</text>
+<polyline points="60,822 452,822"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
+<text x="77" y="856.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">+ permite(accion): bool</text>
+<text x="77" y="883.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">+ puede_cancelar(reserva, hoy, motivo)</text>
+<rect x="609" y="435" width="390" height="226" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="5"/>
+<rect x="609" y="435" width="390" height="52" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="4"/>
+<text x="626" y="469.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#fffdf5">Reserva</text>
+<text x="626" y="517.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ id: int</text>
+<text x="626" y="544.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ cliente_id: int</text>
+<text x="626" y="571.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ inicio: date</text>
+<text x="626" y="598.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ estado: str</text>
+<polyline points="609,605 999,605"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
+<text x="626" y="639.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">+ cancelar(usuario, hoy, motivo): tuple</text>
+<rect x="1145" y="185" width="395" height="280" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="5"/>
+<rect x="1145" y="185" width="395" height="52" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="4"/>
+<text x="1162" y="219.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#fffdf5">Paquete</text>
+<text x="1162" y="267.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ nombre: str</text>
+<text x="1162" y="294.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ inicio, fin: date</text>
+<text x="1162" y="321.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ capacidad, vendidas: int</text>
+<text x="1162" y="348.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ ruta: tuple[Destino, …]</text>
+<text x="1162" y="375.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ precio: int  {derivado}</text>
+<polyline points="1145,382 1540,382"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
+<text x="1162" y="416.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">+ validar_salida(hoy)</text>
+<text x="1162" y="443.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">+ reservar(plazas, precio_visto, hoy): int</text>
+<rect x="1145" y="684" width="395" height="199" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="5"/>
+<rect x="1145" y="684" width="395" height="52" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="4"/>
+<text x="1162" y="718.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#fffdf5">Destino</text>
+<text x="1162" y="766.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ nombre: str</text>
+<text x="1162" y="793.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ costo_clp: int</text>
+<text x="1162" y="820.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ activo: bool</text>
+<polyline points="1145,827 1540,827"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
+<text x="1162" y="861.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">+ desde_fila(fila): Destino  {clase}</text>
+<polyline points="248,468 248,362"  marker-end="url(#isa)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<polyline points="452,815 498,815 498,395 347,395 347,362"  marker-end="url(#isa)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<polyline points="452,534 609,534"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="477" y="521.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">1</text>
+<text x="581" y="521.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">0..*</text>
+<text x="530" y="558.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#9a4028">titular</text>
+<polyline points="800,435 800,275 452,275" stroke-dasharray="7 6" marker-end="url(#dep)" stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="629" y="260.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#9a4028">consulta permisos</text>
+<polyline points="999,524 1075,524 1075,355 1145,355"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="1026" y="511.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">0..*</text>
+<text x="1120" y="341.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">1</text>
+<text x="1069" y="552.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#9a4028">salida</text>
+<polyline points="1340,466 1340,684"   stroke-linejoin="round" fill="none" stroke="#103e3b" stroke-width="2"/>
+<text x="1376" y="496.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">0..*</text>
+<text x="1391" y="667.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#103e3b">2..100</text>
+<text x="1434" y="576.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#9a4028">ruta ordenada</text>
+<rect x="557" y="721" width="516" height="181" fill="#e1eee4" stroke="none" stroke-width="1.7" rx="8"/>
+<text x="577" y="756.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#103e3b">Lectura del modelo</text>
+<text x="577" y="790.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">Triángulo vacío   ·   herencia hacia Usuario</text>
+<text x="577" y="818.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">Flecha discontinua   ·   dependencia</text>
+<text x="577" y="846.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">Línea continua   ·   asociación y multiplicidad</text>
+<text x="577" y="874.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#40625b">Las instancias de dominio son inmutables.</text>
+<text x="800" y="965.0" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#40625b">El enlace de Reserva con Paquete se resuelve en el repositorio. El servicio registra el cambio de estado y el autor.</text>
+</svg>

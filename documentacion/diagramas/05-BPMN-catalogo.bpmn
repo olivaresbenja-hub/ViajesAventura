@@ -1,0 +1,282 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Viajes05-BPMN-catalogo" targetNamespace="urn:viajes-aventura:es4">
+  <bpmn:collaboration id="Colaboracion">
+    <bpmn:participant id="pool_A1" name="Crear o modificar" processRef="A1" />
+    <bpmn:participant id="pool_A2" name="Retirar del catálogo" processRef="A2" />
+  </bpmn:collaboration>
+  <bpmn:process id="A1" name="Crear o modificar" isExecutable="false">
+    <bpmn:laneSet id="carriles_A1">
+      <bpmn:lane id="A1_rol0" name="Administrador">
+        <bpmn:flowNodeRef>A1_inicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A1_a</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A1_b</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="A1_rol1" name="Sistema">
+        <bpmn:flowNodeRef>A1_c</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A1_d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A1_e</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A1_fin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A1_f</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A1_otro</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="A1_inicio">
+      <bpmn:outgoing>A1_f0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="A1_a" name="Elegir destino o paquete">
+      <bpmn:incoming>A1_f0</bpmn:incoming>
+      <bpmn:outgoing>A1_f1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="A1_b" name="Ingresar datos y guardar">
+      <bpmn:incoming>A1_f1</bpmn:incoming>
+      <bpmn:outgoing>A1_f2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="A1_c" name="Validar rol, datos y restricciones">
+      <bpmn:incoming>A1_f2</bpmn:incoming>
+      <bpmn:outgoing>A1_f3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="A1_d" name="¿Es válido?">
+      <bpmn:incoming>A1_f3</bpmn:incoming>
+      <bpmn:outgoing>A1_f4</bpmn:outgoing>
+      <bpmn:outgoing>A1_f6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="A1_e" name="Guardar destino o publicar paquete">
+      <bpmn:incoming>A1_f4</bpmn:incoming>
+      <bpmn:outgoing>A1_f5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="A1_fin">
+      <bpmn:incoming>A1_f5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="A1_f" name="Indicar error y conservar datos">
+      <bpmn:incoming>A1_f6</bpmn:incoming>
+      <bpmn:outgoing>A1_f7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="A1_otro">
+      <bpmn:incoming>A1_f7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="A1_f0" sourceRef="A1_inicio" targetRef="A1_a" />
+    <bpmn:sequenceFlow id="A1_f1" sourceRef="A1_a" targetRef="A1_b" />
+    <bpmn:sequenceFlow id="A1_f2" sourceRef="A1_b" targetRef="A1_c" />
+    <bpmn:sequenceFlow id="A1_f3" sourceRef="A1_c" targetRef="A1_d" />
+    <bpmn:sequenceFlow id="A1_f4" sourceRef="A1_d" targetRef="A1_e" name="Sí" />
+    <bpmn:sequenceFlow id="A1_f5" sourceRef="A1_e" targetRef="A1_fin" />
+    <bpmn:sequenceFlow id="A1_f6" sourceRef="A1_d" targetRef="A1_f" name="No" />
+    <bpmn:sequenceFlow id="A1_f7" sourceRef="A1_f" targetRef="A1_otro" />
+  </bpmn:process>
+  <bpmn:process id="A2" name="Retirar del catálogo" isExecutable="false">
+    <bpmn:laneSet id="carriles_A2">
+      <bpmn:lane id="A2_rol0" name="Administrador">
+        <bpmn:flowNodeRef>A2_inicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A2_a</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A2_b</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A2_cancelado</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="A2_rol1" name="Sistema">
+        <bpmn:flowNodeRef>A2_c</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A2_d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A2_e</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A2_fin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A2_f</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A2_otro</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="A2_inicio">
+      <bpmn:outgoing>A2_f0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="A2_a" name="Elegir registro y solicitar retiro">
+      <bpmn:incoming>A2_f0</bpmn:incoming>
+      <bpmn:outgoing>A2_f1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="A2_b" name="¿Confirma?">
+      <bpmn:incoming>A2_f1</bpmn:incoming>
+      <bpmn:outgoing>A2_f2</bpmn:outgoing>
+      <bpmn:outgoing>A2_f8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="A2_c" name="Comprobar rol y dependencias">
+      <bpmn:incoming>A2_f2</bpmn:incoming>
+      <bpmn:outgoing>A2_f3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="A2_d" name="¿Hay referencias?">
+      <bpmn:incoming>A2_f3</bpmn:incoming>
+      <bpmn:outgoing>A2_f4</bpmn:outgoing>
+      <bpmn:outgoing>A2_f6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="A2_e" name="Desactivar destino o archivar paquete">
+      <bpmn:incoming>A2_f4</bpmn:incoming>
+      <bpmn:outgoing>A2_f5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="A2_fin">
+      <bpmn:incoming>A2_f5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="A2_f" name="Eliminar registro sin referencias">
+      <bpmn:incoming>A2_f6</bpmn:incoming>
+      <bpmn:outgoing>A2_f7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="A2_otro">
+      <bpmn:incoming>A2_f7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="A2_cancelado" name="Sin cambios">
+      <bpmn:incoming>A2_f8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="A2_f0" sourceRef="A2_inicio" targetRef="A2_a" />
+    <bpmn:sequenceFlow id="A2_f1" sourceRef="A2_a" targetRef="A2_b" />
+    <bpmn:sequenceFlow id="A2_f2" sourceRef="A2_b" targetRef="A2_c" name="Sí" />
+    <bpmn:sequenceFlow id="A2_f3" sourceRef="A2_c" targetRef="A2_d" />
+    <bpmn:sequenceFlow id="A2_f4" sourceRef="A2_d" targetRef="A2_e" name="Sí" />
+    <bpmn:sequenceFlow id="A2_f5" sourceRef="A2_e" targetRef="A2_fin" />
+    <bpmn:sequenceFlow id="A2_f6" sourceRef="A2_d" targetRef="A2_f" name="No" />
+    <bpmn:sequenceFlow id="A2_f7" sourceRef="A2_f" targetRef="A2_otro" />
+    <bpmn:sequenceFlow id="A2_f8" sourceRef="A2_b" targetRef="A2_cancelado" name="No" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Plano">
+    <bpmndi:BPMNPlane id="Contenido" bpmnElement="Colaboracion">
+      <bpmndi:BPMNShape id="pool_A1_di" bpmnElement="pool_A1" isHorizontal="true">
+        <dc:Bounds x="40" y="40" width="1530" height="450" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A1_rol0_di" bpmnElement="A1_rol0" isHorizontal="true">
+        <dc:Bounds x="70" y="40" width="1500" height="225" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A1_rol1_di" bpmnElement="A1_rol1" isHorizontal="true">
+        <dc:Bounds x="70" y="265" width="1500" height="225" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A1_inicio_di" bpmnElement="A1_inicio">
+        <dc:Bounds x="162.0" y="130.0" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A1_a_di" bpmnElement="A1_a">
+        <dc:Bounds x="287.0" y="106.0" width="166" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A1_b_di" bpmnElement="A1_b">
+        <dc:Bounds x="577.0" y="106.0" width="166" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A1_c_di" bpmnElement="A1_c">
+        <dc:Bounds x="577.0" y="326.0" width="166" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A1_d_di" bpmnElement="A1_d" isMarkerVisible="true">
+        <dc:Bounds x="905.0" y="338.0" width="60" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A1_e_di" bpmnElement="A1_e">
+        <dc:Bounds x="1097.0" y="326.0" width="166" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A1_fin_di" bpmnElement="A1_fin">
+        <dc:Bounds x="1402.0" y="350.0" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A1_f_di" bpmnElement="A1_f">
+        <dc:Bounds x="287.0" y="326.0" width="166" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A1_otro_di" bpmnElement="A1_otro">
+        <dc:Bounds x="162.0" y="350.0" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="A1_f0_di" bpmnElement="A1_f0">
+        <di:waypoint x="198.0" y="148" />
+        <di:waypoint x="287.0" y="148" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A1_f1_di" bpmnElement="A1_f1">
+        <di:waypoint x="453.0" y="148" />
+        <di:waypoint x="577.0" y="148" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A1_f2_di" bpmnElement="A1_f2">
+        <di:waypoint x="660" y="190.0" />
+        <di:waypoint x="660" y="326.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A1_f3_di" bpmnElement="A1_f3">
+        <di:waypoint x="743.0" y="368" />
+        <di:waypoint x="905.0" y="368" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A1_f4_di" bpmnElement="A1_f4">
+        <di:waypoint x="965.0" y="368" />
+        <di:waypoint x="1097.0" y="368" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A1_f5_di" bpmnElement="A1_f5">
+        <di:waypoint x="1263.0" y="368" />
+        <di:waypoint x="1402.0" y="368" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A1_f6_di" bpmnElement="A1_f6">
+        <di:waypoint x="935" y="398.0" />
+        <di:waypoint x="935" y="463" />
+        <di:waypoint x="370" y="463" />
+        <di:waypoint x="370" y="410.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A1_f7_di" bpmnElement="A1_f7">
+        <di:waypoint x="287.0" y="368" />
+        <di:waypoint x="198.0" y="368" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="pool_A2_di" bpmnElement="pool_A2" isHorizontal="true">
+        <dc:Bounds x="40" y="535" width="1530" height="450" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A2_rol0_di" bpmnElement="A2_rol0" isHorizontal="true">
+        <dc:Bounds x="70" y="535" width="1500" height="225" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A2_rol1_di" bpmnElement="A2_rol1" isHorizontal="true">
+        <dc:Bounds x="70" y="760" width="1500" height="225" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A2_inicio_di" bpmnElement="A2_inicio">
+        <dc:Bounds x="162.0" y="625.0" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A2_a_di" bpmnElement="A2_a">
+        <dc:Bounds x="287.0" y="601.0" width="166" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A2_b_di" bpmnElement="A2_b" isMarkerVisible="true">
+        <dc:Bounds x="630.0" y="613.0" width="60" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A2_c_di" bpmnElement="A2_c">
+        <dc:Bounds x="577.0" y="821.0" width="166" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A2_d_di" bpmnElement="A2_d" isMarkerVisible="true">
+        <dc:Bounds x="905.0" y="833.0" width="60" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A2_e_di" bpmnElement="A2_e">
+        <dc:Bounds x="1097.0" y="821.0" width="166" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A2_fin_di" bpmnElement="A2_fin">
+        <dc:Bounds x="1402.0" y="845.0" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A2_f_di" bpmnElement="A2_f">
+        <dc:Bounds x="287.0" y="821.0" width="166" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A2_otro_di" bpmnElement="A2_otro">
+        <dc:Bounds x="162.0" y="845.0" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A2_cancelado_di" bpmnElement="A2_cancelado">
+        <dc:Bounds x="972.0" y="625.0" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="A2_f0_di" bpmnElement="A2_f0">
+        <di:waypoint x="198.0" y="643" />
+        <di:waypoint x="287.0" y="643" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A2_f1_di" bpmnElement="A2_f1">
+        <di:waypoint x="453.0" y="643" />
+        <di:waypoint x="630.0" y="643" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A2_f2_di" bpmnElement="A2_f2">
+        <di:waypoint x="660" y="673.0" />
+        <di:waypoint x="660" y="821.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A2_f3_di" bpmnElement="A2_f3">
+        <di:waypoint x="743.0" y="863" />
+        <di:waypoint x="905.0" y="863" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A2_f4_di" bpmnElement="A2_f4">
+        <di:waypoint x="965.0" y="863" />
+        <di:waypoint x="1097.0" y="863" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A2_f5_di" bpmnElement="A2_f5">
+        <di:waypoint x="1263.0" y="863" />
+        <di:waypoint x="1402.0" y="863" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A2_f6_di" bpmnElement="A2_f6">
+        <di:waypoint x="935" y="893.0" />
+        <di:waypoint x="935" y="958" />
+        <di:waypoint x="370" y="958" />
+        <di:waypoint x="370" y="905.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A2_f7_di" bpmnElement="A2_f7">
+        <di:waypoint x="287.0" y="863" />
+        <di:waypoint x="198.0" y="863" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A2_f8_di" bpmnElement="A2_f8">
+        <di:waypoint x="690.0" y="643" />
+        <di:waypoint x="972.0" y="643" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
