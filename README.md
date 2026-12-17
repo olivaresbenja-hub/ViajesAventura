@@ -17,6 +17,7 @@ Si la demostración ya existe, ejecuta solamente `python main.py`. El [manual de
 
 - [Necesidades, prioridades y 27 requisitos](documentacion/Requerimientos.md)
 - [Matriz de trazabilidad y pruebas](documentacion/Matriz.md)
+- [Gestión ágil, Product Backlog y Sprint Backlog](documentacion/Gestion_agil.md)
 - [Diagramas de casos de uso, clases, datos y procesos](documentacion/Modelo.md)
 - [Protección de datos y límites de la demo](documentacion/Seguridad.md)
 
