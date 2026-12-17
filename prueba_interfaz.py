@@ -1,6 +1,7 @@
 """Ejecutar con python -B -m unittest prueba_interfaz en un escritorio con Tk."""
 import unittest
 import tkinter as tk
+from tkinter import ttk
 
 from db import conectar
 from demo import crear
@@ -16,16 +17,53 @@ def controles(padre):
 
 
 class ReservaVisual(unittest.TestCase):
-    def test_total_y_cupos(self):
+    def setUp(self):
         db = conectar(":memory:")
         self.addCleanup(db.close)
-        cuentas = crear(db)
-        servicio = Servicios(Repositorio(db))
-        raiz = ventana()
-        self.addCleanup(raiz.destroy)
-        app = Aplicacion(raiz, servicio)
-        correo = "ana@viajes.invalid"
-        app.rol = servicio.entrar(correo, cuentas[correo])
+        self.cuentas = crear(db)
+        self.s = Servicios(Repositorio(db))
+        self.raiz = ventana()
+        self.addCleanup(self.raiz.destroy)
+        self.app = Aplicacion(self.raiz, self.s)
+        self.entrar("ana")
+
+    def entrar(self, alias):
+        self.s.salir()
+        correo = alias + "@viajes.invalid"
+        self.app.rol = self.s.entrar(correo, self.cuentas[correo])
+
+    def pulsar(self, nombre):
+        next(w for w in controles(self.raiz)
+             if isinstance(w, tk.Button) and w["text"] == nombre).invoke()
+        self.raiz.update()
+
+    def test_itinerario_editable_y_bloqueado(self):
+        self.s.cancelar(self.s.reservar(1, 1, 50000))
+        self.entrar("admin")
+        bloqueado, editable = self.s.paquetes()
+        self.app.editar_paquete(bloqueado)
+        self.assertFalse(any(isinstance(w, ttk.Combobox) for w in controles(self.raiz)))
+        self.app.editar_paquete(editable)
+        self.pulsar("Quitar")
+        combo = next(w for w in controles(self.raiz) if isinstance(w, ttk.Combobox))
+        combo.set("Puerto Varas")
+        combo.event_generate("<<ComboboxSelected>>")
+        self.pulsar("Guardar cambios")
+        self.assertEqual([d["nombre"] for d in self.s.paquetes()[1]["tramos"]],
+                         ["Frutillar", "Puerto Varas"])
+
+    def test_proxima_y_desglose(self):
+        self.s.reservar(1, 3, 50000)
+        self.s.reservar(2, 1, 70000)
+        self.app.historial()
+        self.pulsar("Ver detalle")
+        textos = [w["text"] for w in controles(self.raiz) if isinstance(w, tk.Label)]
+        for valor in ("Valle del Elqui", "3 × $30.000", "3 × $20.000", "$150.000"):
+            self.assertIn(valor, textos)
+        self.pulsar("←  Mis reservas")
+
+    def test_total_y_cupos(self):
+        app, servicio, raiz = self.app, self.s, self.raiz
         app.catalogo()
         raiz.update()
         viaje = servicio.catalogo()[0]
