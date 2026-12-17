@@ -6,6 +6,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from db import conectar, inicializar, migrar
+from permisos import asegurar_directorio, crear_archivo_privado
 from repositorios import Repositorio
 from servicios import Servicios
 
@@ -20,6 +21,12 @@ def ruta_base(demo=False):
 
 
 def abrir_existente(ruta):
+    if ruta.parent == carpeta_datos():
+        asegurar_directorio(ruta.parent)
+    return _abrir_verificado(ruta)
+
+
+def _abrir_verificado(ruta):
     db = conectar(ruta.resolve().as_uri() + "?mode=rw", uri=True)
     try:
         migrar(db)
@@ -37,15 +44,19 @@ def abrir_existente(ruta):
 
 def preparar_archivo(ruta, preparar, reemplazar=False):
     """Construir primero en el mismo volumen. Publicar solo una base completa."""
-    ruta.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    if ruta.exists() and not reemplazar:
+        raise FileExistsError("Ya existe la base de datos")
+    asegurar_directorio(ruta.parent)
     temporal = ruta.with_name(f"temporal-{uuid4().hex}.db")
+    crear_archivo_privado(temporal)
     try:
         with closing(conectar(temporal)) as db:
             resultado = preparar(db)
-        with closing(abrir_existente(temporal)):
+        with closing(_abrir_verificado(temporal)):
             pass
         if reemplazar and ruta.exists():
             respaldo = ruta.with_name(f"respaldo-{uuid4().hex}.db")
+            crear_archivo_privado(respaldo)
             with closing(sqlite3.connect(ruta.resolve().as_uri() + "?mode=ro", uri=True)) as anterior:
                 with closing(conectar(respaldo)) as copia:
                     anterior.backup(copia)

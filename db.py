@@ -2,6 +2,7 @@ from pathlib import Path
 import sqlite3
 from contextlib import closing
 from datetime import datetime
+from permisos import crear_archivo_privado
 
 SQL = Path(__file__).parent / "base_datos"
 
@@ -30,6 +31,7 @@ def migrar(db):
     ruta = db.execute("PRAGMA database_list").fetchone()[2]
     if ruta and db.execute("SELECT 1 FROM usuario LIMIT 1").fetchone():
         respaldo = Path(ruta).with_suffix(f".v2-{datetime.now():%Y%m%d-%H%M%S-%f}.db")
+        crear_archivo_privado(respaldo)
         with closing(sqlite3.connect(respaldo)) as copia:
             db.backup(copia)
     sql = (SQL / "v3.sql").read_text(encoding="utf-8")

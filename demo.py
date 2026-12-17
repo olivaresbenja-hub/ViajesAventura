@@ -33,9 +33,12 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--reiniciar",action="store_true")
     args=parser.parse_args()
-    importar_demo_anterior(Path(__file__).with_name("demo.db"))
-    if RUTA.exists() and not args.reiniciar:
-        parser.error("La demo ya existe. Cierra la aplicación y usa --reiniciar para regenerarla.")
-    cuentas = preparar_archivo(RUTA, crear, reemplazar=args.reiniciar)
+    try:
+        importar_demo_anterior(Path(__file__).with_name("demo.db"))
+        if RUTA.exists() and not args.reiniciar:
+            parser.error("La demo ya existe. Cierra la aplicación y usa --reiniciar para regenerarla.")
+        cuentas = preparar_archivo(RUTA, crear, reemplazar=args.reiniciar)
+    except PermissionError as error:
+        parser.error(str(error))
     for correo,clave in cuentas.items():
         print(correo,clave)
