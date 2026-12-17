@@ -49,7 +49,7 @@ class Aplicacion:
         self.tema = tema
         self.pal = TEMAS[tema]
         self.root.iconphoto(True, self.imagenes["Simbolo-A-icono-"+tema])
-        self.estilo.configure("TCheckbutton", background=self.pal["barra"], foreground=self.pal["tinta"])
+        self.estilo.configure("TCheckbutton", background=self.pal["papel"], foreground=self.pal["tinta"])
         self.estilo.map("TCheckbutton", background=[("active", self.pal["elegido"])])
         def pintar(w):
             self.pintar(w)
@@ -177,15 +177,15 @@ class Aplicacion:
             w.destroy()
         self.color(self.base,bg="papel")
         barra = self.marco(self.base,"barra",padx=28,height=82)
-        barra.pack(fill="x")
         barra.pack_propagate(False)
-        self.arte(barra,"Horizontal").pack(side="left")
         if self.rol:
+            barra.pack(fill="x")
+            self.arte(barra,"Horizontal").pack(side="left")
             self.accion(barra,"Salir",self.login,"enlace").pack(side="right")
             self.rotulo(barra,"Admin" if self.rol=="administrador" else "Cliente",14,"suave").pack(side="right",padx=6)
-        self.selector = self.accion(barra,self.etiqueta_tema(),self.cambiar,"tema")
-        self.selector.pack(side="right",padx=12)
         if self.rol:
+            self.selector = self.accion(barra,self.etiqueta_tema(),self.cambiar,"tema")
+            self.selector.pack(side="right",padx=12)
             menu = ([("Reservas",self.resumen),("Paquetes",self.paquetes),("Destinos",self.destinos)]
                     if self.rol=="administrador" else [("Explorar",self.catalogo),("Mis reservas",self.historial)])
             for t,fn in reversed(menu):
@@ -198,7 +198,7 @@ class Aplicacion:
         c.pack(fill="both",expand=True)
         self.body = self.marco(c,padx=36 if titulo else 0,pady=24 if titulo else 0)
         item = c.create_window(0,0,window=self.body,anchor="nw")
-        def ajustar(e):
+        def ajustar(e=None):
             c.itemconfigure(item,width=c.winfo_width(),height=max(c.winfo_height(),self.body.winfo_reqheight()))
             c.configure(scrollregion=c.bbox("all"))
             if self.body.winfo_reqheight()>c.winfo_height():
@@ -207,10 +207,12 @@ class Aplicacion:
                 scroll.place_forget()
         c.bind("<Configure>",ajustar)
         self.body.bind("<Configure>",ajustar)
+        self.ajustar = ajustar
         c.configure(yscrollcommand=scroll.set)
         self.root.bind("<MouseWheel>",lambda e:c.yview_scroll(-int(e.delta/120),"units"))
         if titulo:
             cabecera=self.fila(self.body)
+            self.cabecera=cabecera
             self.texto(cabecera,titulo,23,serif=True,lado="left")
             if alta:
                 self.boton(cabecera,"＋  "+alta[0],alta[1],"right")
@@ -228,21 +230,37 @@ class Aplicacion:
         self.filtro=""
         self.seleccion=None
         self.pagina()
-        p=self.marco(self.body,"barra",padx=38,pady=26)
-        p.pack(expand=True,pady=16)
-        self.arte(p,"Compartida").pack(pady=(0,20))
-        self.texto(p,"Crear cuenta" if registro else "Iniciar sesión",20,serif=True)
+        self.body.columnconfigure((0,1),weight=1,uniform="mitad")
+        self.body.rowconfigure(0,weight=1,minsize=550)
+        portada=self.marco(self.body,"lado")
+        portada.grid(row=0,column=0,sticky="nsew")
+        self.arte(portada,"TapaLlanquihue" if registro else "TapaElqui").place(
+            relx=.5,rely=1,anchor="s",relwidth=1,relheight=.59)
+        self.arte(portada,"Portada").place(relx=.5,rely=.205,anchor="center")
+        zona=self.marco(self.body,padx=12,pady=65)
+        zona.grid(row=0,column=1,sticky="nsew")
+        self.selector=self.accion(zona,self.etiqueta_tema(),self.cambiar,"tema")
+        self.selector.place(relx=1,x=-14,y=20,anchor="ne")
+        p=self.marco(zona)
+        p.pack(expand=True)
+        self.marco(p,width=366,height=1).pack()
+        self.rotulo(p,"Crear cuenta" if registro else "Iniciar sesión",37,fuente="Georgia").pack(
+            anchor="w",padx=6,pady=(0,16 if registro else 26))
         if registro:
             nombre=self.entrada(p,"Nombre")
         correo=self.entrada(p,"Correo electrónico")
-        clave=self.entrada(p,"Contraseña · mínimo 12 caracteres",oculta=True)
+        clave=self.entrada(p,"Contraseña · mínimo 12 caracteres" if registro else "Contraseña",oculta=True)
         campos=[clave]
         if registro:
             campos.append(self.entrada(p,"Repite tu contraseña",oculta=True))
         def mostrar():
             for campo in campos:
                 campo.configure(show="" if campo.cget("show") else "•")
-        ttk.Checkbutton(p,text="Mostrar contraseña",command=mostrar).pack(anchor="w",pady=6)
+        for w in p.winfo_children():
+            if isinstance(w,tk.Entry):
+                w.pack_configure(ipady=8 if registro else 12,pady=(3,10 if registro else 18))
+        ttk.Checkbutton(p,text="Mostrar contraseña",command=mostrar).pack(anchor="w",padx=6,pady=(4,14))
+        (nombre if registro else correo).focus_set()
         def aceptar():
             if registro:
                 if clave.get()!=campos[-1].get():
@@ -348,9 +366,132 @@ class Aplicacion:
         if v["libres"]:
             self.boton(f,"Reservar   →",lambda:self.reservar(v),"right")
 
+    def linea(self,p,espacio=14):
+        self.marco(p,"linea",height=1).pack(fill="x",pady=espacio)
+
+    def informacion_reserva(self,r):
+        estado={"cancelada":"Cancelada","agencia":"Cancelada por la agencia",
+                "confirmada":"Confirmada"}[r["estado"]]
+        cantidad="1 plaza" if r["plazas"]==1 else f"{r['plazas']} plazas"
+        return estado,cantidad
+
+    def paisaje_reserva(self,p,r,alto,ancho=None):
+        paisaje={"Valle del Elqui":"Elqui","Lago Llanquihue":"Llanquihue"}.get(r["nombre"])
+        if not paisaje and not ancho:
+            return
+        marco=self.marco(p,"lado",height=alto,width=ancho or 1)
+        if ancho:
+            marco.pack(side="left",fill="y")
+        else:
+            marco.pack(fill="x")
+        marco.pack_propagate(False)
+        self.arte(marco,paisaje or "Compartida").pack(fill="both",expand=True)
+
     def historial(self):
+        filas=self.s.historial()
         self.pagina("Mis reservas","Mis reservas")
-        self.listado(self.s.historial())
+        if not filas:
+            self.texto(self.body,"Aún no tienes reservas.",13,"suave")
+            self.boton(self.fila(self.body),"Explorar viajes",self.catalogo)
+            return
+        vigentes=[r for r in filas if r["estado"]=="confirmada"]
+        n=len(vigentes)
+        m=len(filas)-n
+        resumen=("1 confirmada" if n==1 else f"{n} confirmadas")+"   ·   "+(
+            "1 cancelada" if m==1 else f"{m} canceladas")
+        self.rotulo(self.cabecera,resumen,15,"suave").pack(side="right",padx=6)
+        hoy=date.today()
+        proxima=min((r for r in vigentes if fechas(r)[0]>=hoy),key=fechas,default=None)
+        if proxima:
+            self.billete(proxima)
+        otras=[r for r in filas if r is not proxima]
+        if otras:
+            self.texto(self.body,"Otras reservas" if proxima else "Historial",17,serif=True)
+        for r in otras:
+            self.linea(self.body,6)
+            fila=self.fila(self.body)
+            estado,cantidad=self.informacion_reserva(r)
+            self.boton(fila,"Ver detalle",lambda x=r:self.detalle_cliente(x["id"]),"right","editar")
+            self.rotulo(fila,pesos(r["total_clp"]),16).pack(side="right",padx=18)
+            self.rotulo(fila,rango(*fechas(r)),15,wraplength=166).pack(side="left",padx=(6,24))
+            self.rotulo(fila,r["nombre"],17,fuente="Segoe UI Semibold",wraplength=230,
+                        justify="left").pack(side="left")
+            info=cantidad if r["estado"]=="confirmada" else estado
+            self.rotulo(fila,info,15,"suave",wraplength=134).pack(side="right",padx=14)
+
+    def billete(self,r):
+        p=self.marco(self.body,"barra")
+        p.pack(fill="x",pady=(24,30))
+        self.paisaje_reserva(p,r,229,280)
+        derecha=self.marco(p,padx=16,pady=23)
+        derecha.pack(side="right",fill="y")
+        self.marco(p,"linea",width=1).pack(side="right",fill="y")
+        self.rotulo(derecha,self.informacion_reserva(r)[1],15,"suave").pack(anchor="e",padx=6)
+        self.rotulo(derecha,pesos(r["total_clp"]),26,fuente="Segoe UI Semibold").pack(anchor="e",padx=6,pady=(2,14))
+        self.accion(derecha,"Ver detalle",lambda:self.detalle_cliente(r["id"]),"editar").pack(anchor="e",padx=6)
+        a,b=fechas(r)
+        if a>date.today():
+            self.accion(derecha,"Cancelar reserva",lambda:self.cancelar(r["id"],False),"retirar").pack(anchor="e",pady=5)
+        centro=self.marco(p,padx=23,pady=26)
+        centro.pack(fill="both",expand=True)
+        self.rotulo(centro,f"PRÓXIMA SALIDA    /    Nº {r['id']:03}",14,"acento",fuente="Segoe UI Semibold").pack(anchor="w")
+        self.rotulo(centro,r["nombre"],30,fuente="Georgia",wraplength=340,justify="left").pack(anchor="w",pady=11)
+        self.rotulo(centro,"  →  ".join(d["destino"] for d in r["detalle"]),17,
+                    wraplength=340,justify="left").pack(anchor="w")
+        self.linea(centro,19)
+        fila=self.fila(centro)
+        dias=(b-a).days+1
+        self.rotulo(fila,rango(a,b),16,fuente="Segoe UI Semibold").pack(side="left")
+        duracion="1 día" if dias==1 else "2 días · 1 noche" if dias==2 else f"{dias} días · {dias-1} noches"
+        self.rotulo(fila,duracion,14,"suave").pack(side="right")
+
+    def detalle_cliente(self,uid):
+        filas=self.s.historial()
+        r=next((x for x in filas if x["id"]==uid),None)
+        if not r:
+            return self.historial()
+        self.pagina(activa="Mis reservas")
+        lado=self.marco(self.body,"lado",padx=18,pady=22)
+        lado.pack(side="left",fill="y")
+        self.marco(lado,width=282,height=1).pack()
+        self.boton(self.fila(lado),"←  Mis reservas",self.historial,variante="enlace")
+        for x in filas:
+            estado,cantidad=self.informacion_reserva(x)
+            t=f"{rango(*fechas(x))}   ·   Nº {x['id']:03}\n{x['nombre']}\n{estado}   ·   {pesos(x['total_clp'])}"
+            boton=tk.Button(lado,text=t,font=("Segoe UI",-15),anchor="w",justify="left",wraplength=252,
+                            relief="flat",bd=0,padx=12,pady=13,cursor="hand2",
+                            command=lambda i=x["id"]:self.ejecutar(lambda:self.detalle_cliente(i)))
+            self.color(boton,bg="elegido" if x["id"]==uid else "lado",fg="tinta",
+                       activebackground="elegido",activeforeground="tinta")
+            boton.pack(fill="x",pady=4)
+            boton.bind("<Return>",lambda e:e.widget.invoke())
+        derecha=self.marco(self.body)
+        derecha.pack(fill="both",expand=True)
+        self.paisaje_reserva(derecha,r,190)
+        p=self.marco(derecha,padx=34,pady=22)
+        p.pack(fill="x")
+        estado,cantidad=self.informacion_reserva(r)
+        f=self.fila(p)
+        self.rotulo(f,f"RESERVA Nº {uid:03}",15,"acento").pack(side="left")
+        self.rotulo(f,estado,16,"acento",fuente="Segoe UI Semibold").pack(side="right")
+        self.rotulo(p,r["nombre"],35,fuente="Georgia",wraplength=540,justify="left").pack(anchor="w",pady=10)
+        self.rotulo(p,rango(*fechas(r))+"    ·    "+cantidad,17).pack(anchor="w")
+        self.linea(p,18)
+        for d in r["detalle"]:
+            f=self.fila(p)
+            self.rotulo(f,d["destino"],16,wraplength=330,justify="left").pack(side="left",pady=6)
+            self.rotulo(f,f"{r['plazas']} × {pesos(d['tarifa'])}",16).pack(side="right")
+        self.linea(p,18)
+        f=self.fila(p)
+        self.rotulo(f,"Total de la reserva",17).pack(side="left")
+        self.rotulo(f,pesos(r["total_clp"]),25,fuente="Segoe UI Semibold").pack(side="right")
+        if r["estado"]!="confirmada":
+            self.rotulo(p,f"{r['motivo']} · {r['cancelada_utc']} UTC\nA devolver {pesos(r['devolucion_clp'])}",
+                        15,"suave",wraplength=490,justify="left").pack(anchor="w",pady=14)
+        elif fechas(r)[0]>date.today():
+            self.boton(self.fila(p),"Cancelar reserva",lambda:self.cancelar(uid,False),"right","retirar")
+        else:
+            self.texto(p,"El plazo para cancelar ya terminó.",11,"suave")
 
     def resumen(self,base=None):
         filas,n,total=self.s.resumen()
