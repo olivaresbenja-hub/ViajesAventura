@@ -61,7 +61,8 @@ class PaqueteRepositorio(AccesoSQL):
                              WHERE paquete_id=? ORDER BY orden""",uid)
 
     def paquetes(self):
-        return self.todos("""SELECT p.*,coalesce((SELECT sum(plazas) FROM reserva WHERE paquete_id=p.id
+        return self.todos("""SELECT p.*,EXISTS(SELECT 1 FROM reserva WHERE paquete_id=p.id) AS con_historial,
+                          coalesce((SELECT sum(plazas) FROM reserva WHERE paquete_id=p.id
                           AND estado='confirmada'),0) AS vendidas FROM paquete p ORDER BY inicio""")
 
     def paquete(self, uid, nombre, inicio, fin, capacidad, destinos):

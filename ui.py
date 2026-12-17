@@ -51,6 +51,12 @@ class Aplicacion:
         self.root.iconphoto(True, self.imagenes["Simbolo-A-icono-"+tema])
         self.estilo.configure("TCheckbutton", background=self.pal["papel"], foreground=self.pal["tinta"])
         self.estilo.map("TCheckbutton", background=[("active", self.pal["elegido"])])
+        self.estilo.configure("TCombobox",padding=9,arrowsize=14,arrowcolor=self.pal["tinta"],
+                              background=self.pal["barra"],bordercolor=self.pal["linea"])
+        self.estilo.map("TCombobox",fieldbackground=[("readonly",self.pal["barra"])],
+                        foreground=[("readonly",self.pal["tinta"])],
+                        selectbackground=[("readonly",self.pal["barra"])],
+                        selectforeground=[("readonly",self.pal["tinta"])])
         def pintar(w):
             self.pintar(w)
             for hijo in w.winfo_children():
@@ -385,7 +391,10 @@ class Aplicacion:
         else:
             marco.pack(fill="x")
         marco.pack_propagate(False)
-        self.arte(marco,paisaje or "Compartida").pack(fill="both",expand=True)
+        imagen=self.arte(marco,paisaje or "Compartida")
+        if not ancho:
+            imagen.configure(anchor="n")
+        imagen.pack(fill="both",expand=True)
 
     def historial(self):
         filas=self.s.historial()
@@ -486,7 +495,8 @@ class Aplicacion:
         self.rotulo(f,"Total de la reserva",17).pack(side="left")
         self.rotulo(f,pesos(r["total_clp"]),25,fuente="Segoe UI Semibold").pack(side="right")
         if r["estado"]!="confirmada":
-            self.rotulo(p,f"{r['motivo']} · {r['cancelada_utc']} UTC\nA devolver {pesos(r['devolucion_clp'])}",
+            motivo=r["motivo"] or "Cancelada por el cliente"
+            self.rotulo(p,f"{motivo} · {r['cancelada_utc']} UTC\nA devolver {pesos(r['devolucion_clp'])}",
                         15,"suave",wraplength=490,justify="left").pack(anchor="w",pady=14)
         elif fechas(r)[0]>date.today():
             self.boton(self.fila(p),"Cancelar reserva",lambda:self.cancelar(uid,False),"right","retirar")
@@ -705,18 +715,81 @@ class Aplicacion:
                             lambda x=d:self.editar_destino(x),retirar)
             self.texto(p,pesos(d["costo_clp"])+"   "+d["descripcion"],color="suave")
 
+    def ficha(self,titulo,seccion):
+        self.pagina(titulo,seccion)
+        area=self.marco(self.body)
+        area.pack(fill="x",pady=(24,6))
+        for col in (0,1):
+            area.columnconfigure(col,weight=1,uniform="ficha")
+        datos=self.marco(area)
+        datos.grid(row=0,column=0,sticky="new",padx=(0,20))
+        lateral=self.marco(area,"lado",padx=26,pady=24)
+        lateral.grid(row=0,column=1,sticky="nsew",padx=(20,0))
+        return datos,lateral
+
+    def pie_ficha(self,etiqueta,guardar,volver):
+        self.linea(self.body,16)
+        f=self.fila(self.body)
+        self.boton(f,etiqueta,guardar,"right")
+        self.boton(f,"Volver",volver,"right","editar")
+
+    def dato(self,p,etiqueta,valor=""):
+        self.rotulo(p,etiqueta,16,fuente="Segoe UI Semibold").pack(anchor="w",padx=6)
+        w=self.campo(p,valor)
+        w.pack(fill="x",padx=6,pady=(7,18),ipady=10)
+        return w
+
+    def refrescar_area(self):
+        # El alto solicitado cambia al añadir una parada o escribir una descripción.
+        self.body.after_idle(self.ajustar)
+
     def editar_destino(self,d=None):
-        self.pagina("Datos del destino","Destinos")
-        p=self.tarjeta("Chile")
-        nombre=self.entrada(p,"Destino",d["nombre"] if d else "")
-        costo=self.entrada(p,"Costo por persona en CLP",d["costo_clp"] if d else "")
-        desc=self.entrada(p,"Descripción",d["descripcion"] if d else "")
+        p,vista=self.ficha("Editar destino" if d else "Nuevo destino","Destinos")
+        nombre=self.dato(p,"Nombre del destino",d["nombre"] if d else "")
+        self.rotulo(p,"Descripción",16,fuente="Segoe UI Semibold").pack(anchor="w",padx=6)
+        desc=tk.Text(p,height=4,width=1,font=("Segoe UI",-16),wrap="word",
+                     padx=9,pady=9,bd=0,highlightthickness=1)
+        self.color(desc,bg="barra",fg="tinta",highlightbackground="linea",
+                   highlightcolor="acento",insertbackground="tinta")
+        desc.pack(fill="x",padx=6,pady=(7,18))
+        desc.insert("1.0",d["descripcion"] if d else "")
+        desc.bind("<Tab>",lambda e:(e.widget.tk_focusNext().focus_set(),"break")[1])
+        costo=self.dato(p,"Costo por persona en CLP",d["costo_clp"] if d else "")
+        self.rotulo(vista,"VISTA PREVIA",14,"acento",fuente="Segoe UI Semibold").pack(anchor="w")
+        self.linea(vista,20)
+        titulo=self.rotulo(vista,tam=30,fuente="Georgia",wraplength=340,justify="left")
+        titulo.pack(anchor="w")
+        contenido=self.rotulo(vista,tam=17,wraplength=340,justify="left")
+        contenido.pack(anchor="w",pady=12)
+        self.linea(vista,16)
+        fila=self.fila(vista)
+        self.rotulo(fila,"Por persona",15,"suave").pack(side="left")
+        precio=self.rotulo(fila,tam=23,fuente="Segoe UI Semibold")
+        precio.pack(side="right")
+        def actualizar(*args):
+            titulo.configure(text=nombre.get().strip() or "Nombre del destino")
+            contenido.configure(text=desc.get("1.0","end-1c").strip() or "Sin descripción")
+            try:
+                valor=pesos(numero(costo))
+            except ValueError:
+                valor="—"
+            precio.configure(text=valor)
+            self.refrescar_area()
+        def descripcion(event):
+            if desc.edit_modified():
+                desc.edit_modified(False)
+                actualizar()
+        desc.bind("<<Modified>>",descripcion)
+        for campo in (nombre,costo):
+            campo.valor=tk.StringVar(value=campo.get())
+            campo.configure(textvariable=campo.valor)
+            campo.valor.trace_add("write",lambda *args:p.after_idle(actualizar))
+        actualizar()
         def guardar():
-            self.s.guardar_destino(nombre.get(),numero(costo),desc.get(),d["id"] if d else None)
+            self.s.guardar_destino(nombre.get(),numero(costo),desc.get("1.0","end-1c"),d["id"] if d else None)
             self.destinos()
-        f=self.fila(p)
-        self.boton(f,"Guardar y activar",guardar)
-        self.boton(f,"Volver",self.destinos,variante="editar")
+        self.pie_ficha("Guardar y activar",guardar,self.destinos)
+        nombre.focus_set()
 
     def baja(self,uid,paquete):
         aviso = ("Sin reservas, el paquete se eliminará. Con historial se archivará." if paquete
@@ -736,32 +809,86 @@ class Aplicacion:
             self.texto(p," / ".join(d["nombre"]+("" if d["activo"] else " (inactivo)") for d in v["tramos"])+"   ·   "+pesos(sum(d["costo_clp"] for d in v["tramos"])))
 
     def editar_paquete(self,v=None):
-        self.pagina("Datos del viaje","Paquetes")
-        p=self.tarjeta("Salida")
-        nombre,inicio,fin,cap=[self.entrada(p,t,v[k] if v else "") for t,k in
-                               [("Nombre","nombre"),("Inicio · AAAA-MM-DD","inicio"),("Fin · AAAA-MM-DD","fin"),("Plazas","capacidad")]]
+        p,ruta=self.ficha("Editar paquete" if v else "Nuevo paquete","Paquetes")
+        nombre=self.dato(p,"Nombre del viaje",v["nombre"] if v else "")
+        fila=self.fila(p)
+        columnas=[self.marco(fila) for _ in range(2)]
+        for columna in columnas:
+            columna.pack(side="left",fill="x",expand=True)
+        inicio=self.dato(columnas[0],"Salida · AAAA-MM-DD",v["inicio"] if v else "")
+        fin=self.dato(columnas[1],"Regreso · AAAA-MM-DD",v["fin"] if v else "")
+        cap=self.dato(p,"Plazas totales",v["capacidad"] if v else "")
+        vendidas=v["vendidas"] if v else 0
+        cupos=self.rotulo(p,tono="suave")
+        cupos.pack(anchor="w",padx=6)
+        def disponibilidad(*args):
+            try:
+                libres=numero(cap.valor)-vendidas
+                texto=f"{vendidas} vendidas · {libres} disponibles" if libres>=0 else f"Ya se vendieron {vendidas} plazas"
+            except ValueError:
+                texto="Ingresa el número de plazas"
+            cupos.configure(text=texto)
+        cap.valor=tk.StringVar(value=cap.get())
+        cap.configure(textvariable=cap.valor)
+        cap.valor.trace_add("write",disponibilidad)
+        disponibilidad()
         ids=[d["id"] for d in v["tramos"]] if v else []
-        self.texto(p,"Destinos en orden de visita",11,"acento")
-        total=tk.StringVar()
         opciones={d["id"]:d for d in self.s.destinos() if d["activo"] or d["id"] in ids}
-        def actualizar():
-            total.set(" / ".join(opciones[i]["nombre"] for i in ids)+"   ·   "+pesos(sum(opciones[i]["costo_clp"] for i in ids)))
-        def alternar(i):
-            ids.remove(i) if i in ids else ids.append(i)
+        bloqueado=v and v["con_historial"]
+        self.rotulo(ruta,"Orden de visita",24,fuente="Georgia").pack(anchor="w",pady=(0,14))
+        if bloqueado:
+            self.rotulo(ruta,"El itinerario se conserva porque el viaje ya tiene historial.",
+                        15,"suave",wraplength=330,justify="left").pack(anchor="w",pady=5)
+        else:
+            disponibles=[]
+            selector=ttk.Combobox(ruta,state="readonly",font=("Segoe UI",-16),width=14)
+            selector.pack(fill="x",pady=(0,10))
+            def agregar(event):
+                indice=selector.current()
+                if 0<=indice<len(disponibles):
+                    modificar(disponibles[indice])
+            selector.bind("<<ComboboxSelected>>",agregar)
+            selector.bind("<MouseWheel>",lambda event:"break")
+        lista=self.fila(ruta)
+        resumen=self.marco(ruta,pady=20)
+        resumen.pack(fill="x",side="bottom")
+        self.rotulo(resumen,"Precio por persona",16,fuente="Segoe UI Semibold").pack(side="left")
+        total=self.rotulo(resumen,tam=24,fuente="Segoe UI Semibold")
+        total.pack(side="right")
+        def modificar(uid):
+            if uid in ids:
+                ids.remove(uid)
+            else:
+                ids.append(uid)
             actualizar()
-        for i,d in opciones.items():
-            var=tk.BooleanVar(value=i in ids)
-            b=ttk.Checkbutton(p,text=d["nombre"],variable=var,command=lambda x=i:alternar(x))
-            b.var=var
-            b.pack(anchor="w",padx=6)
+        def actualizar():
+            for w in lista.winfo_children():
+                w.destroy()
+            if not bloqueado:
+                disponibles[:]=[i for i,d in opciones.items() if d["activo"] and i not in ids]
+                selector.configure(values=[opciones[i]["nombre"] for i in disponibles],
+                                   state="readonly" if disponibles else "disabled")
+                selector.set("Añadir destino" if disponibles else "Sin más destinos disponibles")
+            if len(ids)<2:
+                self.rotulo(lista,"Añade al menos dos destinos.",15,"suave").pack(anchor="w",pady=8)
+            for n,i in enumerate(ids,1):
+                d=opciones[i]
+                f=self.fila(lista)
+                self.rotulo(f,f"{n:02}",15,"acento").pack(side="left",padx=(0,12),pady=14)
+                if not bloqueado:
+                    self.accion(f,"Quitar",lambda uid=i:modificar(uid),"retirar").pack(side="right")
+                self.rotulo(f,pesos(d["costo_clp"]),15).pack(side="right",padx=5)
+                self.rotulo(f,d["nombre"]+("" if d["activo"] else " (inactivo)"),16,
+                            wraplength=150,justify="left").pack(side="left")
+                self.linea(lista,0)
+            total.configure(text=pesos(sum(opciones[i]["costo_clp"] for i in ids)))
+            self.refrescar_area()
         actualizar()
-        self.rotulo(p,textvariable=total,wraplength=640).pack(anchor="w")
         def guardar():
             self.s.guardar_paquete(nombre.get(),inicio.get(),fin.get(),numero(cap),ids,v["id"] if v else None)
             self.paquetes()
-        f=self.fila(p)
-        self.boton(f,"Guardar",guardar)
-        self.boton(f,"Volver",self.paquetes,variante="editar")
+        self.pie_ficha("Guardar cambios" if v else "Guardar",guardar,self.paquetes)
+        nombre.focus_set()
 
 def numero(e):
     if not e.get().strip().isdecimal():
