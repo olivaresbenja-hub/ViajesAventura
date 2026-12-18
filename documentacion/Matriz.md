@@ -36,12 +36,12 @@ La evidencia indica qué prueba se ejecutó. Un resultado favorable se limita a 
 | RNF04 | Conservar datos al reabrir y migrar | A1/A2 y R1/R2 | db.py · almacenamiento.py | test_migrar_v2_con_historial, test_migracion_v3, test_migrar_v4, test_demo_separada_y_respaldo | Pasa en los casos ensayados. |
 | RNF05 | Al menos 19 de 20 consultas bajo 2 s con 1.000 paquetes | CU06 | Paquetes.catalogo | medir_catalogo.py | 20/20 bajo 2 s. De 188,88 a 206,93 ms. |
 | RNF06 | Mensajes en español y formularios utilizables | CU01–14 | Aplicacion · ui.py · vista_agente.py | test_agente_cuenta_existente, test_agente_ficha_y_venta, test_total_y_cupos, test_proxima_y_desglose, test_itinerario_editable_y_bloqueado | Recorridos de widgets aprobados. Falta comprobar escala y legibilidad en destino. |
-| RNF07 | Probar sin interfaz y alinear UML y código | Todos | modelos.py · servicios.py | 65 pruebas fuera de la interfaz y cotejo con 02 y 03 | Se cotejaron los seis tipos del dominio y las tablas. |
+| RNF07 | Probar sin interfaz y alinear UML y código | Todos | modelos.py · servicios.py | 80 pruebas sin interfaz y láminas 02 y 03 | Verifiqué las siete clases del dominio y su relación con las tablas. |
 | RNF08 | Separar y proteger datos personales | CU01–14 | permisos.py · almacenamiento.py · vista_agente.py | test_respaldo_con_lector_adicional, test_permisos_antes_de_escribir_o_abrir, test_archivo_exclusivo | ACL temporal verificada en Windows. Pendiente otra cuenta real y otro equipo. |
 
 ## Resultados reproducibles
 
-Ejecutar los comandos del [README](../README.md) desde la raíz del proyecto. En el ensayo de Windows con Tkinter se completaron 88 pruebas, incluidas ocho de widgets con ventanas ocultas. Se corrigió el cierre de Tk cancelando las tareas pendientes de cada raíz de prueba. La verificación del permiso de un lector adicional se limita a Windows.
+Ejecutar los comandos del [README](../README.md) desde la raíz del proyecto. En el ensayo de Windows con Tkinter se completaron 88 pruebas, incluidas ocho de widgets con ventanas ocultas. La verificación del permiso de un lector adicional se limita a Windows.
 
 - [Registro de unittest](evidencias/pruebas.txt)
 - [Veinte mediciones del servicio de catálogo](evidencias/rendimiento.txt)

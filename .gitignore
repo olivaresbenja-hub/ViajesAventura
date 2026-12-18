@@ -1,11 +1,10 @@
 __pycache__/
+*.pyc
 *.db*
 *.sqlite*
 .venv/
 .env
 *.bak
-*.db-*
-*.sqlite3-*
 .env.*
 *.key
 *.pem

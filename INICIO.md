@@ -1,27 +1,28 @@
-# Viajes Aventura · Cuaderno de viaje
+# Guía de la demostración
 
-Abre una terminal en esta carpeta con Python 3.11 y Tkinter. Para usar la ventana de CustomTkinter ejecuta `python -m pip install -r requirements.txt`. Si falta esa biblioteca, la aplicación usa Tkinter y ttk.
+Para iniciar la aplicación sigue los [pasos del README](README.md). Si quieres utilizar CustomTkinter, ejecuta `python -m pip install -r requirements.txt`. Sin esa biblioteca, la aplicación usa Tkinter y ttk.
 
-1. En un equipo sin demo, ejecuta `python demo.py` una vez. Guarda los correos y claves temporales que aparecen en la terminal. Si ya tienes la demo, usa las claves anteriores.
-2. Ejecuta `python main.py`. Entra como Ana para explorar los viajes o como Admin para revisar las reservas.
-3. Para reproducir las capturas, reserva con Ana tres plazas al Valle del Elqui y una al Lago Llanquihue en una demo nueva. Sal y entra con la cuenta de administrador. El resumen debe mostrar cuatro plazas y $220.000.
-4. El selector de la cabecera alterna entre Auto, Día y Noche. Auto sigue la hora del equipo y usa la versión clara desde las 07:00 hasta antes de las 19:00. Al reiniciar vuelve a Auto.
+## Venta asistida en una demo nueva
 
-La demo guarda sus datos fuera del proyecto. Si perdiste las claves, `python demo.py --reiniciar` reemplaza la base de demostración y genera otras claves. Se pierden las reservas y cuentas de esa demo. Cierra la aplicación antes de reiniciarla.
+La primera ejecución de `demo.py` crea dos clientes, un agente y un administrador con claves aleatorias. El registro público solo permite crear clientes.
 
-Para ejecutar las pruebas sin ventanas usa `python -B -m unittest test_revision test_ventas test_sistema practica test_benjamin test_integracion test_almacenamiento test_cuaderno`. Para incluir los ocho recorridos de widgets añade `prueba_interfaz` al comando. Requieren Tk y un escritorio disponible. Las ventanas se mantienen ocultas durante las pruebas.
+1. Entra con `agente@viajes.invalid` y la clave que apareció en la terminal.
+2. Busca `ana@viajes.invalid`, elige «Usar esta ficha» y confirma tres plazas de Valle del Elqui. El total es $150.000.
+3. Comprueba la operación en «Mis ventas». Cierra sesión y entra con la cuenta de Ana para verla en «Mis reservas».
+4. Entra con la cuenta de administrador. El resumen muestra tres plazas reservadas de cinco y el detalle identifica al agente.
 
-En Windows se utiliza Windows PowerShell sin perfiles para crear y comprobar la carpeta privada de datos. Una regla de acceso de otra cuenta puede impedir el arranque. Conserva los archivos y revisa la configuración del equipo si aparece esa advertencia. No se requieren permisos de administrador para la instalación de demostración. Consulta [Seguridad](documentacion/Seguridad.md).
+En «Clientes» puedes crear una ficha para alguien sin cuenta. La ficha no permite iniciar sesión. El registro público tampoco vincula una cuenta nueva a un correo que ya tenga ficha.
 
-Los paquetes con historial conservan sus fechas, nombre e itinerario. Para ajustar el cupo, indica como mínimo las plazas vendidas. Para cambiar las condiciones, crea otro paquete.
+## Catálogo y administración
 
-El calendario de administración muestra 14 días por vez. Las flechas cambian el intervalo de ocupación. Las cifras superiores corresponden a todas las reservas confirmadas. El buscador filtra solo la tabla. La ilustración depende del nombre exacto del paquete. Los viajes nuevos aparecen sin paisaje.
+El tema automático usa la hora local. Muestra el modo claro desde las 07:00 hasta antes de las 19:00. También puedes elegir Día o Noche manualmente.
 
-## Venta asistida
+El calendario administrativo muestra 14 días. El buscador filtra la tabla y el resumen mantiene los totales de todas las reservas confirmadas. Si un paquete tiene historial, conserva el nombre, las fechas y la ruta. Puedes ajustar su capacidad respetando las plazas vendidas.
 
-Con demo.py preparo dos cuentas de cliente, una de agente y una de administrador con contraseñas aleatorias. Desde el registro público solo puedo crear clientes. Dejé fuera la gestión de personal. Para una demo anterior sin agente cierro la aplicación y ejecuto una sola vez `python demo.py --agregar-agente`. Conservo las reservas y las cuentas existentes. La migración de SQLite a v5 guarda una copia de la base anterior si hay usuarios. No uso versiones anteriores a v5 para abrir la base actualizada.
+## Datos y recuperación de acceso
 
-1. Entro con agente@viajes.invalid y la clave que imprimió la terminal.
-2. Busco ana@viajes.invalid, elijo «Usar esta ficha» y confirmo tres plazas de Valle del Elqui. En una demo limpia obtengo $150.000.
-3. En Mis ventas veo la operación. Al entrar como Ana veo la misma reserva en Mis reservas. En el detalle administrativo compruebo quién la registró.
-4. Para un cliente sin cuenta uso Clientes y Nueva ficha. Registro un nombre y un correo ficticios. La ficha no crea acceso ni permite registrarse después con ese mismo correo sin un proceso de verificación, que queda fuera de esta versión.
+- **Demo anterior sin agente.** Cierra la aplicación y ejecuta `python demo.py --agregar-agente` una vez. Las cuentas y reservas existentes se conservan.
+- **Actualización de SQLite.** Al migrar a la versión 5 se guarda una copia de la base anterior si tiene usuarios. Evita abrir la base actualizada con versiones anteriores del programa.
+- **Claves perdidas.** Cierra la aplicación. El comando `python demo.py --reiniciar` reemplaza la base de demostración y genera claves nuevas. **Se pierden las reservas y cuentas de esa demo.**
+
+Los datos se guardan fuera del proyecto. En Windows la aplicación usa Windows PowerShell para verificar los permisos de la carpeta privada. Si aparece una advertencia de acceso, conserva los archivos y revisa la [guía de seguridad](documentacion/Seguridad.md).

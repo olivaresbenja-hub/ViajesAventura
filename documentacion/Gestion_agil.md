@@ -6,7 +6,7 @@
 
 La agencia necesita confirmar una venta sin exceder el cupo, conservar la tarifa contratada y saber quién puede cancelar. El primer incremento resolvió ese recorrido. Los siguientes incorporaron las condiciones por perfil, la interfaz y la revisión del producto.
 
-Organicé el proyecto en incrementos cortos. La agrupación de S1 a S4 se reconstruyó el 17 de diciembre a partir de commits, decisiones y pruebas. Los puntos expresan complejidad relativa estimada durante la revisión. No miden horas ni acreditan reuniones. En S5 cerré la revisión técnica local. La publicación queda sujeta a mi revisión final. No se calcula velocidad con datos retrospectivos.
+Organicé el proyecto en incrementos cortos. La agrupación de S1 a S4 se reconstruyó el 17 de diciembre a partir de commits, decisiones y pruebas. Los puntos expresan complejidad relativa estimada durante la revisión. No miden horas ni acreditan reuniones. En S5 cerré la revisión técnica local. No se calcula velocidad con datos retrospectivos.
 
 ## Responsabilidades
 
@@ -45,7 +45,7 @@ HU01 habilita las operaciones privadas. HU02 y HU03 alimentan HU04. HU05 exige s
 
 ## Plan en dos sprints según la clase 15
 
-Para ordenar las decisiones distinguí cuatro responsabilidades. En diseño pedí comparar alternativas a partir de mi Segundo Cerebro. En seguridad y pruebas me apoyé en Codex y Claude. Los ciclos S1 a S5 documentan avances previos. Para contrastar con la clase agrupé las historias por objetivo sin inventar fechas de sesión ni revisiones docentes. Las fechas corresponden a mis registros de trabajo.
+Para ordenar las decisiones distinguí cuatro responsabilidades. En diseño pedí comparar alternativas a partir de mi Segundo Cerebro. En seguridad y pruebas me apoyé en Codex y Claude. Los ciclos S1 a S5 documentan avances previos. Agrupé las historias por objetivo a partir de mis registros de trabajo.
 
 | Sprint | Responsable | Fechas de referencia | Historias | Puntos |
 |---|---|---|---|---:|
@@ -64,30 +64,27 @@ Las fechas son locales de Chile. Los commits señalan hitos observados, sin atri
 | S2. 16 dic. | Reglas por perfil. HU01, HU06, HU09, HU10 | Integrar contraseña y permisos, separar servicios, registrar al autor de la baja y reabrir la base. | 13 | 87f32b4 a 70719f4. Se verificaron fechas límite, bloqueo y migración. |
 | S3. 16–17 dic. | Uso en escritorio. HU04, HU11, HU12 | Comparar propuestas, incorporar modos claro y oscuro, mostrar totales, revisar historial y formularios. | 7 | 954b460 a a7d4f05. El total desfasado motivó una prueba de regresión. |
 | S4. 17 dic. | Integridad y documentación. HU07, HU08, HU13 | Reproducir la edición obsoleta, restringir cambios, revisar permisos y enlazar los modelos. | 9 | 44f2353 a f4aa1d8. 68 pruebas aprobadas. Permisos del equipo final aún por comprobar. |
-| S5. 17 dic. | Entrega revisable. HU14 | Consolidar planificación e informe, validar autoría, cotejar rúbrica y extraer el paquete final. | 3 | Cierre local con apoyo de Codex. En f1fa6a7 y 2b545c5 corregí con asistencia de IA los casos de HU01, HU02, HU05 y HU06. La copia extraída pasó 74 pruebas. Entrega en plataforma pendiente. |
+| S5. 17 dic. | Validación de la entrega. HU14 | Consolidar planificación e informe, validar autoría, cotejar rúbrica y extraer el paquete final. | 3 | Cierre local con apoyo de Codex. En f1fa6a7 y 2b545c5 corregí con asistencia de IA los casos de HU01, HU02, HU05 y HU06. La copia extraída pasó 74 pruebas. |
 
-## Tiempo, revisión y entrega
+## Hitos del desarrollo
 
 | Hito local | Naturaleza | Resultado o condición de cierre |
 |---|---|---|
 | 16 dic., 01:49 | Evidencia de Git | 6071da7 contiene la primera interfaz de escritorio. |
 | 16 dic., 17:43 | Evidencia de Git | 70719f4 vincula la prueba del historial a la matriz. |
 | 17 dic., 00:02 | Evidencia de Git | a7d4f05 incluye la prueba de desglose y edición. |
-| 17 dic., 12:00 | Objetivo inicial | Cerrar funciones nuevas. La revisión posterior se centró en defectos y seguridad. |
+| 17 dic., 12:00 | Objetivo inicial | Cerrar el alcance inicial. Más tarde incorporé HU15 como excepción. |
 | 17 dic., 15:23 | Evidencia de Git | f4aa1d8 incorpora cinco diagramas y sus fuentes. |
-| 17 dic., 19:00 | Meta interna de S5 | Revisar el informe, las observaciones de autoría y la planificación. |
-| 17 dic., 22:00 | Meta interna de S5 | Validar el paquete con el informe, el código, la documentación y el registro de pruebas. |
-| 18 dic. | Fecha de entrega comunicada | En el Ambiente de Aprendizaje me piden el enlace de Git. La primera carga queda en borrador hasta que pulse «Enviar Tarea». |
 
 **Criterio de terminado.** Una historia se da por comprobada cuando pasa su escenario de aceptación y queda una referencia recuperable. La entrega completa requiere además coherencia entre el código y el informe, una demo que abra desde la copia extraída, revisión de los límites declarados y ausencia de bases personales o claves reales.
 
 **Retrospectiva.** Probar con dos clientes permitió detectar conflictos que una venta aislada no revela. El formulario de edición ofrecía cambios que SQLite rechazaba cuando ya había historial. La corrección trasladó esa restricción a la pantalla y al repositorio. Para el próximo incremento conviene registrar la decisión, la prueba y su resultado al cerrar cada historia. Hacerlo después impide conocer con precisión el esfuerzo efectivo.
 
-**Trabajo aplazado.** Se mantienen fuera de esta entrega el cierre por inactividad y las ilustraciones adicionales. En S5 incorporé con apoyo de Codex el plazo de cancelación, el número de reserva, los subtotales y la explicación del historial. Para HU07 usé M porque RF12 limita la capacidad. RF13 mantiene su prioridad A aunque comparta historia. El orden de los requisitos facilita la lectura. Para programar seguí las dependencias.
+**Prioridad de HU07.** Usé M porque RF12 limita la capacidad. RF13 mantiene su prioridad A aunque comparta historia.
 
 [Requerimientos](Requerimientos.md) · [Matriz de trazabilidad](Matriz.md) · [Registro de pruebas](evidencias/pruebas.txt)
 
-## Cierre de HU07
+## Distribución del esfuerzo y cierre de HU07
 
 Usé S1 a S5 para identificar avances del trabajo original. Al reorganizarlos en dos sprints dejé 14 puntos en el primero y 34 en el segundo. El segundo reúne la integración de las reservas, la cancelación y las pruebas de ambos canales. Solo HU15 aporta cinco puntos. Esta distribución describe el trabajo que hice y no permite estimar horas ni velocidad para otro proyecto.
 
