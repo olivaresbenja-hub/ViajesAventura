@@ -1,5 +1,16 @@
 # Viajes Aventura
 
+## Entrega · TI3021
+
+- [Informe técnico en PDF · 23 páginas](entrega/Informe_Viajes_Aventura.pdf)
+- [Informe editable en Word](entrega/Informe_Viajes_Aventura.docx)
+- [Bitácora de decisiones con IA](entrega/Bitacora.md)
+- [Descargar la entrega completa en ZIP](https://raw.githubusercontent.com/olivaresbenja-hub/ViajesAventura/main/entrega/Viajes_Aventura.zip)
+
+El ZIP incluye el código, la documentación, las pruebas, el informe y la bitácora. Para ejecutar la aplicación desde el ZIP, abre la carpeta `ViajesAventura`.
+
+## Aplicación
+
 Aplicación de escritorio para TI3021. El cliente puede reservar un viaje o pedir que un agente lo haga a su nombre. Ambos consultan los mismos precios y cupos. El administrador gestiona destinos, paquetes y cancelaciones.
 
 Usé Python 3.11, SQLite y Tkinter. Conté con el apoyo de Codex y Claude durante el desarrollo.
