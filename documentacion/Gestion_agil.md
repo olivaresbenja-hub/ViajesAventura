@@ -6,7 +6,7 @@
 
 La agencia necesita confirmar una venta sin exceder el cupo, conservar la tarifa contratada y saber quién puede cancelar. El primer incremento resolvió ese recorrido. Los siguientes incorporaron las condiciones por perfil, la interfaz y la revisión del producto.
 
-Trabajé de forma individual. Organicé el proyecto en incrementos cortos. La agrupación de S1 a S4 se reconstruyó el 17 de diciembre a partir de commits, decisiones y pruebas. Los puntos expresan complejidad relativa estimada durante la revisión. No miden horas ni acreditan reuniones. En S5 cerré la revisión técnica local. La publicación queda sujeta a mi revisión final. No se calcula velocidad con datos retrospectivos.
+Organicé el proyecto en incrementos cortos. La agrupación de S1 a S4 se reconstruyó el 17 de diciembre a partir de commits, decisiones y pruebas. Los puntos expresan complejidad relativa estimada durante la revisión. No miden horas ni acreditan reuniones. En S5 cerré la revisión técnica local. La publicación queda sujeta a mi revisión final. No se calcula velocidad con datos retrospectivos.
 
 ## Responsabilidades
 
@@ -45,7 +45,7 @@ HU01 habilita las operaciones privadas. HU02 y HU03 alimentan HU04. HU05 exige s
 
 ## Plan en dos sprints según la clase 15
 
-Asumí las cuatro responsabilidades de forma individual como líder del proyecto y responsable de datos, seguridad y calidad. Me apoyé en Codex y Claude. Los ciclos S1 a S5 documentan avances previos. Para contrastar con la clase agrupé las historias por objetivo sin inventar fechas de sesión ni revisiones docentes. Las fechas corresponden a mis registros de trabajo.
+Para ordenar las decisiones distinguí cuatro responsabilidades. En diseño pedí comparar alternativas a partir de mi Segundo Cerebro. En seguridad y pruebas me apoyé en Codex y Claude. Los ciclos S1 a S5 documentan avances previos. Para contrastar con la clase agrupé las historias por objetivo sin inventar fechas de sesión ni revisiones docentes. Las fechas corresponden a mis registros de trabajo.
 
 | Sprint | Responsable | Fechas de referencia | Historias | Puntos |
 |---|---|---|---|---:|
