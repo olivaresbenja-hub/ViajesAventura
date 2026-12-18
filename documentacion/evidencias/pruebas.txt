@@ -1,3 +1,8 @@
+test_migrar_v4 (test_revision.RevisionPaquete.test_migrar_v4) ... ok
+test_preserva_capacidad_ajena (test_revision.RevisionPaquete.test_preserva_capacidad_ajena) ... ok
+test_rechaza_editar_reemplazo (test_revision.RevisionPaquete.test_rechaza_editar_reemplazo) ... ok
+test_rechaza_retirar_reemplazo (test_revision.RevisionPaquete.test_rechaza_retirar_reemplazo) ... ok
+test_revision_ruta_y_tarifa (test_revision.RevisionPaquete.test_revision_ruta_y_tarifa) ... ok
 test_agregar_agente_a_demo_anterior (test_ventas.Ventas.test_agregar_agente_a_demo_anterior) ... ok
 test_dos_agentes (test_ventas.Ventas.test_dos_agentes) ... ok
 test_ficha_inactiva_y_precio (test_ventas.Ventas.test_ficha_inactiva_y_precio) ... ok
@@ -83,6 +88,6 @@ test_proxima_y_desglose (prueba_interfaz.ReservaVisual.test_proxima_y_desglose) 
 test_total_y_cupos (prueba_interfaz.ReservaVisual.test_total_y_cupos) ... ok
 
 ----------------------------------------------------------------------
-Ran 83 tests in 72.209s
+Ran 88 tests in 73.167s
 
 OK

@@ -24,15 +24,15 @@ Si la demostración ya existe, ejecuta solamente `python main.py`. El [manual de
 ## Comprobación
 
 ```powershell
-python -B -m unittest -v test_ventas test_sistema practica test_benjamin test_integracion test_almacenamiento test_cuaderno prueba_interfaz
+python -B -m unittest -v test_revision test_ventas test_sistema practica test_benjamin test_integracion test_almacenamiento test_cuaderno prueba_interfaz
 python -B medir_catalogo.py
 ```
 
-Las pruebas generan datos temporales. La medición cubre la consulta del servicio y excluye el dibujo de la pantalla. El esquema inicial se actualiza a v4 desde db.py. No se necesita un servidor externo.
+Las pruebas generan datos temporales. La medición cubre la consulta del servicio y excluye el dibujo de la pantalla. El esquema inicial se actualiza a v5 desde db.py. No se necesita un servidor externo.
 
 ## Venta asistida
 
-En una demo nueva tengo cuatro cuentas con contraseñas aleatorias. Para una demo anterior sin agente cierro la aplicación y ejecuto una sola vez `python demo.py --agregar-agente`. Conservo las reservas y las cuentas existentes. La migración de SQLite a v4 guarda una copia de la base anterior si hay usuarios. No uso el programa v3 para abrir la base actualizada.
+En una demo nueva tengo cuatro cuentas con contraseñas aleatorias. Para una demo anterior sin agente cierro la aplicación y ejecuto una sola vez `python demo.py --agregar-agente`. Conservo las reservas y las cuentas existentes. La migración de SQLite a v5 guarda una copia de la base anterior si hay usuarios. No uso versiones anteriores a v5 para abrir la base actualizada.
 
 1. Entro con agente@viajes.invalid y la clave que imprimió la terminal.
 2. Busco ana@viajes.invalid, elijo «Usar esta ficha» y confirmo tres plazas de Valle del Elqui. En una demo limpia obtengo $150.000.

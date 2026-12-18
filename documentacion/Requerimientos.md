@@ -1,6 +1,6 @@
 # Viajes Aventura · Requerimientos y criterios de aceptación
 
-**TI3021 · ES4 · 17 de diciembre de 2026 · Código de referencia d7378a3**
+**TI3021 · ES4 · 17 de diciembre de 2026 · Código de referencia 708e3f3**
 
 La agencia necesita saber qué puede vender, a qué precio y quién tiene una reserva. El administrador opera el catálogo. El cliente se registra, elige un viaje y reserva plazas. El sistema de escritorio utiliza Python y una base SQLite local. La demostración incluye dos viajes de Chile y cuentas ficticias.
 
@@ -35,10 +35,10 @@ Cada fila expresa la acción del sistema y una comprobación concreta. CU identi
 | RF07 | M · P1 | Administrador · CU03 | Retirar un destino según su uso. | Sin itinerario se elimina. Con referencias queda inactivo y se informa el resultado. |
 | RF08 | M · P1 | Administrador · CU04 | Listar destinos con precio y estado. | El administrador distingue inactivos. El cliente consulta destinos a través de paquetes disponibles en CU06. |
 | RF09 | M · P2 | Administrador · CU05 | Crear un viaje con nombre, fechas, cupo y ruta ordenada. | Exigir de 2 a 100 destinos distintos y activos, cupo entero de 1 a 10.000 y regreso igual o posterior a la salida. |
-| RF10 | M · P2 | Ambos · CU05–07 | Sumar tarifas vigentes y recalcular antes de guardar. | La Serena a $30.000 y Vicuña a $20.000 suman $50.000 por persona. Si cambia el precio, rechazar la operación anterior e informar el nuevo total. |
+| RF10 | M · P2 | Tres perfiles · CU05–07 y CU13 | Sumar tarifas vigentes y recalcular antes de guardar. | La Serena a $30.000 y Vicuña a $20.000 suman $50.000 por persona. Si cambia el precio, rechazar la operación anterior e informar el nuevo total. |
 | RF11 | M · P2 | Administrador · CU05 | Publicar solo paquetes válidos. | Una salida de hoy, pasada, archivada o con destinos inactivos queda fuera de la oferta. El borrador es transitorio dentro de la transacción. |
-| RF12 | M · P2 | Administrador · CU05 | Editar condiciones según el historial. | Sin historial se puede cambiar la ruta. Con cualquier reserva, incluso cancelada, se conservan nombre, fechas y recorrido. Solo se ajusta el cupo de una salida válida sin bajar de lo vendido. |
-| RF13 | A · P2 | Administrador · CU05 | Retirar un paquete según sus reservas. | Sin historial se eliminan paquete y tramos. Con historial se archiva y se preservan las reservas. |
+| RF12 | M · P2 | Administrador · CU05 | Editar condiciones según el historial. | Rechazar una edición si la revisión cambió, incluso si se reutilizó el identificador. Sin historial se puede cambiar la ruta. Con cualquier reserva, incluso cancelada, se conservan nombre, fechas y recorrido. Solo se ajusta el cupo de una salida válida sin bajar de lo vendido. |
+| RF13 | A · P2 | Administrador · CU05 | Retirar un paquete según sus reservas. | Comprobar la revisión antes de retirar. Si cambió, pedir recargar. Sin historial se eliminan paquete y tramos. Con historial se archiva y se preservan las reservas. |
 | RF14 | M · P2 y P5 | Cliente · CU06 | Consultar y filtrar por nombre del viaje o destino. | Mostrar recorrido, fechas, precio y plazas. Una salida agotada indica su estado y no ofrece reservar. |
 | RF15 | M · P3 | Cliente · CU07 | Confirmar una cantidad entera positiva para el titular autenticado. | Tres plazas a $50.000 generan $150.000 y un desglose. Si quedan dos, pedir tres no crea registros ni consume cupos. Desde el catálogo exijo revisar de nuevo el viaje si cambia el nombre, una fecha, la ruta ordenada o una tarifa, aunque el precio total siga igual. |
 | RF16 | M · P3 y P4 | Cliente · CU08 | Mostrar solo el historial propio, la próxima salida y el detalle. | Tras reabrir se conservan plazas, tarifas, total y estado. Luis no ve la reserva de Ana. Identifico cada reserva por número y estado. Muestro el valor por persona, subtotales y plazo de cancelación cuando corresponde. Una cancelación no se destaca como próxima salida. |
@@ -56,7 +56,7 @@ Cada fila expresa la acción del sistema y una comprobación concreta. CU identi
 | RNF01 | M · P4 | Credenciales | Derivar con PBKDF2-HMAC-SHA256, 600.000 iteraciones y sal individual aleatoria de 16 bytes. Claves iguales producen resultados distintos. Admitir 12–128 caracteres, excluir solo espacios y las nueve claves comunes definidas. |
 | RNF02 | M · P4 | Autorización | Obtener la identidad de la sesión. Verificar permisos y titularidad en la operación del servicio, aunque se invoque sin interfaz. |
 | RNF03 | M · P2 y P3 | Integridad | Parametrizar valores SQL y activar claves foráneas por conexión. Dos solicitudes por la última plaza producen una sola confirmación. Un error revierte reserva y detalle. |
-| RNF04 | M · P3 | Persistencia | Reabrir la base sin perder registros. Migrar v2 o v3 a v4 con copia previa si hay usuarios. Mantener separadas la demostración y la instalación. |
+| RNF04 | M · P3 | Persistencia | Reabrir la base sin perder registros. Migrar v2, v3 o v4 a v5 con copia previa si hay usuarios. Mantener separadas la demostración y la instalación. |
 | RNF05 | A · P5 | Rendimiento | En el equipo de prueba, al menos 19 de 20 consultas del servicio deben tardar menos de 2 s con 1.000 paquetes de dos tramos. El dibujo de la ventana se mide aparte. |
 | RNF06 | M · P5 | Usabilidad | Presentar validaciones en español y permitir corregir antes de confirmar. Mostrar total actualizado y deshabilitar cantidades fuera del cupo. Confirmar bajas y cancelaciones. |
 | RNF07 | M · P5 | Mantenibilidad | Ejecutar pruebas de dominio, servicios y persistencia sin Tk. Mantener correspondencia entre el UML y las clases implementadas. |

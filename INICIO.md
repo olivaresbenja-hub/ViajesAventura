@@ -9,7 +9,7 @@ Abre una terminal en esta carpeta con Python 3.11 y Tkinter. Para usar la ventan
 
 La demo guarda sus datos fuera del proyecto. Si perdiste las claves, `python demo.py --reiniciar` reemplaza la base de demostración y genera otras claves. Se pierden las reservas y cuentas de esa demo. Cierra la aplicación antes de reiniciarla.
 
-Para ejecutar las pruebas sin ventanas usa `python -B -m unittest test_ventas test_sistema practica test_benjamin test_integracion test_almacenamiento test_cuaderno`. Para incluir los ocho recorridos de widgets añade `prueba_interfaz` al comando. Requieren Tk y un escritorio disponible. Las ventanas se mantienen ocultas durante las pruebas.
+Para ejecutar las pruebas sin ventanas usa `python -B -m unittest test_revision test_ventas test_sistema practica test_benjamin test_integracion test_almacenamiento test_cuaderno`. Para incluir los ocho recorridos de widgets añade `prueba_interfaz` al comando. Requieren Tk y un escritorio disponible. Las ventanas se mantienen ocultas durante las pruebas.
 
 En Windows se utiliza Windows PowerShell sin perfiles para crear y comprobar la carpeta privada de datos. Una regla de acceso de otra cuenta puede impedir el arranque. Conserva los archivos y revisa la configuración del equipo si aparece esa advertencia. No se requieren permisos de administrador para la instalación de demostración. Consulta [Seguridad](documentacion/Seguridad.md).
 
@@ -19,7 +19,7 @@ El calendario de administración muestra 14 días por vez. Las flechas cambian e
 
 ## Venta asistida
 
-En una demo nueva tengo cuatro cuentas con contraseñas aleatorias. Para una demo anterior sin agente cierro la aplicación y ejecuto una sola vez `python demo.py --agregar-agente`. Conservo las reservas y las cuentas existentes. La migración de SQLite a v4 guarda una copia de la base anterior si hay usuarios. No uso el programa v3 para abrir la base actualizada.
+En una demo nueva tengo cuatro cuentas con contraseñas aleatorias. Para una demo anterior sin agente cierro la aplicación y ejecuto una sola vez `python demo.py --agregar-agente`. Conservo las reservas y las cuentas existentes. La migración de SQLite a v5 guarda una copia de la base anterior si hay usuarios. No uso versiones anteriores a v5 para abrir la base actualizada.
 
 1. Entro con agente@viajes.invalid y la clave que imprimió la terminal.
 2. Busco ana@viajes.invalid, elijo «Usar esta ficha» y confirmo tres plazas de Valle del Elqui. En una demo limpia obtengo $150.000.

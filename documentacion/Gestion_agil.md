@@ -1,6 +1,6 @@
 # Gestión ágil de Viajes Aventura
 
-**TI3021 ES4, 17 de diciembre de 2026.** Alcance técnico revisado hasta el commit d7378a3 de la rama feature/ventas-asistidas. Referencias de evaluación G.9, G.10, G.11 e I.12.
+**TI3021 ES4, 17 de diciembre de 2026.** Alcance técnico revisado hasta el commit 708e3f3 de la rama feature/ventas-asistidas. Referencias de evaluación G.9, G.10, G.11 e I.12.
 
 ## Objetivo y forma de trabajo
 
@@ -31,7 +31,7 @@ El orden responde al riesgo de perder ventas, alterar el historial o exponer dat
 | HU04 | Como cliente quiero consultar fechas y cupos para elegir una salida disponible. RF14, RNF05 | M | 2 | Filtrar por viaje o destino y reconocer salidas agotadas. | Probado |
 | HU05 | Como cliente quiero confirmar todas las plazas juntas para evitar que parte de mi grupo quede fuera. RF15, RNF03 | M | 5 | Dos solicitudes por la última plaza producen una venta. | Probado |
 | HU06 | Como cliente quiero recuperar mi reserva para comprobar el recorrido y el valor que acepté. RF16, RNF04 | M | 3 | Reabrir y conservar tarifa, detalle y titular. | Probado |
-| HU07 | Como administrador quiero ajustar la capacidad para ofrecer las plazas disponibles sin afectar las ya vendidas. RF12–13 | M | 3 | Bloquear cambios de condiciones con historial y conservar el mínimo vendido. | Probado |
+| HU07 | Como administrador quiero ajustar la capacidad para ofrecer las plazas disponibles sin afectar las ya vendidas. RF12–13 | M | 3 | Conservar condiciones con historial, respetar lo vendido y rechazar cambios desde fichas antiguas. | Probado |
 | HU08 | Como titular quiero restringir el acceso a los archivos para proteger mis datos en un equipo compartido. RNF08 | M | 3 | Rechazar una copia con permisos adicionales. Verificar también el equipo de destino. | Parcial |
 | HU09 | Como cliente quiero conocer el plazo para cancelar a tiempo y liberar mis plazas. RF17 | A | 2 | Devolver cupos una vez antes del día de salida. | Probado |
 | HU10 | Como administrador quiero explicar el motivo de una cancelación para que el cliente sepa qué pasó con su viaje. RF19 | A | 3 | Exigir motivo y autor, y mantener el límite del día de salida. | Probado |
@@ -86,3 +86,9 @@ Las fechas son locales de Chile. Los commits señalan hitos observados, sin atri
 **Trabajo aplazado.** Se mantienen fuera de esta entrega el cierre por inactividad y las ilustraciones adicionales. En S5 incorporé con apoyo de Codex el plazo de cancelación, el número de reserva, los subtotales y la explicación del historial. Para HU07 usé M porque RF12 limita la capacidad. RF13 mantiene su prioridad A aunque comparta historia. El orden de los requisitos facilita la lectura. Para programar seguí las dependencias.
 
 [Requerimientos](Requerimientos.md) · [Matriz de trazabilidad](Matriz.md) · [Registro de pruebas](evidencias/pruebas.txt)
+
+## Cierre de HU07
+
+Usé S1 a S5 para identificar avances del trabajo original. Al reorganizarlos en dos sprints dejé 14 puntos en el primero y 34 en el segundo. El segundo reúne la integración de las reservas, la cancelación y las pruebas de ambos canales. Solo HU15 aporta cinco puntos. Esta distribución describe el trabajo que hice y no permite estimar horas ni velocidad para otro proyecto.
+
+Volví a abrir HU07 porque una ficha antigua permitía editar o retirar un paquete distinto y sobrescribir un ajuste de capacidad. En 708e3f3 cerré esos casos con la revisión del paquete. Codex ejecutó las 88 pruebas desde una copia extraída. En HU08 y HU12 mantengo pendiente la comprobación en el equipo de evaluación.

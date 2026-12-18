@@ -1,4 +1,4 @@
-# Viajes Aventura · Modelos de la versión d7378a3
+# Viajes Aventura · Modelos de la versión 708e3f3
 
 ## Índice de modelos
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | [01 · Casos de uso](diagramas/01-Casos-de-uso.svg) | Visitante, cliente, agente y administrador. CU01 a CU14. | ui.py y servicios.py |
 | [02 · Clases](diagramas/02-Clases.svg) | Las siete clases del dominio y sus operaciones. | modelos.py y reglas_benjamin.py |
-| [03 · Entidad y relación](diagramas/03-Entidad-relacion.svg) | Datos, autoría y conservación de precios. | esquema.sql, v3.sql y v4.sql |
+| [03 · Entidad y relación](diagramas/03-Entidad-relacion.svg) | Datos, autoría y conservación de precios. | esquema.sql, v3.sql, v4.sql y v5.sql |
 | [04 · Reserva y cancelación](diagramas/04-BPMN-reservas.svg) | R1 confirma una venta. R2 evalúa una cancelación posterior. | aplicacion/reservas.py |
 | [05 · Administración del catálogo](diagramas/05-BPMN-catalogo.svg) | A1 crea o edita. A2 resuelve las bajas según referencias. | aplicacion/destinos.py y aplicacion/paquetes.py |
 
@@ -44,7 +44,7 @@ classDiagram
     }
     class Reserva {
         +int id
-        +int cliente_id
+        +Optional~int~ cliente_id
         +date inicio
         +str estado
         +cancelar(usuario, hoy, motivo) tuple
@@ -81,7 +81,7 @@ classDiagram
 
 La multiplicidad de destinos corresponde a un paquete listo para vender. El borrador SQL puede estar vacío durante una transacción. El enlace entre Reserva y Paquete se resuelve mediante el repositorio. Los objetos son inmutables. Reserva.cancelar devuelve el estado y el motivo que el servicio guarda con la identidad de la sesión. El cambio se confirma en SQLite al terminar la transacción.
 
-## Entidad y relación · SQLite v4
+## Entidad y relación · SQLite v5
 
 ```mermaid
 erDiagram
@@ -124,6 +124,7 @@ erDiagram
         TEXT inicio
         TEXT fin
         INTEGER capacidad
+        BLOB revision
         TEXT estado
     }
     paquete_destino {
@@ -165,3 +166,7 @@ El titular siempre existe. El autor de la cancelación queda vacío en las reser
 - CU08 y CU10. Consulto historial y resumen sin iniciar R2. Este proceso empieza solo si solicito una cancelación.
 
 En CU12 busco al titular por correo exacto. En CU13 comparo los datos y la oferta dentro de la transacción. CU14 consulta por creada_por. La columna reserva.cliente_id apunta a ficha.id. Para cancelar como cliente, el repositorio resuelve el usuario vinculado a esa ficha.
+
+En el dominio uso Reserva.cliente_id para representar la cuenta vinculada. Si el agente vende a alguien sin cuenta, ese valor es None. En la tabla reserva siempre guardo el identificador de la ficha.
+
+En A1 y A2 comparo la revisión del paquete dentro de la transacción de escritura. SQLite genera 16 bytes aleatorios al crear el paquete y al modificar sus condiciones. Al editar el recorrido paso por borrador y vuelvo a publicar. Una tarifa nueva también cambia la revisión de los paquetes afectados. Ante una diferencia detengo la operación y vuelvo a cargar el listado antes de reintentar.

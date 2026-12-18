@@ -1,6 +1,6 @@
 # Verificación de seguridad y límites de uso
 
-**17 de diciembre de 2026 · Código d7378a3 · I.16, I.19 e I.20**
+**17 de diciembre de 2026 · Código 708e3f3 · I.16, I.19 e I.20**
 
 La aplicación está pensada para demostraciones con datos ficticios. El rol de administrador de la agencia es una propiedad de la cuenta interna. Los permisos sobre archivos corresponden a la cuenta del sistema operativo. Una persona que controle esa cuenta de Windows puede abrir el archivo SQLite fuera del programa.
 
@@ -35,3 +35,9 @@ Los métodos internos conservan la llamada directa para pruebas y operaciones si
 ## Ventas asistidas
 
 Limité al agente a buscar por correo exacto y consultar sus ventas. La respuesta incluye nombre, identificador de ficha y correo. Un agente autorizado podría averiguar si un correo existe. No incorporé búsquedas masivas ni acceso al historial completo. La ficha sin cuenta no permite iniciar sesión ni vincularse por coincidencia de correo. Para activarla más adelante habría que verificar la identidad. En la versión de demostración no ofrezco esa vinculación.
+
+## Riesgos de la venta asistida y del catálogo
+
+Limité la búsqueda del agente al correo completo. Aun así, un agente que conozca esa dirección puede comprobar si existe una ficha. El correo por sí solo no acredita identidad. Impedí vincular una ficha existente desde el registro público y limité la consulta de ventas al agente que las creó.
+
+En RF12 y RF13 comprobé con dos conexiones que una ficha antigua no pueda modificar ni retirar otro paquete con el mismo número. También protegí el cambio de capacidad. La revisión de la ficha evita conflictos entre sesiones. Para autorizar la operación vuelvo a comprobar el perfil.

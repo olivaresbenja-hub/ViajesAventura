@@ -7,9 +7,9 @@
 <text x="54" y="45.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#9a4028">VIAJES AVENTURA     /     TI3021     ·     ES4</text>
 <text x="1544" y="46.0" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#40625b">MODELO    03   /   05</text>
 <text x="52" y="104.0" text-anchor="start" font-family="Georgia, sans-serif" font-size="46" font-weight="400" fill="#103e3b">Datos y relaciones</text>
-<text x="55" y="146.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="21" font-weight="400" fill="#40625b">SQLite v4   /   La ficha identifica al titular. La cuenta que registra la operación queda en creada_por.</text>
+<text x="55" y="146.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="21" font-weight="400" fill="#40625b">SQLite v5   /   La ficha identifica al titular. La cuenta que registra la operación queda en creada_por.</text>
 <polyline points="55,995 1545,995"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1"/>
-<text x="55" y="1031.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">CUADERNO DE VIAJE     /     Versión técnica d7378a3</text>
+<text x="55" y="1031.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">CUADERNO DE VIAJE     /     Versión técnica 708e3f3</text>
 <text x="1545" y="1031.0" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">17 DIC 2026</text>
 <rect x="50" y="182" width="370" height="181" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="5"/>
 <rect x="50" y="182" width="370" height="52" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="4"/>
@@ -47,7 +47,7 @@
 <text x="67" y="794.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#fffdf5">paquete</text>
 <text x="67" y="842.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">PK id   ·   nombre</text>
 <text x="67" y="869.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">inicio, fin</text>
-<text x="67" y="896.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">capacidad, estado</text>
+<text x="67" y="896.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">capacidad, estado, revision</text>
 <rect x="586" y="695" width="420" height="181" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="5"/>
 <rect x="586" y="695" width="420" height="52" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="4"/>
 <text x="603" y="729.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#fffdf5">paquete_destino</text>

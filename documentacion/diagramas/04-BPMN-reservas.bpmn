@@ -23,7 +23,7 @@
     <bpmn:startEvent id="R1_inicio">
       <bpmn:outgoing>R1_f0</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:task id="R1_a" name="Elegir titular, viaje y plazas">
+    <bpmn:task id="R1_a" name="Elegir ficha, viaje y plazas">
       <bpmn:incoming>R1_f0</bpmn:incoming>
       <bpmn:outgoing>R1_f1</bpmn:outgoing>
     </bpmn:task>
@@ -47,7 +47,7 @@
     <bpmn:endEvent id="R1_fin">
       <bpmn:incoming>R1_f5</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:task id="R1_f" name="Rechazar sin consumir cupos">
+    <bpmn:task id="R1_f" name="Volver al catálogo sin reservar">
       <bpmn:incoming>R1_f6</bpmn:incoming>
       <bpmn:outgoing>R1_f7</bpmn:outgoing>
     </bpmn:task>

@@ -9,7 +9,7 @@
 <text x="52" y="104.0" text-anchor="start" font-family="Georgia, sans-serif" font-size="46" font-weight="400" fill="#103e3b">Clases del dominio</text>
 <text x="55" y="146.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="21" font-weight="400" fill="#40625b">UML   /   modelos.py    ·    Los perfiles implementan la autorización y los plazos. El paquete valida cupos y calcula el precio.</text>
 <polyline points="55,995 1545,995"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1"/>
-<text x="55" y="1031.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">CUADERNO DE VIAJE     /     Versión técnica d7378a3</text>
+<text x="55" y="1031.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">CUADERNO DE VIAJE     /     Versión técnica 708e3f3</text>
 <text x="1545" y="1031.0" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#40625b">17 DIC 2026</text>
 <rect x="60" y="190" width="392" height="172" fill="#fffdf5" stroke="#103e3b" stroke-width="1.7" rx="5"/>
 <rect x="60" y="190" width="392" height="52" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="4"/>
@@ -37,7 +37,7 @@
 <rect x="609" y="435" width="390" height="52" fill="#103e3b" stroke="#103e3b" stroke-width="1.7" rx="4"/>
 <text x="626" y="469.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#fffdf5">Reserva</text>
 <text x="626" y="517.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ id: int</text>
-<text x="626" y="544.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ cliente_id: int</text>
+<text x="626" y="544.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ cliente_id: Optional[int]</text>
 <text x="626" y="571.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ inicio: date</text>
 <text x="626" y="598.0" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#103e3b">+ estado: str</text>
 <polyline points="609,605 999,605"   stroke-linejoin="round" fill="none" stroke="#9caf9e" stroke-width="1.4"/>
