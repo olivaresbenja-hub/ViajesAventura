@@ -2,7 +2,7 @@
 
 **TI3021 · ES4 · 17 de diciembre de 2026 · Código de referencia 708e3f3**
 
-La agencia necesita saber qué puede vender, a qué precio y quién tiene una reserva. El administrador opera el catálogo. El cliente se registra, elige un viaje y reserva plazas. El sistema de escritorio utiliza Python y una base SQLite local. La demostración incluye dos viajes de Chile y cuentas ficticias.
+La agencia necesita saber qué puede vender, a qué precio y quién tiene una reserva. El administrador opera el catálogo. El cliente puede reservar desde su cuenta o pedir al agente que reserve a su nombre. El sistema de escritorio utiliza Python y una base SQLite local. La demostración incluye dos viajes de Chile y cuentas ficticias.
 
 ## Necesidades del caso
 
@@ -11,7 +11,7 @@ La agencia necesita saber qué puede vender, a qué precio y quién tiene una re
 | P1 | Falta de control sobre los destinos | Una baja deja de ofrecer las salidas afectadas y conserva el historial. | RF05–08, RF11 |
 | P2 | Dificultad para armar y cotizar paquetes | El orden se conserva y la suma de tramos determina la tarifa. | RF09–14, RNF03 |
 | P3 | Registro y seguimiento manual de reservas | Una operación confirmada conserva precio, detalle y titular al reabrir. | RF15–22, RNF03–04 |
-| P4 | Exposición de datos de clientes | Se autentica y autoriza cada operación sensible. Los archivos se verifican antes de usarlos. | RF01–04, RF16, RNF01–02 y RNF08 |
+| P4 | Exposición de datos de clientes | Se autentica y autoriza cada operación sensible. Los archivos se verifican antes de usarlos. | RF01–04, RF16, RF22, RNF01–02 y RNF08 |
 | P5 | Tiempo dedicado a tareas manuales | El cliente filtra viajes y la agencia consulta plazas e importes. | RF10, RF14, RF18, RNF05–07 |
 
 ## Prioridades y alcance
@@ -19,6 +19,10 @@ La agencia necesita saber qué puede vender, a qué precio y quién tiene una re
 **M · Imprescindible.** La guía lo pide directamente o su ausencia permite perder información, vender plazas inexistentes o acceder a datos ajenos. **A · Alta.** Mejora la operación y completa el alcance acordado. Depende de una función imprescindible. Ambas categorías están incluidas en el proyecto.
 
 Adopté como reglas del proyecto los viajes nacionales, CLP enteros, plazos por perfil, bajas según dependencias, cupo sin reservas parciales y conservación de precios. El requisito de la guía de gestionar reservas se resuelve con confirmación, consulta y cancelación trazable. La eliminación física de reservas queda excluida. El importe a devolver es un cálculo informativo. La aplicación no procesa pagos.
+
+### Cuentas de empleados
+
+En la demostración preparo las cuentas de agente y administrador con demo.py. El formulario público solo registra clientes. Para incorporar la cuenta de agente en una demo anterior uso la opción --agregar-agente. No incluí una pantalla para contratar, dar de baja o cambiar los permisos de empleados. La ficha de un titular tampoco otorga acceso al programa.
 
 ## Requisitos funcionales
 
@@ -53,11 +57,11 @@ Cada fila expresa la acción del sistema y una comprobación concreta. CU identi
 
 | ID | Prioridad y origen | Atributo | Condición verificable |
 |---|---|---|---|
-| RNF01 | M · P4 | Credenciales | Derivar con PBKDF2-HMAC-SHA256, 600.000 iteraciones y sal individual aleatoria de 16 bytes. Claves iguales producen resultados distintos. Admitir 12–128 caracteres, excluir solo espacios y las nueve claves comunes definidas. |
+| RNF01 | M · P4 | Credenciales | Derivar con PBKDF2-HMAC-SHA256, 600.000 iteraciones y sal individual aleatoria de 16 bytes. Claves iguales producen resultados distintos. Admitir de 12 a 128 caracteres. Rechazar claves formadas solo por espacios y las nueve de la lista local sin distinguir mayúsculas. |
 | RNF02 | M · P4 | Autorización | Obtener la identidad de la sesión. Verificar permisos y titularidad en la operación del servicio, aunque se invoque sin interfaz. |
 | RNF03 | M · P2 y P3 | Integridad | Parametrizar valores SQL y activar claves foráneas por conexión. Dos solicitudes por la última plaza producen una sola confirmación. Un error revierte reserva y detalle. |
 | RNF04 | M · P3 | Persistencia | Reabrir la base sin perder registros. Migrar v2, v3 o v4 a v5 con copia previa si hay usuarios. Mantener separadas la demostración y la instalación. |
-| RNF05 | A · P5 | Rendimiento | En el equipo de prueba, al menos 19 de 20 consultas del servicio deben tardar menos de 2 s con 1.000 paquetes de dos tramos. El dibujo de la ventana se mide aparte. |
+| RNF05 | A · P5 | Rendimiento | En el equipo de prueba, al menos 19 de 20 consultas del servicio deben tardar menos de 2 s con 1.000 paquetes de dos tramos. La medición excluye el tiempo de dibujo de la ventana. |
 | RNF06 | M · P5 | Usabilidad | Presentar validaciones en español y permitir corregir antes de confirmar. Mostrar total actualizado y deshabilitar cantidades fuera del cupo. Confirmar bajas y cancelaciones. |
 | RNF07 | M · P5 | Mantenibilidad | Ejecutar pruebas de dominio, servicios y persistencia sin Tk. Mantener correspondencia entre el UML y las clases implementadas. |
 | RNF08 | M · P4 | Privacidad local | Crear la carpeta privada y revisar los permisos de la base y copias antes del uso normal. Rechazar permisos adicionales de lectura. Excluir credenciales y datos reales del paquete entregado. |

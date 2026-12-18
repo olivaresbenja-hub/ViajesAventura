@@ -6,7 +6,7 @@
 
 La agencia necesita confirmar una venta sin exceder el cupo, conservar la tarifa contratada y saber quién puede cancelar. El primer incremento resolvió ese recorrido. Los siguientes incorporaron las condiciones por perfil, la interfaz y la revisión del producto.
 
-Trabajé de forma individual con autorización del profesor. Organicé el proyecto en incrementos cortos. La agrupación de S1 a S4 se reconstruyó el 17 de diciembre a partir de commits, decisiones y pruebas. Los puntos expresan complejidad relativa estimada durante la revisión. No miden horas ni acreditan reuniones. En S5 cerré la revisión técnica local. La publicación queda sujeta a mi revisión final. No se calcula velocidad con datos retrospectivos.
+Trabajé de forma individual. Organicé el proyecto en incrementos cortos. La agrupación de S1 a S4 se reconstruyó el 17 de diciembre a partir de commits, decisiones y pruebas. Los puntos expresan complejidad relativa estimada durante la revisión. No miden horas ni acreditan reuniones. En S5 cerré la revisión técnica local. La publicación queda sujeta a mi revisión final. No se calcula velocidad con datos retrospectivos.
 
 ## Responsabilidades
 
@@ -27,7 +27,7 @@ El orden responde al riesgo de perder ventas, alterar el historial o exponer dat
 |---|---|---|---|---|---|
 | HU01 | Como usuario quiero iniciar sesión para que otra persona no opere con mi cuenta. RF01–04, RNF01–02 | M | 5 | Rechazar credenciales inválidas y operaciones de otro rol. | Probado |
 | HU02 | Como administrador quiero mantener los destinos para publicar información y tarifas vigentes. RF05–08 | M | 3 | Dar de baja sin romper una ruta existente. | Probado |
-| HU03 | Como administrador quiero ordenar varios destinos para calcular el valor de cada viaje. RF09–11 | M | 3 | Exigir dos destinos activos y sumar sus tarifas. | Probado |
+| HU03 | Como administrador quiero ordenar varios destinos para calcular el valor de cada viaje. RF09–11 | M | 3 | Exigir al menos dos destinos activos y sumar sus tarifas. | Probado |
 | HU04 | Como cliente quiero consultar fechas y cupos para elegir una salida disponible. RF14, RNF05 | M | 2 | Filtrar por viaje o destino y reconocer salidas agotadas. | Probado |
 | HU05 | Como cliente quiero confirmar todas las plazas juntas para evitar que parte de mi grupo quede fuera. RF15, RNF03 | M | 5 | Dos solicitudes por la última plaza producen una venta. | Probado |
 | HU06 | Como cliente quiero recuperar mi reserva para comprobar el recorrido y el valor que acepté. RF16, RNF04 | M | 3 | Reabrir y conservar tarifa, detalle y titular. | Probado |
@@ -39,7 +39,7 @@ El orden responde al riesgo de perder ventas, alterar el historial o exponer dat
 | HU12 | Como cliente quiero revisar el total antes de confirmar para detectar cambios de precio. RNF06 | M | 3 | Mostrar total y bloquear cantidades inválidas. Revisar escala en destino. | Parcial |
 | HU13 | Como responsable técnico quiero relacionar cada regla con su prueba para repetirla después de un cambio. RNF07 | M | 3 | Relacionar 30 requisitos con modelos y evidencia ejecutable. | Documentado |
 | HU14 | Como evaluador quiero iniciar una demostración limpia para comprobar el proyecto sin depender del computador del estudiante. G.9–11, I.12 | M | 3 | Extraer el paquete final, abrir el informe y ejecutar la demo limpia. | Probado en local |
-| HU15 | Como agente quiero reservar para un titular para atenderlo sin pedir su contraseña. RF20–22 | M | 5 | Crear o elegir ficha, vender y consultar solo ventas propias. | Probado |
+| HU15 | Como agente quiero registrar una reserva a nombre del cliente sin pedir su contraseña. RF20–22 | M | 5 | Crear o elegir ficha, vender y consultar solo ventas propias. | Probado |
 
 HU01 habilita las operaciones privadas. HU02 y HU03 alimentan HU04. HU05 exige sesión y una oferta vigente. HU06 conserva la evidencia necesaria para revisar HU07 y HU09–11. HU08 y HU12 se aplican a varias historias. El orden dentro de cada grupo se ajustó a sus dependencias.
 
@@ -52,7 +52,7 @@ Asumí las cuatro responsabilidades de forma individual como líder del proyecto
 | 1 · Datos y acceso | Benjamín Olivares | 16 dic. · referencia C16 | HU01, HU02, HU03 y HU08 | 14 |
 | 2 · Operación y cierre | Benjamín Olivares | 16 y 17 dic. · trabajo previo a C17 | HU04–07, HU09–15 | 34 |
 
-En HU15 incorporé las ventas asistidas al revisar la clase 15. Los commits 290c0c1, b0da25b y 360a124 separan la ficha y la cuenta, incorporan al agente y prueban los permisos. En 7ca97ea y d7378a3 añadí con Codex la preparación de la demo y la interfaz. La copia extraída pasó las 83 pruebas.
+Había fijado el jueves al mediodía como límite para agregar funciones. Después de revisar la clase 15 hice una excepción para HU15. Pedí que la venta asistida se desarrollara en una rama independiente para conservar la versión anterior. Los commits 290c0c1, b0da25b y 360a124 separan la ficha y la cuenta, incorporan al agente y prueban los permisos. En 7ca97ea y d7378a3 añadí con Codex la preparación de la demo y la interfaz. La copia extraída pasó las 83 pruebas.
 
 ## Sprint Backlog · registro de avances
 

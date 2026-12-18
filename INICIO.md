@@ -19,7 +19,7 @@ El calendario de administración muestra 14 días por vez. Las flechas cambian e
 
 ## Venta asistida
 
-En una demo nueva tengo cuatro cuentas con contraseñas aleatorias. Para una demo anterior sin agente cierro la aplicación y ejecuto una sola vez `python demo.py --agregar-agente`. Conservo las reservas y las cuentas existentes. La migración de SQLite a v5 guarda una copia de la base anterior si hay usuarios. No uso versiones anteriores a v5 para abrir la base actualizada.
+Con demo.py preparo dos cuentas de cliente, una de agente y una de administrador con contraseñas aleatorias. Desde el registro público solo puedo crear clientes. Dejé fuera la gestión de personal. Para una demo anterior sin agente cierro la aplicación y ejecuto una sola vez `python demo.py --agregar-agente`. Conservo las reservas y las cuentas existentes. La migración de SQLite a v5 guarda una copia de la base anterior si hay usuarios. No uso versiones anteriores a v5 para abrir la base actualizada.
 
 1. Entro con agente@viajes.invalid y la clave que imprimió la terminal.
 2. Busco ana@viajes.invalid, elijo «Usar esta ficha» y confirmo tres plazas de Valle del Elqui. En una demo limpia obtengo $150.000.
