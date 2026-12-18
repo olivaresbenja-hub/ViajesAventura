@@ -17,7 +17,7 @@ Organicé el proyecto en incrementos cortos. La agrupación de S1 a S4 se recons
 | Desarrollar e integrar | Trabajé en reglas_benjamin.py. Me apoyé en Codex y Claude para pruebas, integración por capas, interfaz y documentación. | 8292738, 87f32b4 y 1e52442. |
 | Verificar y aceptar | Revisé criterios y pantallas. Las ejecuciones automatizadas se registran por separado de la aceptación humana. | practica.py, test_benjamin.py y registro de pruebas. |
 
-La concentración de funciones limita la revisión independiente. Para reducir ese riesgo se fijaron resultados esperados, se contrastaron las reglas con SQLite y se conservaron pruebas repetibles. La IA fue una herramienta de apoyo. La aprobación de la versión me corresponde.
+Para revisar una propuesta anoté primero qué resultado esperaba. En Valle del Elqui comparé los cupos que calculé con los que quedaban en SQLite después de cada operación. También comprobé el caso en que Luis pide tres plazas y solo quedan dos.
 
 ## Product Backlog
 
